@@ -27,11 +27,12 @@ content/              lesson content and EN/RU dictionaries (plain JS)
 tinkercad/README.md   the 34 Tinkercad lessons: links, status, notes
 tinkercad/sketches/   Arduino code of each Tinkercad lesson (lesson_NN.ino)
 PROJECT_STATUS.md     what works, what is limited, next tasks
+HANDOFF.md            how to continue the project in a new chat (ready prompt)
 ```
 
 ## Upload to GitHub
 1. On github.com create an empty repository (for example `arduino-smartlab`), without README.
-2. Unzip `smartlab.zip`, open a terminal in the folder and run:
+2. Unzip `arduino-smartlab.zip`, open a terminal in the folder and run:
 ```bash
 git init
 git add .
