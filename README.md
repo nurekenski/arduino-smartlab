@@ -23,6 +23,7 @@ Status and limitations: [PROJECT_STATUS.md](PROJECT_STATUS.md)
 ## Project structure
 ```
 index.html            the whole app (pages, lab, interpreter, styles)
+fonts/                Geologica, Onest, JetBrains Mono (SIL OFL), used offline
 content/              lesson content and EN/RU dictionaries (plain JS)
 tinkercad/README.md   the 34 Tinkercad lessons: links, status, notes
 tinkercad/sketches/   Arduino code of each Tinkercad lesson (lesson_NN.ino)

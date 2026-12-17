@@ -6,12 +6,13 @@ The audit compares the app against the original master prompt plus the later req
 
 ## 1. Test results (actually run)
 
-Command: `npx playwright test` · headless Chromium, `file://` build, 2 workers, 0 retries · 2026-12-17: **188 of 188 passed, 0 page errors.** Six deliberate translation defects (missing sentence, wrong number, split sentences, untranslated final test, Russian "если" rejected…) are caught.
+Command: `npx playwright test` · headless Chromium, `file://` build, 2 workers, 0 retries · 2026-12-17: **196 of 196 passed, 0 page errors.** Six deliberate translation defects (missing sentence, wrong number, split sentences, untranslated final test, Russian "если" rejected…) are caught.
 
 | File | What is checked |
 |---|---|
 | `translation.spec.js` | EN/RU: same keys; tags, numbers and placeholders match the Kazakh source; every string of lessons 15–34 and tests is stored as a whole sentence; no Kazakh text on 34 lessons with every answer opened, and on 11 other pages; certificate, project passport, 390 px width. |
-| `navigation.spec.js` | 14 pages, all 34 lesson pages complete, unknown address, EN/RU switch, no horizontal overflow at 390 px on all pages and lessons, mobile menu. |
+| `structure.spec.js` | Course map (34 lights, next lesson, module panel), five lesson steps, no section lost, answers kept between steps, teacher part hidden from pupils, language switch, 390 px in three languages. |
+| `navigation.spec.js` | 4 sections and their 14 pages, all 34 lesson pages complete, unknown address, EN/RU switch, no horizontal overflow at 390 px on all pages and lessons, bottom menu on phones. |
 | `lessons.spec.js` | Lessons 1–34: activity, quiz and reflection completed through real clicks; wrong answers get feedback; XP once; module tests 1–8; diagnostic and final test; the student project carried through lessons 31–34 into the portfolio; certificate only after 34 lessons. |
 | `lab.spec.js` | LED, button, potentiometer, servo, circuit check, wiring, undo/redo, drag, rotate, delete, export/import. |
 | `interpreter.spec.js` | All lab examples run, broken example is caught, types, loops, arrays, functions, error messages. Tinkercad sketches parse (22 and 23 use another LCD library, 26 does not exist). |
@@ -71,6 +72,13 @@ arduino-cli compile --fqbn arduino:avr:uno <sketch-folder>
 | Accessibility | Keyboard for lessons and activities, focus rings, reduced motion, labels. Lab: arrow keys move parts, R rotates, Delete removes. **Wiring needs a mouse or touch.** |
 | AI tutor | Disabled: no API is configured. |
 | Methodology document, pre/post test, questionnaires, defence slides | **Not yet produced.** |
+
+### Site structure (redesigned 2026-12-17)
+- Menu: 4 sections (Курс, Зертхана, Анықтамалық, Менің жұмысым) + teacher and settings icons; the former 15 items are tabs inside them. All old addresses (`#lab`, `#tests`, …) still work.
+- `#dashboard` is the course map: a board with 34 lights, one per lesson; a finished lesson lights up. The old curriculum page (`#course`, hours per module) moved to the teacher section; the counters and history moved to "Оқу нәтижелері".
+- A lesson is split into five steps: Түсін, Байқап көр, Құрастыр, Өзің жаса, Тексер (`STEPS` in `index.html`; address `#lesson-17-3`). Goals, 45-minute plan, video script, criteria and methods are under "Мұғалімге". "Бәрі бір бетте" shows the whole lesson (printing, projector).
+- Lesson numbers, order and content are unchanged: they match the Tinkercad collection and the cross-references in the texts.
+- Fonts (Geologica, Onest, JetBrains Mono; OFL) are in `fonts/`, so the site works without internet.
 
 ## 4. Known limitations
 

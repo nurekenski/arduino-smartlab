@@ -5,14 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arduino SmartLab</title>
 <meta name="claude:search" content="Arduino SmartLab is an interactive Kazakh-language learning platform for grade 7 robotics: a 34-lesson course map, a complete first lesson with sorting, matching, quizzes and reflection, and a virtual lab where a small subset of Arduino code drives LEDs, a button, a potentiometer and a buzzer. Progress, XP and achievements are kept in the browser. Similar to an LMS combined with a beginner electronics simulator.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#F8FAFC,#0B1220);--sf:light-dark(#fff,#111A2E);--sf2:light-dark(#EEF2F6,#18233A);--ink:light-dark(#0F172A,#E2E8F0);--mut:light-dark(#475569,#94A3B8);--ln:light-dark(#DCE3EA,#26334D);--tq:#00979D;--tqd:light-dark(#007C81,#2CC3C9);--bl:light-dark(#2563EB,#60A5FA);--or:#F59E0B;--gr:light-dark(#15803D,#4ADE80);--rd:light-dark(#DC2626,#F87171);--nv:#0F172A}
+@font-face{font-family:"Geologica";font-weight:100 900;font-display:swap;src:url(fonts/geologica-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Geologica";font-weight:100 900;font-display:swap;src:url(fonts/geologica-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Geologica";font-weight:100 900;font-display:swap;src:url(fonts/geologica-cyrillic-ext-wght-normal.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:"Onest";font-weight:100 900;font-display:swap;src:url(fonts/onest-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Onest";font-weight:100 900;font-display:swap;src:url(fonts/onest-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Onest";font-weight:100 900;font-display:swap;src:url(fonts/onest-cyrillic-ext-wght-normal.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:"JetBrains Mono";font-weight:100 900;font-display:swap;src:url(fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"JetBrains Mono";font-weight:100 900;font-display:swap;src:url(fonts/jetbrains-mono-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"JetBrains Mono";font-weight:100 900;font-display:swap;src:url(fonts/jetbrains-mono-cyrillic-ext-wght-normal.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#E8F0F1,#0B1B20);--sf:light-dark(#fff,#12272E);--sf2:light-dark(#DAE7E9,#1C3840);--ink:light-dark(#11303A,#E1EEF0);--mut:light-dark(#47636D,#9DB7BE);--ln:light-dark(#C3D6DA,#2A4953);--tq:#00878F;--tqd:light-dark(#00727A,#3CC9CF);--bl:light-dark(#2563EB,#60A5FA);--or:#F59E0B;--gr:light-dark(#15803D,#4ADE80);--rd:light-dark(#D12C2C,#F87171);--nv:#0A4A53;--cu:#E0A458}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.15;margin:0 0 .5em}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.02em}h2{font-size:24px;letter-spacing:-.01em}h3{font-size:18px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em}h1,h2,h3{font-family:Geologica,Onest,sans-serif;text-wrap:balance}h1{font-size:clamp(27px,3.6vw,40px);font-weight:750;letter-spacing:-.02em}h2{font-size:24px;letter-spacing:-.01em}h3{font-size:18px}
 p{margin:0 0 .8em}a{color:var(--tqd)}code,pre,textarea.code{font-family:"JetBrains Mono",ui-monospace,monospace}code{overflow-wrap:anywhere}pre,.scroll{overflow-x:auto}
 button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--or);outline-offset:2px}
@@ -24,24 +33,25 @@ button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 </head>
 <body>
 <style>
-.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
-.side{background:var(--nv);color:#E2E8F0;padding:20px 14px;position:sticky;top:0;height:100vh;overflow-y:auto}
-.logo{display:flex;gap:10px;align-items:center;padding:0 8px 18px;border-bottom:1px solid #1E293B;margin-bottom:12px}.logo b{font-size:18px;display:block}.logo span{font-size:12px;color:#94A3B8}
-.nav a{display:flex;align-items:center;gap:10px;color:#CBD5E1;text-decoration:none;padding:9px 10px;border-radius:7px;font-size:15px;min-height:40px}.nav a:hover{background:#1E293B}.nav a[aria-current=page]{background:#00979D;color:#fff;font-weight:600}
-.nav svg{width:18px;height:18px;flex:none}
-.top{display:none}
-main{padding:28px clamp(16px,3vw,40px) 60px;max-width:1240px;width:100%}
-@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{position:fixed;inset:0 auto 0 0;width:270px;z-index:30;transform:translateX(-100%);transition:transform .2s}.side.open{transform:none}.top{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--nv);color:#fff;position:sticky;top:0;z-index:20}.top button{background:none;border:0;color:#fff;min-height:44px;min-width:44px}}
-.toast{position:fixed;right:20px;bottom:20px;background:var(--nv);color:#fff;padding:12px 18px;border-radius:10px;border-left:4px solid var(--or);z-index:50;max-width:340px;box-shadow:0 10px 30px #0004}
+.bar0{background:var(--nv);color:#fff;position:sticky;top:0;z-index:20}
+.bar0>div{display:flex;align-items:center;gap:6px;max-width:1200px;margin:auto;padding:0 clamp(14px,3vw,32px);height:64px}
+.logo{display:flex;gap:10px;align-items:center;color:#fff;text-decoration:none;font:750 18px Geologica,sans-serif;margin-right:auto}
+#nav{display:flex;gap:4px}#nav a,#util a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:22px;color:#D5EAEC;text-decoration:none;font-weight:600;font-size:16px}
+#nav a:hover,#util a:hover{background:#ffffff1a}#nav a[aria-current]{background:#fff;color:#0A4A53}
+#nav svg,#util svg{width:20px;height:20px;flex:none}
+#util{display:flex;align-items:center;gap:2px;margin-left:14px;padding-left:14px;border-left:1px solid #ffffff33}#util a{padding:0 12px}#util a[aria-current]{background:#ffffff2b;color:#fff}
+#util select{background:transparent;color:#fff;border:0;min-height:44px;font-weight:600;font-size:15px}#util option{color:#11303A;background:#fff}
+#sub{display:flex;gap:22px;max-width:1200px;margin:0 auto;padding:14px clamp(14px,3vw,32px) 0;overflow-x:auto}#sub[hidden]{display:none}body:has(main.wide) #sub{max-width:none}
+#sub a{flex:none;padding:8px 0;color:var(--mut);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}#sub a:hover{color:var(--ink)}#sub a[aria-current]{color:var(--ink);border-color:var(--or)}
+main{padding:24px clamp(14px,3vw,32px) 60px;max-width:1200px;width:100%;margin:auto;outline:none}
+@media(max-width:900px){.bar0>div{height:56px}#nav{position:fixed;inset:auto 0 0 0;z-index:25;background:var(--nv);padding:4px 4px calc(4px + env(safe-area-inset-bottom));justify-content:space-around}#nav a{flex:1 1 0;flex-direction:column;justify-content:center;gap:0;padding:5px 2px;border-radius:12px;font-size:12px;min-height:54px;text-align:center}#util{border:0;margin:0;padding:0}main{padding-bottom:110px}}
+.toast{position:fixed;right:20px;bottom:84px;background:var(--nv);color:#fff;padding:12px 18px;border-radius:10px;border-left:4px solid var(--or);z-index:50;max-width:340px;box-shadow:0 10px 30px #0004}
 </style>
-<div class="top"><button id="menuBtn" aria-label="Мәзір" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><b>Arduino SmartLab</b></div>
-<div class="app">
-<nav class="side" id="side" aria-label="Негізгі мәзір">
-<div class="logo"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="8" fill="#00979D"/><circle cx="13" cy="19" r="6" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="25" cy="19" r="6" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M10.5 19h5M22.5 19h5M25 16.5v5" stroke="#fff" stroke-width="2.2"/></svg><div><b>SmartLab</b><span id="slogan">Үйрен. Бағдарламала. Құрастыр. Жаңалық аш.</span></div></div>
-<div class="nav" id="nav"></div>
-</nav>
+<header class="bar0"><div>
+<a class="logo" href="#dashboard"><svg width="34" height="34" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="9" fill="#00979D"/><circle cx="13" cy="19" r="6" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="25" cy="19" r="6" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M10.5 19h5M22.5 19h5M25 16.5v5" stroke="#fff" stroke-width="2.2"/></svg>SmartLab</a>
+<nav id="nav" aria-label="Негізгі мәзір"></nav><div id="util"></div></div></header>
+<nav id="sub" aria-label="Бөлім беттері" hidden></nav>
 <main id="view" tabindex="-1"><p class="mut">Жүктелуде…</p></main>
-</div>
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--nv);color:#E2E8F0;border-radius:14px;padding:clamp(20px,3vw,36px);margin-bottom:24px}
@@ -127,7 +137,7 @@ main.wide{max-width:none}
 .wire{cursor:pointer}.wire.sel polyline:nth-child(2){stroke-width:4.5}.wire.sel polyline:first-child{stroke:#2563EB;stroke-width:8}
 .running .part{cursor:pointer}.running .pin{pointer-events:none}
 .putab td,.putab th{padding-left:4px;padding-right:4px;overflow-wrap:anywhere}.cert{border:6px double var(--tq);border-radius:12px;background:var(--sf);padding:36px 24px;text-align:center;max-width:820px}.cert h2{font-size:32px;margin:12px 0}.cert .nm{font-size:28px;font-weight:700;border-bottom:2px solid var(--ln);display:inline-block;padding:0 24px 6px}
-@media print{#side,#menuBtn,.noprint,header,#toast{display:none!important}main{margin:0!important}}
+@media print{.bar0,#sub,.pager,.stp,.noprint,header,#toast{display:none!important}main{margin:0!important}}
 .putab{table-layout:fixed;width:100%}.putab select{width:100%;min-width:0;padding-left:4px;padding-right:2px}
 .rp{grid-area:rp;min-width:0}.props{padding:12px;min-height:90px}.sw{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.swb{width:30px;height:30px;border-radius:50%;border:2px solid var(--ln)}.swb.on{outline:3px solid var(--or)}
 .btn.sm2{min-height:36px;padding:0 10px;font-size:14px}select.sm2,input.sm2{min-height:36px}
@@ -142,6 +152,41 @@ ol.ord{padding-left:28px;margin:0 0 10px}ol.ord li{display:flex;flex-wrap:wrap;j
 .anim .cell{width:40px;height:32px;border-radius:6px;border:1px solid var(--ln)}.anim tr.cur td{background:color-mix(in srgb,var(--tq) 12%,transparent)}
 .keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.key{display:flex;flex-direction:column;align-items:center;min-height:64px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);font-size:12px}.key b{font-size:15px}
 .ifl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}
+</style>
+<style>
+.start{display:flex;justify-content:space-between;align-items:center;gap:24px;margin:4px 0 20px}.start h1{margin:0 0 6px}.start p{margin:0;max-width:60ch;color:var(--mut)}.go{display:grid;gap:8px;justify-items:center;flex:none}
+.btn.big{min-height:54px;padding:0 26px;font-size:18px;border-radius:27px}a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.map{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--sf);border-radius:18px;overflow:hidden}
+.pcb{background:var(--nv);padding:22px 22px 22px 14px;position:relative;display:grid;align-content:space-between}
+.pcb::before{content:"";position:absolute;left:31px;top:52px;bottom:52px;width:3px;background:var(--cu)}
+.row{position:relative;display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);align-items:center;min-height:62px}
+.mb{position:relative;display:flex;align-items:center;gap:10px;text-align:left;background:none;border:0;color:#fff;padding:6px 8px 6px 2px;border-radius:24px;min-height:50px;font-weight:600;font-size:15px;line-height:1.25}
+.mb b{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--nv);border:3px solid var(--cu);font:700 14px Geologica,sans-serif}.mb:hover{background:#ffffff14}.mb[aria-pressed=true]{background:#fff;color:#11303A}.mb[aria-pressed=true] b{color:#fff}
+.leds{position:relative;display:flex;gap:10px;padding-left:22px}.leds::before{content:"";position:absolute;left:0;right:22px;top:50%;height:3px;margin-top:-1.5px;background:var(--cu)}
+.led,.ls i,.stp i{display:grid;place-items:center;border-radius:50%;font:700 14px Geologica,sans-serif}
+.led{position:relative;width:44px;height:44px;background:#0F5E69;border:3px solid #7FB3BA;color:#fff;text-decoration:none}.led:hover{border-color:#fff}
+.led.on{background:var(--c);border-color:#fff;color:#10272E;box-shadow:0 0 18px 3px color-mix(in srgb,var(--c) 75%,transparent)}
+.led.nx{border-color:var(--c);animation:wink 1.6s steps(1) infinite}@keyframes wink{50%{background:var(--c);color:#10272E}}
+.mp{padding:26px 26px 18px}.mp h2{font-size:26px;margin-bottom:4px}.mp .out{font-size:17px;color:var(--mut)}.mp ol{list-style:none;margin:0;padding:0}
+.ls{display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;padding:10px;margin:0 -10px;border-radius:12px;text-decoration:none;color:inherit}.ls:hover{background:var(--sf2)}.ls b{display:block;line-height:1.3}.ls small{display:block;font-size:14px;line-height:1.4;color:var(--mut)}
+.ls i{width:38px;height:38px;border:3px solid var(--ln)}.ls.nx i{border-color:var(--tqd)}.ls.on i{background:var(--c);border-color:#11303A;color:#10272E}
+.mt{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 0;padding-top:14px;border-top:1px solid var(--ln);font-weight:600}
+@media(max-width:900px){.start{display:grid;gap:16px}.go{justify-items:start}.map{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr);padding:4px 0 10px}.mb{justify-self:start;padding-right:16px}.leds{padding-left:44px;gap:7px}.leds::before{left:18px;right:auto;width:calc(100% - 60px)}.led{width:40px;height:40px}.mp{padding:20px 16px;scroll-margin-top:60px}}
+.lz:not([data-cur="1"]):not(.all) .lhead h1{font-size:clamp(21px,2.4vw,27px);margin:0}.lz:not([data-cur="1"]):not(.all) .lhead p{display:none}
+.crumb{display:flex;gap:8px;margin:0 0 6px;font-weight:600}.crumb span{color:var(--mut)}.crumb a::after{content:"/";margin-left:8px;color:var(--mut);display:inline-block}
+.lz .lhead{align-items:start;margin-bottom:12px}.lz .lhead h1{margin-bottom:6px}.lz .lhead p{margin:0;max-width:70ch}
+.stp{display:flex;justify-content:space-between;align-items:center;gap:16px;position:sticky;top:64px;z-index:6;background:var(--bg);padding:10px 0;margin-bottom:18px}
+.stp ol{display:flex;flex:1;max-width:760px;justify-content:space-between;gap:4px;list-style:none;margin:0;padding:0;position:relative}.stp ol::before{content:"";position:absolute;left:24px;right:60px;top:50%;height:3px;margin-top:-1.5px;background:var(--cu)}
+.stp button{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 6px;border:0;border-radius:22px;background:var(--bg);font-weight:600}.stp button:hover{background:var(--sf2)}
+.stp i{width:32px;height:32px;border:3px solid var(--mut);background:var(--sf);color:var(--ink)}.stp .ok i{background:#5FD068;border-color:#11303A;color:#10272E}
+.stp [aria-current],.stp [aria-pressed=true]{background:var(--nv)!important;color:#fff!important}.stp [aria-current] i{border-color:#fff}
+.stp>div{display:flex;gap:2px}.stp>div button{padding:0 12px;font-size:15px;color:var(--mut)}
+.step[hidden]{display:none}.step{background:var(--sf);border-radius:18px;padding:clamp(18px,3vw,36px)}.lz.all .step{margin-bottom:18px}.step section.blk{margin-bottom:40px;scroll-margin-top:130px}.step section.blk:last-child{margin-bottom:0}
+#s-mot .card{border:0!important;padding:0}#s-mot h3{display:none}#s-mot p{font:600 clamp(19px,2.1vw,23px)/1.5 Geologica,sans-serif!important;max-width:60ch;margin:0}
+#s-th>.card:first-of-type,#s-terms>.card{border:0;padding:0}#s-th .card>p{max-width:72ch;margin-bottom:1em}.step h2{font-size:25px}
+.opt2{border-top:1px solid var(--ln);padding:10px 0;margin-top:10px}.opt2 summary{cursor:pointer;font-weight:600;min-height:32px}
+.fin{margin-top:28px;padding-top:20px;border-top:3px solid var(--cu)}.pager{display:flex;justify-content:space-between;gap:12px;margin-top:18px}.pager:empty{display:none}.step .tl{margin-bottom:22px}
+@media(max-width:900px){.stp{display:block;top:56px}.stp ol::before{left:24px;right:24px;top:15px}.stp ol button{flex-direction:column;gap:2px;font-size:12px;padding:0 2px;line-height:1.2;background:none}.stp i{width:30px;height:30px}.stp ol [aria-current]{background:none!important;color:var(--ink)!important}.stp ol [aria-current] i{background:var(--nv);color:#fff;border-color:var(--nv)}.stp>div{margin-top:6px;justify-content:flex-end}.stp>div button{min-height:36px;font-size:13px}.lz .lhead{grid-template-columns:minmax(0,1fr);gap:8px}.lz .lhead .tag{justify-self:start}.pager .big{padding:0 18px;font-size:16px}}
 </style>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
@@ -210,7 +255,7 @@ const NAV=[
 ["teacher","Мұғалім кабинеті","Teacher Dashboard","Кабинет учителя","M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"],
 ["profile","Жеке кабинет","Profile","Профиль","M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0"],
 ["prefs","Баптаулар","Settings","Настройки","M12 15a3 3 0 100-6 3 3 0 000 6zM19 12l2-1-1-3-2 .5-1.5-1.5.5-2-3-1-1 2h-2l-1-2-3 1 .5 2L6 7.5 4 7 3 10l2 1v2l-2 1 1 3 2-.5L7.5 18 7 20l3 1 1-2h2l1 2 3-1-.5-2 1.5-1.5 2 .5 1-3-2-1z"]];
-const SLOG={kk:"Үйрен. Бағдарламала. Құрастыр. Жаңалық аш.",en:"Learn. Code. Build. Innovate.",ru:"Учись. Программируй. Собирай. Изобретай."};
+
 
 /* ============ STATE (localStorage, browser-only) ============ */
 const KEY="smartlab.v1";
@@ -934,22 +979,22 @@ function lessonN(n){
   <nav class="steps" aria-label="Сабақ бөлімдері">${secs.map(s=>`<a href="#lesson-${n}" data-jump="${s[0]}">${s[1]}</a>`).join("")}</nav>
   <section class="blk" id="s-goal"><div class="two"><div class="card"><h3>Оқу мақсаттары</h3><p class="sm mut">Сабақ соңында оқушы:</p><ul class="clean">${D.obj.map(o=>`<li>${o}</li>`).join("")}</ul><h3>Алдын ала білім</h3><ul class="clean">${D.prior.map(o=>`<li>${o}</li>`).join("")}</ul></div>
   <div class="card"><h3>Күтілетін нәтижелер</h3><ul class="clean">${D.out.map(o=>`<li>${o}</li>`).join("")}</ul><h3>Аяқтау талаптары</h3><ul class="clean req" id="req">${st.map(r=>`<li class="${r[1]?"ok":""}">${r[0]}</li>`).join("")}</ul></div></div></section>
-  <section class="blk" id="s-mot"><div class="card" style="border-left:5px solid var(--or)"><h3>Өмірлік сұрақ · 3 мин</h3><p style="font-size:18px">${D.mot}</p></div></section>
+  <section class="blk" id="s-mot"><div class="card" style="border-left:5px solid var(--or)"><h3>Өмірлік сұрақ</h3><p style="font-size:18px">${D.mot}</p></div></section>
   <section class="blk" id="s-terms"><h2>Негізгі терминдер</h2><div class="card"><table class="stack"><thead><tr><th>Қазақша</th><th>English</th><th>Мағынасы</th></tr></thead><tbody>${D.terms.map(t=>`<tr><td><b>${t[0]}</b></td><td>${t[1]}</td><td>${t[2]}</td></tr>`).join("")}</tbody></table></div></section>
-  <section class="blk" id="s-th"><h2>Қысқаша теория · 5 мин</h2><div class="card">${D.theory.map(p=>`<p>${p}</p>`).join("")}</div></section>
+  <section class="blk" id="s-th"><h2>Қысқаша теория</h2><div class="card">${D.theory.map(p=>`<p>${p}</p>`).join("")}</div></section>
   <section class="blk" id="s-vid"><h2>Микрооқыту бейнесценарийі · 7 мин</h2><p class="note info sm">Бұл — бейнежазбаға арналған сценарий. Бейнефайл әлі түсірілмеген; кесте транскрипт қызметін де атқарады.</p><div class="card"><table class="stack"><thead><tr><th>Уақыт</th><th>Көрініс</th><th>Диктор мәтіні</th></tr></thead><tbody>${D.video.map(v=>`<tr><td style="white-space:nowrap"><b>${v[0]}</b></td><td>${v[1]}</td><td>${v[2]}</td></tr>`).join("")}</tbody></table></div></section>
-  <section class="blk" id="s-act"><h2>Интерактивті модель: ${esc(L.ia)} · 5 мин</h2><div id="ia"></div></section>
-  <section class="blk" id="s-comp"><h2>Компонент және схема</h2><div class="two"><div class="card"><p>${D.comp}</p></div><div class="card">${D.circuit?`${schem(D.circuit)}<p class="sm" style="margin:8px 0 0"><b>Қосылым:</b> ${D.circuitNote}</p>`:`<p class="sm mut">${D.noCircuit}</p>`}</div></div></section>
+  <section class="blk" id="s-act"><h2>${esc(L.ia)}</h2><div id="ia"></div></section>
+  <section class="blk" id="s-comp"><h2>Бөлшектер мен схема</h2><div class="two"><div class="card"><p>${D.comp}</p></div><div class="card">${D.circuit?`${schem(D.circuit)}<p class="sm" style="margin:8px 0 0"><b>Қосылым:</b> ${D.circuitNote}</p>`:`<p class="sm mut">${D.noCircuit}</p>`}</div></div></section>
   ${D.code?`<section class="blk" id="s-code"><h2>Arduino коды</h2><div class="two"><div><pre class="card" style="font-size:13px;margin:0">${hl(EX[D.code])}</pre></div><div class="card"><h3>Жол-жолымен түсіндірме</h3><table><tbody>${D.lines.map(l=>`<tr><td><code>${esc(l[0])}</code></td><td>${l[1]}</td></tr>`).join("")}</tbody></table></div></div></section>`:""}
-  <section class="blk" id="s-lab"><h2>Практикалық зертхана · 20 мин</h2><div class="two"><div class="card"><h3>Басшылықпен орындау</h3><ol class="clean">${D.guided.map(g=>`<li>${g}</li>`).join("")}</ol>${D.labEx?`<button class="btn p" data-act="openEx" data-ex="${D.labEx}" data-pre="${D.labPre||""}">Зертханада ашу</button> <span class="sm mut">Схема: «${D.labPre?PRESETS[D.labPre][0]:"Оқу стенді"}»</span>`:""}</div><div id="predict"></div></div></section>
-  <section class="blk" id="s-task"><h2>Өзіндік практикалық тапсырма</h2><div class="card"><p>${D.task}</p><textarea class="txt" id="taskN" aria-label="Өзіндік тапсырма жауабы">${esc(R.task||"")}</textarea><div class="tb" style="margin-top:8px"><button class="btn" data-act="saveTaskN" data-n="${n}">Портфолиоға сақтау</button><span class="sm mut" id="taskmsg"></span></div>
-  <h3 style="margin-top:12px">Tinkercad Circuits сілтемесі (міндетті емес)</h3><p class="sm">Егер мұғалім Tinkercad сыныбында тапсырма берсе, схеманы сонда құрастырып, жобаның сілтемесін осында қой — ол портфолиоға және мұғалімге жіберілетін есепке қосылады.</p><div class="tb"><input class="in" id="tkN" type="url" placeholder="https://www.tinkercad.com/things/…" value="${esc(R.tk||"")}" style="flex:1 1 260px" aria-label="Tinkercad сілтемесі"><button class="btn" data-act="saveTkN" data-n="${n}">Сақтау</button><span class="sm" id="tkmsg"></span></div>
-  <h3 style="margin-top:12px">Қосымша тапсырма (қаласаң)</h3><p>${D.extra}</p><textarea class="txt" id="extraN" aria-label="Қосымша тапсырма жауабы">${esc(R.extra||"")}</textarea><div class="tb" style="margin-top:8px"><button class="btn" data-act="saveExtraN" data-n="${n}">Сақтау</button><span class="sm mut" id="extramsg"></span></div></div></section>
+  <section class="blk" id="s-lab"><h2>Зертханада жаса</h2><div class="two"><div class="card"><h3>Басшылықпен орындау</h3><ol class="clean">${D.guided.map(g=>`<li>${g}</li>`).join("")}</ol>${D.labEx?`<button class="btn p" data-act="openEx" data-ex="${D.labEx}" data-pre="${D.labPre||""}">Зертханада ашу</button> <span class="sm mut">Схема: «${D.labPre?PRESETS[D.labPre][0]:"Оқу стенді"}»</span>`:""}</div><div id="predict"></div></div></section>
+  <section class="blk" id="s-task"><h2>Өз тапсырмаң</h2><div class="card"><p>${D.task}</p><textarea class="txt" id="taskN" aria-label="Өзіндік тапсырма жауабы">${esc(R.task||"")}</textarea><div class="tb" style="margin-top:8px"><button class="btn" data-act="saveTaskN" data-n="${n}">Портфолиоға сақтау</button><span class="sm mut" id="taskmsg"></span></div>
+  <details class="opt2"><summary>Tinkercad Circuits сілтемесі (міндетті емес)</summary><p class="sm">Егер мұғалім Tinkercad сыныбында тапсырма берсе, схеманы сонда құрастырып, жобаның сілтемесін осында қой — ол портфолиоға және мұғалімге жіберілетін есепке қосылады.</p><div class="tb"><input class="in" id="tkN" type="url" placeholder="https://www.tinkercad.com/things/…" value="${esc(R.tk||"")}" style="flex:1 1 260px" aria-label="Tinkercad сілтемесі"><button class="btn" data-act="saveTkN" data-n="${n}">Сақтау</button><span class="sm" id="tkmsg"></span></div></details>
+  <details class="opt2"><summary>Қосымша тапсырма (қаласаң)</summary><p>${D.extra}</p><textarea class="txt" id="extraN" aria-label="Қосымша тапсырма жауабы">${esc(R.extra||"")}</textarea><div class="tb" style="margin-top:8px"><button class="btn" data-act="saveExtraN" data-n="${n}">Сақтау</button><span class="sm mut" id="extramsg"></span></div></details></div></section>
   <section class="blk" id="s-mis"><h2>Жиі кездесетін қателер</h2><div class="grid">${D.mist.map(m=>`<div class="card"><b>${m[0]}</b><p class="mut sm" style="margin:6px 0 0">${m[1]}</p></div>`).join("")}</div></section>
   <section class="blk" id="s-dbg"><h2>Жөндеу тапсырмасы</h2>${D.debug.code?`<pre class="card" style="font-size:13px">${hl(D.debug.code)}</pre>`:""}<div id="debug"></div></section>
-  <section class="blk" id="s-quiz"><h2>Тест: 5 сұрақ · 3 мин</h2><div id="quizN"></div></section>
+  <section class="blk" id="s-quiz"><h2>Тест: 5 сұрақ</h2><div id="quizN"></div></section>
   <section class="blk" id="s-crit"><h2>Бағалау критерийлері мен дескрипторлар</h2><div class="card"><table class="stack"><thead><tr><th>Критерий</th><th>Дескриптор</th><th>Балл</th></tr></thead><tbody>${D.crit.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td>${c[2]}</td></tr>`).join("")}<tr><td><b>Барлығы</b></td><td></td><td><b>${D.crit.reduce((a,c)=>a+ +c[2],0)}</b></td></tr></tbody></table></div></section>
-  <section class="blk" id="s-refl"><h2>Рефлексия · 2 мин</h2><div class="card"><label for="r1"><b>1. Бүгін не білдім?</b></label><textarea class="txt" id="r1">${esc(R.r1||"")}</textarea><label for="r2"><b>2. Не қиын болды?</b></label><textarea class="txt" id="r2">${esc(R.r2||"")}</textarea><label for="r3"><b>3. Бұл білімді қайда қолдана аламын?</b></label><textarea class="txt" id="r3">${esc(R.r3||"")}</textarea>
+  <section class="blk" id="s-refl"><h2>Рефлексия</h2><div class="card"><label for="r1"><b>1. Бүгін не білдім?</b></label><textarea class="txt" id="r1">${esc(R.r1||"")}</textarea><label for="r2"><b>2. Не қиын болды?</b></label><textarea class="txt" id="r2">${esc(R.r2||"")}</textarea><label for="r3"><b>3. Бұл білімді қайда қолдана аламын?</b></label><textarea class="txt" id="r3">${esc(R.r3||"")}</textarea>
   <fieldset style="border:0;padding:0;margin:12px 0"><legend><b>Өзіндік бағалау</b></legend>${["Толық түсіндім","Жартылай түсіндім","Көмек керек"].map((t,i)=>`<label style="display:inline-flex;gap:6px;align-items:center;margin-right:16px;min-height:44px"><input type="radio" name="self" value="${i}" ${R.self==i?"checked":""}> ${t}</label>`).join("")}</fieldset>
   <div class="tb"><button class="btn p" data-act="saveReflN" data-n="${n}">Рефлексияны сақтау</button><span class="sm" id="reflmsg" aria-live="polite"></span></div></div></section>
   <section class="blk" id="s-meth"><h2>Онлайн оқыту әдістері осы сабақта</h2><div class="card"><table class="stack"><thead><tr><th>Әдіс</th><th>Қалай жүзеге асады</th></tr></thead><tbody>${D.meth.map(m=>`<tr><td><b>${m[0]}</b></td><td>${m[1]}</td></tr>`).join("")}</tbody></table></div></section>
@@ -1021,7 +1066,7 @@ function trEl(root){
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>CYR.test(n.nodeValue)&&!n.parentElement?.closest(SKIP)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
   const list=[];while(w.nextNode())list.push(w.currentNode);list.forEach(trTextNode);
   const els=[root,...root.querySelectorAll("[placeholder],[aria-label],[title]")];
-  for(const e of els){if((e.matches?.("input,textarea")?e.parentElement:e)?.closest?.(".notr"))continue;let d=TR.attr.get(e);if(!d)TR.attr.set(e,d={});for(const a of ["placeholder","aria-label","title"]){const v=e.getAttribute?.(a);if(v&&CYR.test(v)&&d[a]!==v){const t=trText(v);d[a]=t;if(t!==v)e.setAttribute(a,t)}}}
+  for(const e of els){if((e.matches?.("input,textarea,select")?e.parentElement:e)?.closest?.(".notr"))continue;let d=TR.attr.get(e);if(!d)TR.attr.set(e,d={});for(const a of ["placeholder","aria-label","title"]){const v=e.getAttribute?.(a);if(v&&CYR.test(v)&&d[a]!==v){const t=trText(v);d[a]=t;if(t!==v)e.setAttribute(a,t)}}}
   if(root.tagName==="SVG"||root.closest?.("svg"))root.querySelectorAll("title").forEach(trEl);
 }
 function trTextNode(n){if(!n.isConnected||TR.done.get(n)===n.nodeValue)return;if(!CYR.test(n.nodeValue)||n.parentElement?.closest(SKIP))return;if(trBlock(n))return;const t=trText(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t;TR.done.set(n,n.nodeValue)}
@@ -1029,9 +1074,17 @@ new MutationObserver(ms=>{if(!TR.dict)return;for(const m of ms){if(m.type==="cha
 
 /* ============ ROUTER & NAV ============ */
 const tr=(row)=>S.lang==="en"?row[2]:S.lang==="ru"?row[3]:row[1];
-function drawNav(){
-  $("#nav").innerHTML=NAV.map(r=>`<a href="#${r[0]}" data-r="${r[0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${r[4]}"/></svg>${esc(tr(r))}</a>`).join("");
-  $("#slogan").textContent=SLOG[S.lang]||SLOG.kk;
+// Төрт бөлім: [бірінші бет, kk, en, ru, беттері]. Мұғалім мен баптау бөлек тұрады.
+const HUB=[["dashboard","Курс","Course","Курс",["dashboard","lesson"]],["lab","Зертхана","Lab","Лаборатория",["lab","challenges","playground"]],["components","Анықтамалық","Reference","Справочник",["components","projects"]],["portfolio","Менің жұмысым","My work","Моя работа",["portfolio","analytics","tests","achievements","profile","cert"]]];
+const UTIL=[["teacher","Мұғалімге","For teachers","Учителю",["teacher","course"]],["prefs","Баптаулар","Settings","Настройки",["prefs"]]];
+const nrow=r=>NAV.find(x=>x[0]===r),ico=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>`;
+function drawNav(h){
+  const cur=g=>g[4].includes(h)?' aria-current="page"':"";
+  $("#nav").innerHTML=HUB.map(g=>`<a href="#${g[0]}" data-g="${g[0]}"${cur(g)}>${ico(nrow(g[0])[4])}<span class="notr">${tr(g)}</span></a>`).join("");
+  $("#util").innerHTML=`<select id="langT" class="notr" aria-label="${tr([0,"Тіл","Language","Язык"])}">${[["kk","ҚАЗ"],["ru","РУС"],["en","ENG"]].map(l=>`<option value="${l[0]}" ${S.lang===l[0]?"selected":""}>${l[1]}</option>`).join("")}</select>`+UTIL.map(g=>`<a class="notr" href="#${g[0]}" data-g="${g[0]}" title="${tr(g)}" aria-label="${tr(g)}"${cur(g)}>${ico(nrow(g[0])[4])}</a>`).join("");
+  $("#langT").onchange=e=>{S.lang=e.target.value;save();location.reload()};
+  const g=[...HUB,...UTIL].find(g=>g[4].includes(h)),t=g&&h!=="dashboard"&&h!=="lesson"?g[4].filter(nrow):[];
+  $("#sub").hidden=t.length<2;$("#sub").innerHTML=t.length<2?"":t.map(r=>`<a class="notr" href="#${r}" data-r="${r}"${r===h?' aria-current="page"':""}>${tr(nrow(r))}</a>`).join("");
   document.documentElement.lang=S.lang==="en"?"en":S.lang==="ru"?"ru":"kk";
 }
 let curLesson=1;
@@ -1039,13 +1092,13 @@ const V={};
 function route(){
   stopSim();
   let h=(location.hash||"#dashboard").slice(1);
-  let m=h.match(/^lesson-(\d+)$/);if(m){curLesson=+m[1];h="lesson"}
+  let m=h.match(/^lesson-(\d+)(?:-([1-5t]))?$/),tst;if(m){curLesson=Math.min(34,Math.max(1,+m[1]));if(m[2])(S.step||(S.step={}))[curLesson]=m[2];h="lesson"}
+  if(tst=h.match(/^tests-(\w+)$/))h="tests";
   if(!V[h])h="dashboard";
-  document.querySelectorAll("#nav a").forEach(a=>a.removeAttribute("aria-current"));
-  document.querySelectorAll("#nav a").forEach(a=>{if(a.dataset.r===h)a.setAttribute("aria-current","page")});
+  drawNav(h);
   $("#view").classList.toggle("wide",h==="lab");$("#view").innerHTML=V[h]();
   if(AFTER[h])AFTER[h]();
-  $("#side").classList.remove("open");$("#menuBtn").setAttribute("aria-expanded","false");
+  if(tst){const b=$(tst[1]==="final"?"#finalT":"#modt"+tst[1])?.closest(".card");if(b){b.style.scrollMarginTop="80px";b.scrollIntoView();return}}
   window.scrollTo(0,0);
 }
 const AFTER={};
@@ -1054,26 +1107,31 @@ function l1Status(){return [["Құрылғыларды топтау: кемін�
 const doneCount=()=>LESSONS.filter(l=>lessonDone(l.n)).length;
 
 /* ============ VIEWS ============ */
+// Әр модульдің шам түсі және оқушы соңында не жасай алатыны
+const MCOL=["#FF5A4F","#FF9F2E","#FFD23F","#5FD068","#35C9E8","#7FA8FF","#C79BFF","#FFFFFF"];
+const MOUT=["Платадағы шамды өзің жыпылықтатасың.","Шамға шарт пен қайталауды үйретесің.","Бағдаршам мен әуен жасайсың.","Қараңғыда өзі жанатын шам мен қозғалыс дабылын жасайсың.","Экранға өз мәтінің мен суретіңді шығарасың.","Көлік келгенде ашылатын шлагбаум жасайсың.","Ақылды үй, автотұрақ және жылыжай құрастырасың.","Өз құрылғыңды ойлап тауып, қорғайсың."];
+let mapSel=0;
+const nextL=()=>LESSONS.find(l=>!lessonDone(l.n));
 V.dashboard=()=>{
-  const x=xpTotal(),lv=level(x),dc=doneCount();
-  const next=LESSONS.find(l=>!lessonDone(l.n));
-  const pct=Math.round(dc/34*100);
-  const hist=S.hist.slice(-6).reverse();
-  return `<div class="hero"><div><p class="mut" style="margin:0 0 8px">${S.name?("Сәлем, <span class=\"notr\">"+esc(S.name)+"</span>!"):"Сәлем!"} · 7-сынып · Информатика және робототехника</p>
-  <h1>Arduino-ны нөлден бастап үйрен — жабдықсыз, браузерде</h1>
-  <p class="mut">34 сабақ, 8 модуль, виртуалды зертхана. Барлық 34 сабақ толық дайын.</p>
-  <div class="tb" style="margin-top:16px"><a class="btn p" style="display:inline-flex;align-items:center;text-decoration:none" href="#lesson-${next?next.n:1}">${dc?"Келесі сабақ: "+(next?next.n:34):"1-сабақты бастау"}</a><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none;background:transparent;color:#fff;border-color:#334155" href="#lab">Зертханаға өту</a></div></div>
-  <div>${unoSVG(true)}</div></div>
-  <div class="grid" style="margin-bottom:24px">
+  const dc=doneCount(),nx=nextL(),n=nx?nx.n:34;if(!mapSel)mapSel=nx?nx.m:8;
+  return `<div class="start"><div><h1>${dc===34?"34 шамның бәрі жанды!":dc?`Жанған шам: ${dc}. Қалғаны: ${34-dc}.`:"Әр сабақ — бір шам. 34-ін де жақ!"}</h1>
+  <p>${dc===34?"Курсты аяқтадың. Сертификатыңды ал.":"Сабақты аяқтасаң, платада оның шамы жанады. Құрылғы керек емес: бәрі осы браузерде."}</p></div>
+  <div class="go"><a class="btn p big" href="${dc===34?"#cert":"#lesson-"+n}">${dc===34?"Сертификатты ашу":dc?`${n}-сабақты ашу`:"1-сабақты бастау"}</a>${dc||S.diag?"":'<a class="sm" href="#tests">Алдымен білімімді тексергім келеді</a>'}</div></div>
+  <div class="map"><div class="pcb">${MODS.map(m=>`<div class="row" style="--c:${MCOL[m.n-1]}"><button type="button" class="mb" data-m="${m.n}" aria-pressed="${m.n===mapSel}"><b>${m.n}</b><span>${esc(m.t)}</span></button><div class="leds">${m.l.map(([k,t])=>`<a class="led${lessonDone(k)?" on":""}${nx&&k===n?" nx":""}" href="#lesson-${k}" aria-label="${k}-сабақ. ${esc(t)}" title="${esc(t)}">${k}</a>`).join("")}</div></div>`).join("")}</div>
+  <div class="mp" id="mp">${mapPanel()}</div></div>
+  ${storeOK?"":`<p class="note" style="margin-top:16px">Браузер деректерді сақтауға рұқсат бермеді: прогресс бетті жапқанда жоғалады.</p>`}`;
+};
+function mapPanel(){const m=MODS[mapSel-1],nx=nextL(),q=S.quiz["mod"+mapSel];
+  return `<h2>${esc(m.t)}</h2><p class="out">${MOUT[mapSel-1]}</p><ol>${m.l.map(([k,t,o])=>`<li><a class="ls${lessonDone(k)?" on":""}${nx&&nx.n===k?" nx":""}" style="--c:${MCOL[mapSel-1]}" href="#lesson-${k}"><i aria-hidden="true">${k}</i><span><b>${esc(t)}</b><small>${esc(o)}</small></span></a></li>`).join("")}</ol><p class="mt"><a href="#tests-${mapSel}">Модуль тесті</a>${q?`<b>${q.best} / ${q.max}</b>`:""}${mapSel===8?'<a href="#tests-final">Қорытынды тест</a>':""}</p>`}
+AFTER.dashboard=()=>{$(".pcb").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;mapSel=+b.dataset.m;document.querySelectorAll(".mb").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#mp").innerHTML=mapPanel();if(innerWidth<=900)$("#mp").scrollIntoView({behavior:S.rm?"auto":"smooth"})}};
+// Жалпы көрсеткіштер мен тарих «Менің жұмысым → Оқу нәтижелері» бетінде
+const sumHTML=()=>{const x=xpTotal(),lv=level(x),dc=doneCount(),next=nextL(),pct=Math.round(dc/34*100),hist=S.hist.slice(-6).reverse();return `<div class="grid" style="margin-bottom:24px">
    <div class="card kpi"><span>Аяқталған сабақтар</span><b>${dc} / 34</b><div class="bar" style="margin-top:10px"><i style="width:${pct}%"></i></div></div>
    <div class="card kpi"><span>Жинаған XP</span><b>${x}</b><span>${esc(lv.name)}${lv.next?` · келесі деңгейге ${lv.next-x} XP`:""}</span></div>
    <div class="card kpi"><span>Ағымдағы модуль</span><b>${next?next.m:8}</b><span>${esc(MODS[(next?next.m:8)-1].t)}</span></div>
    <div class="card kpi"><span>Зертханада іске қосу</span><b>${S.runs}</b><span>Сақталған скетч: ${S.sk.length}</span></div>
   </div>
-  <div class="two"><div class="card"><h3>Ұсынылатын келесі қадам</h3>${next?`<p><b>${next.n}-сабақ. ${esc(next.t)}</b></p><p class="mut">${esc(next.o)}</p>${next.ready?`<a class="btn p" style="display:inline-flex;align-items:center;text-decoration:none" href="#lesson-${next.n}">Ашу</a>`:`<p class="tag wip">Мазмұны дайындалуда</p><p class="sm mut" style="margin-top:8px">Әзірге зертханадағы интерактивті тапсырмаларды орындай аласың.</p><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#challenges">Тапсырмалар</a>`}`:"<p>Барлық сабақ аяқталды!</p>"}</div>
-  <div class="card"><h3>Оқу тарихы</h3>${hist.length?`<table><tbody>${hist.map(h=>`<tr><td class="mut sm" style="white-space:nowrap">${fmtD(h.t)}</td><td>${esc(h.e)}</td></tr>`).join("")}</tbody></table>`:`<div class="empty">Әзірге әрекет жоқ. 1-сабақты бастағанда, мұнда сенің нақты нәтижелерің пайда болады.</div>`}</div></div>
-  ${storeOK?"":`<p class="note" style="margin-top:16px">Браузер деректерді сақтауға рұқсат бермеді: прогресс бетті жапқанда жоғалады.</p>`}`;
-};
+<div class="card"><h3>Оқу тарихы</h3>${hist.length?`<table><tbody>${hist.map(h=>`<tr><td class="mut sm" style="white-space:nowrap">${fmtD(h.t)}</td><td>${esc(h.e)}</td></tr>`).join("")}</tbody></table>`:`<div class="empty">Әзірге әрекет жоқ. 1-сабақты бастағанда, мұнда сенің нақты нәтижелерің пайда болады.</div>`}</div>`};
 
 V.course=()=>`<h1>Оқу бағдарламасы</h1><p class="mut">34 академиялық сағат · 8 модуль · әр сабақ 45 минут</p>
 <div class="card" style="margin-bottom:22px"><h3>Модульдер бойынша сағат саны</h3>${MODS.map(m=>`<div style="display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 36px;gap:10px;align-items:center;margin:6px 0"><span class="sm">${m.n}. ${esc(m.t)}</span><div class="bar"><i style="width:${m.l.length/6*100}%"></i></div><b class="sm">${m.l.length}</b></div>`).join("")}<p class="sm mut" style="margin:10px 0 0">Барлығы: ${LESSONS.length} сағат.</p></div>
@@ -1099,36 +1157,36 @@ function lesson1(){
   <section class="blk" id="s-goal"><div class="two"><div class="card"><h3>Оқу мақсаттары</h3><p class="sm mut">Сабақ соңында оқушы:</p><ul class="clean">${L1.obj.map(o=>`<li>${o}</li>`).join("")}</ul><h3>Алдын ала білім</h3><ul class="clean">${L1.prior.map(o=>`<li>${o}</li>`).join("")}</ul></div>
   <div class="card"><h3>Күтілетін нәтижелер</h3><ul class="clean">${L1.out.map(o=>`<li>${o}</li>`).join("")}</ul><h3>Аяқтау талаптары</h3><ul class="clean req" id="req">${st.map(r=>`<li class="${r[1]?"ok":""}">${r[0]}</li>`).join("")}</ul></div></div></section>
 
-  <section class="blk" id="s-mot"><div class="card" style="border-left:5px solid var(--or)"><h3>Өмірлік сұрақ · 3 мин</h3><p style="font-size:18px">${L1.mot}</p></div></section>
+  <section class="blk" id="s-mot"><div class="card" style="border-left:5px solid var(--or)"><h3>Өмірлік сұрақ</h3><p style="font-size:18px">${L1.mot}</p></div></section>
 
   <section class="blk" id="s-terms"><h2>Негізгі терминдер</h2><div class="card"><table class="stack"><thead><tr><th>Қазақша</th><th>English</th><th>Мағынасы</th></tr></thead><tbody>${L1.terms.map(t=>`<tr><td><b>${t[0]}</b></td><td>${t[1]}</td><td>${t[2]}</td></tr>`).join("")}</tbody></table></div></section>
 
-  <section class="blk" id="s-th"><h2>Қысқаша теория · 5 мин</h2><div class="two"><div class="card">${L1.theory.map(p=>`<p>${p}</p>`).join("")}</div>
+  <section class="blk" id="s-th"><h2>Қысқаша теория</h2><div class="two"><div class="card">${L1.theory.map(p=>`<p>${p}</p>`).join("")}</div>
   <div class="card"><h3>Интерактивті түсіндірме: кіріс → өңдеу → шығыс</h3><p class="sm mut">Қараңғылық деңгейін өзгерт те, автоматты көше шамының әр кезеңін бақыла.</p>${ipoSVG()}<label class="sm" for="dark">Қараңғылық: <b id="darkv">20</b>%</label><input type="range" id="dark" min="0" max="100" value="20"><p class="sm" id="darkt" aria-live="polite"></p></div></div>
   <div class="card" style="margin-top:16px"><h3>Компонентпен танысу: Arduino UNO</h3><div class="two"><div>${unoSVG(false)}</div><div><p>Arduino UNO R3 платасының «миы» — <b>ATmega328P</b> микроконтроллері. Ол 5 В кернеуде, 16 МГц жиілікте жұмыс істейді. Платада 14 цифрлық және 6 аналогтық пин бар. Платаның бөліктерін 2-сабақта толық зерттейміз.</p><p class="sm mut">Бұл сабақта электрондық схема құрастырмаймыз: алғашқы тізбекті 3-сабақта жинаймыз. Сондықтан мұнда схема берілмейді.</p><a href="#components" class="sm">Компоненттер кітапханасында толығырақ →</a></div></div></div></section>
 
   <section class="blk" id="s-vid"><h2>Микрооқыту бейнесценарийі · 7 мин</h2><p class="note info sm">Бұл — бейнежазбаға арналған сценарий. Бейнефайл әлі түсірілмеген. Сценарийді мұғалім жазып алуы немесе оқушы мәтін ретінде оқуы мүмкін (транскрипт қызметін де атқарады).</p><div class="card"><table class="stack"><thead><tr><th>Уақыт</th><th>Көрініс</th><th>Диктор мәтіні</th></tr></thead><tbody>${L1.video.map(v=>`<tr><td style="white-space:nowrap"><b>${v[0]}</b></td><td>${v[1]}</td><td>${v[2]}</td></tr>`).join("")}</tbody></table></div></section>
 
-  <section class="blk" id="s-act"><h2>Интерактивті жаттығу: қай құрылғыда микроконтроллер бар? · 5 мин</h2><p class="mut">Әр құрылғы үшін таңда. Жауаптан кейін түсіндірме шығады. Табыс критерийі: кемінде 8/10.</p><div id="classify"></div></section>
+  <section class="blk" id="s-act"><h2>Интерактивті жаттығу: қай құрылғыда микроконтроллер бар?</h2><p class="mut">Әр құрылғы үшін таңда. Жауаптан кейін түсіндірме шығады. Табыс критерийі: кемінде 8/10.</p><div id="classify"></div></section>
 
   <section class="blk" id="s-ipo"><h2>Сәйкестендіру: кіріс, өңдеу, шығыс</h2><p class="mut">Компонентті тиісті аймаққа сүйре. Пернетақта не сенсорлы экран үшін: алдымен компонентті, содан кейін аймақты бас.</p><div id="ipo"></div></section>
 
   <section class="blk" id="s-code"><h2>Алғашқы скетчпен танысу</h2><div class="two"><div><pre class="card" style="font-size:13.5px;margin:0">${hl(L1.blink)}</pre></div><div class="card"><h3>Жол-жолымен түсіндірме</h3><table><tbody>${L1.lines.map(l=>`<tr><td><code>${esc(l[0])}</code></td><td>${l[1]}</td></tr>`).join("")}</tbody></table></div></div></section>
 
-  <section class="blk" id="s-lab"><h2>Виртуалды тәжірибе: болжа да тексер · 20 мин</h2><div class="two"><div class="card"><h3>1. Басшылықпен тәжірибе</h3><ol class="clean"><li>«Зертханада ашу» батырмасын бас: Blink скетчі зертханаға жүктеледі.</li><li>«Іске қосу» батырмасын бас. Платадағы <b>L</b> жарықдиоды 1 секунд сайын жанып-сөнуін бақыла.</li><li>Төмендегі сұраққа алдымен жауап бер, содан кейін delay мәнін 200-ге өзгертіп, тексер.</li></ol><button class="btn p" data-act="openBlink">Зертханада ашу</button></div><div id="predict"></div></div></section>
+  <section class="blk" id="s-lab"><h2>Виртуалды тәжірибе: болжа да тексер</h2><div class="two"><div class="card"><h3>1. Басшылықпен тәжірибе</h3><ol class="clean"><li>«Зертханада ашу» батырмасын бас: Blink скетчі зертханаға жүктеледі.</li><li>«Іске қосу» батырмасын бас. Платадағы <b>L</b> жарықдиоды 1 секунд сайын жанып-сөнуін бақыла.</li><li>Төмендегі сұраққа алдымен жауап бер, содан кейін delay мәнін 200-ге өзгертіп, тексер.</li></ol><button class="btn p" data-act="openBlink">Зертханада ашу</button></div><div id="predict"></div></div></section>
 
-  <section class="blk" id="s-task"><h2>Өзіндік практикалық тапсырма</h2><div class="card"><p>Үйіңнен микроконтроллері бар <b>3 құрылғы</b> тап. Әрқайсысы үшін кірісін, өңдеуін және шығысын жаз. Мысалы: <i>«Кондиционер: кіріс — температура сенсоры; өңдеу — микроконтроллер бөлме температурасын қалаған мәнмен салыстырады; шығыс — желдеткіш пен компрессор»</i>.</p><textarea class="txt" id="task1" aria-label="Өзіндік тапсырма жауабы">${esc(S.refl.task||"")}</textarea><div class="tb" style="margin-top:8px"><button class="btn" data-act="saveTask">Портфолиоға сақтау</button><span class="sm mut" id="taskmsg"></span></div>
-  <h3 style="margin-top:12px">Қосымша тапсырма (қаласаң)</h3><p>Мектебіңдегі бір мәселені ойла (мысалы, дәлізде жарық бос жанады). Оны Arduino қалай шеше алатынын кіріс–өңдеу–шығыс арқылы сипатта.</p><textarea class="txt" id="extra1" aria-label="Қосымша тапсырма жауабы">${esc(S.refl.extra||"")}</textarea><div class="tb" style="margin-top:8px"><button class="btn" data-act="saveExtra">Сақтау</button><span class="sm mut" id="extramsg"></span></div></div></section>
+  <section class="blk" id="s-task"><h2>Өз тапсырмаң</h2><div class="card"><p>Үйіңнен микроконтроллері бар <b>3 құрылғы</b> тап. Әрқайсысы үшін кірісін, өңдеуін және шығысын жаз. Мысалы: <i>«Кондиционер: кіріс — температура сенсоры; өңдеу — микроконтроллер бөлме температурасын қалаған мәнмен салыстырады; шығыс — желдеткіш пен компрессор»</i>.</p><textarea class="txt" id="task1" aria-label="Өзіндік тапсырма жауабы">${esc(S.refl.task||"")}</textarea><div class="tb" style="margin-top:8px"><button class="btn" data-act="saveTask">Портфолиоға сақтау</button><span class="sm mut" id="taskmsg"></span></div>
+  <details class="opt2"><summary>Қосымша тапсырма (қаласаң)</summary><p>Мектебіңдегі бір мәселені ойла (мысалы, дәлізде жарық бос жанады). Оны Arduino қалай шеше алатынын кіріс–өңдеу–шығыс арқылы сипатта.</p><textarea class="txt" id="extra1" aria-label="Қосымша тапсырма жауабы">${esc(S.refl.extra||"")}</textarea><div class="tb" style="margin-top:8px"><button class="btn" data-act="saveExtra">Сақтау</button><span class="sm mut" id="extramsg"></span></div></details></div></section>
 
   <section class="blk" id="s-mis"><h2>Жиі кездесетін қателер</h2><div class="grid">${L1.mist.map(m=>`<div class="card"><b>${m[0]}</b><p class="mut sm" style="margin:6px 0 0">${m[1]}</p></div>`).join("")}</div></section>
 
   <section class="blk" id="s-dbg"><h2>Жөндеу тапсырмасы</h2><div id="debug"></div></section>
 
-  <section class="blk" id="s-quiz"><h2>Тест: 5 сұрақ · 3 мин</h2><div id="quiz1"></div></section>
+  <section class="blk" id="s-quiz"><h2>Тест: 5 сұрақ</h2><div id="quiz1"></div></section>
 
   <section class="blk" id="s-crit"><h2>Бағалау критерийлері мен дескрипторлар</h2><div class="card"><table class="stack"><thead><tr><th>Критерий</th><th>Дескриптор</th><th>Балл</th></tr></thead><tbody>${L1.crit.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td>${c[2]}</td></tr>`).join("")}<tr><td><b>Барлығы</b></td><td></td><td><b>9</b></td></tr></tbody></table><p class="sm mut" style="margin:10px 0 0">Сабақ балы курстың 100 балдық жүйесіндегі «Интерактивті жаттығулар» (15) және «Теориялық білім» (15) бөлімдеріне есептеледі.</p></div></section>
 
-  <section class="blk" id="s-refl"><h2>Рефлексия · 2 мин</h2><div class="card"><label for="r1"><b>1. Бүгін не білдім?</b></label><textarea class="txt" id="r1">${esc(S.refl.r1||"")}</textarea><label for="r2"><b>2. Не қиын болды?</b></label><textarea class="txt" id="r2">${esc(S.refl.r2||"")}</textarea><label for="r3"><b>3. Arduino арқылы қандай мәселені шешкім келеді?</b></label><textarea class="txt" id="r3">${esc(S.refl.r3||"")}</textarea>
+  <section class="blk" id="s-refl"><h2>Рефлексия</h2><div class="card"><label for="r1"><b>1. Бүгін не білдім?</b></label><textarea class="txt" id="r1">${esc(S.refl.r1||"")}</textarea><label for="r2"><b>2. Не қиын болды?</b></label><textarea class="txt" id="r2">${esc(S.refl.r2||"")}</textarea><label for="r3"><b>3. Arduino арқылы қандай мәселені шешкім келеді?</b></label><textarea class="txt" id="r3">${esc(S.refl.r3||"")}</textarea>
   <fieldset style="border:0;padding:0;margin:12px 0"><legend><b>Өзіндік бағалау</b></legend>${["Толық түсіндім","Жартылай түсіндім","Көмек керек"].map((t,i)=>`<label style="display:inline-flex;gap:6px;align-items:center;margin-right:16px;min-height:44px"><input type="radio" name="self" value="${i}" ${S.refl.self==i?"checked":""}> ${t}</label>`).join("")}</fieldset>
   <div class="tb"><button class="btn p" data-act="saveRefl">Рефлексияны сақтау</button><span class="sm" id="reflmsg" aria-live="polite"></span></div></div></section>
 
@@ -1202,9 +1260,34 @@ AFTER.lesson=()=>{
   document.querySelectorAll("[data-jump]").forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.jump).scrollIntoView({behavior:S.rm?"auto":"smooth"});document.querySelectorAll(".steps a").forEach(x=>x.classList.toggle("on",x===a))});
 };
 
+/* ---- lesson player: the sections of both templates are grouped into five pupil steps + a teacher part ---- */
+const STEPS=[["Түсін",["s-mot","s-th","s-terms"]],["Байқап көр",["s-act","s-ipo"]],["Құрастыр",["s-comp","s-code","s-lab"]],["Өзің жаса",["s-task","s-dbg","s-mis"]],["Тексер",["s-quiz","s-refl"]]];
+const renderLessonParts=AFTER.lesson;
+AFTER.lesson=()=>{
+  renderLessonParts();const v=$("#view"),n=curLesson,L=LESSONS[n-1],box=document.createElement("div"),g=id=>document.getElementById(id);
+  box.className="lz";
+  const tl=v.querySelector(".tl"),tag=$("#l1tag"),req=$("#req"),rh=req.previousElementSibling;
+  box.innerHTML=`<p class="crumb"><a href="#dashboard">Курс</a><span>${esc(MODS[L.m-1].t)}</span></p><div class="lhead"><div><h1>${n}. ${esc(L.t)}</h1><p class="mut">${esc(L.o)}</p></div></div>
+  <div class="stp"><ol>${STEPS.map((x,i)=>`<li><button type="button" data-st="${i+1}"><i aria-hidden="true">${i+1}</i>${x[0]}</button></li>`).join("")}</ol><div><button type="button" data-st="t">Мұғалімге</button><button type="button" id="allB" aria-pressed="false">Бәрі бір бетте</button></div></div>`;
+  const add=(k,title,ids)=>{const d=document.createElement("div");d.className="step";d.dataset.step=k;d.setAttribute("role","group");d.setAttribute("aria-label",title);ids.forEach(id=>g(id)&&d.append(g(id)));box.append(d);return d};
+  STEPS.forEach((x,i)=>add(String(i+1),x[0],x[1]));
+  const rq=document.createElement("div");rq.className="fin";rq.append(rh,req);box.querySelector('[data-step="5"]').append(rq);
+  const T=add("t","Мұғалімге",["s-goal","s-vid","s-crit","s-meth"]);T.prepend(tl);T.insertAdjacentHTML("afterbegin","<h2>Сабақ жоспары, 45 минут</h2>");
+  box.querySelector(".lhead").append(tag);const pg=document.createElement("div");pg.className="pager";box.append(pg);
+  v.replaceChildren(box);
+  const marks=()=>{const x=S.xp,ok={2:n===1?x["l1-classify"]&&x["l1-ipo"]:x[`l${n}-ia`],3:x[`l${n}-predict`],4:x[`l${n}-debug`]||x[`l${n}-task`],5:x[`l${n}-quiz`]&&x[`l${n}-refl`]};ok[1]=Object.values(ok).some(Boolean);box.querySelectorAll(".stp ol [data-st]").forEach(b=>b.classList.toggle("ok",!!ok[b.dataset.st]))};
+  const go=(k,user)=>{S.step=S.step||{};S.step[n]=k;box.dataset.cur=k;const all=!!S.all,i=+k;save();box.classList.toggle("all",all);$("#allB").setAttribute("aria-pressed",all);
+    box.querySelectorAll(".step").forEach(d=>d.hidden=!all&&d.dataset.step!==k);if(all)box.querySelectorAll("details").forEach(d=>d.open=true);
+    box.querySelectorAll(".stp [data-st]").forEach(b=>{if(!all&&b.dataset.st===k)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});marks();
+    pg.innerHTML=all||k==="t"?"":(i>1?`<button type="button" class="btn" data-st="${i-1}">Артқа</button>`:"<span></span>")+(i<5?`<button type="button" class="btn p big" data-st="${i+1}">Келесі: ${STEPS[i][0]}</button>`:n<34?`<a class="btn p big" href="#lesson-${n+1}">${n+1}-сабаққа өту</a>`:`<a class="btn p big" href="#dashboard">Картаға оралу</a>`);
+    if(user){history.replaceState(null,"",`#lesson-${n}-${k}`);window.scrollTo(0,0)}};
+  box.addEventListener("click",e=>{const b=e.target.closest("[data-st]");if(b){S.all=false;go(b.dataset.st,1)}else if(e.target.closest("#allB")){S.all=!S.all;go(S.step[n],1)}else setTimeout(()=>box.isConnected&&marks(),0)});
+  go(/^([1-5]|t)$/.test(S.step?.[n])?S.step[n]:"1");
+};
+
 /* ---- SVG pieces ---- */
 function ipoSVG(){return `<svg id="ipoS" viewBox="0 0 420 170" role="img" aria-label="Автоматты көше шамы: фоторезистор, Arduino, шам"><rect id="sky" x="0" y="0" width="420" height="170" rx="8" fill="hsl(220 40% 73%)"/>
-<g font-size="12" font-family="Inter" text-anchor="middle"><rect x="14" y="60" width="96" height="60" rx="6" fill="#fff" stroke="#0F172A"/><circle cx="62" cy="82" r="11" fill="#FDE68A" stroke="#92400E"/><path d="M55 80q7-6 14 0M55 85q7-6 14 0" stroke="#92400E" fill="none"/><text x="62" y="112" fill="#0F172A">Фоторезистор</text><text x="62" y="140" fill="#0F172A" font-weight="700">КІРІС</text>
+<g font-size="12" font-family="Onest" text-anchor="middle"><rect x="14" y="60" width="96" height="60" rx="6" fill="#fff" stroke="#0F172A"/><circle cx="62" cy="82" r="11" fill="#FDE68A" stroke="#92400E"/><path d="M55 80q7-6 14 0M55 85q7-6 14 0" stroke="#92400E" fill="none"/><text x="62" y="112" fill="#0F172A">Фоторезистор</text><text x="62" y="140" fill="#0F172A" font-weight="700">КІРІС</text>
 <path d="M112 90h40" stroke="#0F172A" stroke-width="2" marker-end="url(#ar)"/><rect x="156" y="56" width="108" height="68" rx="6" fill="#00979D"/><rect x="190" y="74" width="40" height="22" fill="#0F172A"/><text x="210" y="113" fill="#fff">Arduino</text><text id="dec" x="210" y="45" fill="#0F172A" font-weight="600"></text><text x="210" y="140" fill="#0F172A" font-weight="700">ӨҢДЕУ</text>
 <path d="M266 90h40" stroke="#0F172A" stroke-width="2" marker-end="url(#ar)"/><rect x="340" y="40" width="6" height="90" fill="#334155"/><circle id="glow" cx="343" cy="40" r="34" fill="#FDE047" opacity="0"/><circle id="lamp" cx="343" cy="40" r="13" fill="#64748B" stroke="#0F172A"/><text x="343" y="150" fill="#0F172A" font-weight="700">ШЫҒЫС</text></g>
 <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0F172A"/></marker></defs></svg>`}
@@ -1221,7 +1304,7 @@ function unoSVG(dark,extra=""){
   <rect x="104" y="56" width="10" height="6" fill="#FCD34D"/><text x="96" y="62" font-size="8" text-anchor="end" fill="#fff">L</text>
   <rect x="300" y="100" width="10" height="6" fill="#22C55E"/><text x="292" y="106" font-size="8" text-anchor="end" fill="#fff">ON</text>
   <rect x="80" y="100" width="40" height="22" rx="2" fill="#C0C7CF"/><text x="100" y="114" font-size="7" text-anchor="middle" fill="#1F2937">16 MHz</text>
-  <circle cx="20" cy="20" r="0"/><text x="250" y="122" font-size="18" font-weight="800" fill="#fff" text-anchor="middle" font-family="Inter">UNO</text><text x="250" y="138" font-size="8" fill="#CFFAFE" text-anchor="middle">ATmega328P · 5 V · 16 MHz</text><circle cx="77" cy="21" r="8" fill="#E5E7EB" stroke="#6B7280"/><text x="77" y="40" font-size="6" fill="#fff" text-anchor="middle">RESET</text><rect x="66" y="136" width="28" height="28" fill="#1A1A1A"/><text x="80" y="153" font-size="5" fill="#D1D5DB" text-anchor="middle">16U2</text>${extra}</svg>`;
+  <circle cx="20" cy="20" r="0"/><text x="250" y="122" font-size="18" font-weight="800" fill="#fff" text-anchor="middle" font-family="Onest">UNO</text><text x="250" y="138" font-size="8" fill="#CFFAFE" text-anchor="middle">ATmega328P · 5 V · 16 MHz</text><circle cx="77" cy="21" r="8" fill="#E5E7EB" stroke="#6B7280"/><text x="77" y="40" font-size="6" fill="#fff" text-anchor="middle">RESET</text><rect x="66" y="136" width="28" height="28" fill="#1A1A1A"/><text x="80" y="153" font-size="5" fill="#D1D5DB" text-anchor="middle">16U2</text>${extra}</svg>`;
 }
 
 /* ============ LAB: subset interpreter (educational model) ============ */
@@ -2130,7 +2213,7 @@ V.analytics=()=>{
   const items=Object.values(S.xp);const byDay={};items.forEach(i=>{const d=new Date(i.t);const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;byDay[k]=(byDay[k]||0)+i.p});
   const days=Object.entries(byDay).sort().slice(-14);const mx=Math.max(1,...days.map(d=>d[1]));
   const q=S.quiz["l1-quiz"];const qs=Object.entries(S.quiz).filter(([k])=>/^l\d+-quiz$/.test(k));
-  return `<h1>Оқу нәтижелері</h1><p class="mut">Тек осы браузерде жиналған өз деректерің.</p>
+  return `<h1>Оқу нәтижелері</h1><p class="mut">Тек осы браузерде жиналған өз деректерің.</p>${sumHTML()}<div style="height:20px"></div>
   ${items.length?`<div class="grid" style="margin-bottom:20px"><div class="card kpi"><span>Курс бойынша прогресс</span><b>${Math.round(doneCount()/34*100)}%</b><span>${doneCount()} / 34 сабақ</span></div><div class="card kpi"><span>1-сабақ тесті</span><b>${q?q.best+" / 5":"—"}</b><span>${q?q.tries+" әрекет":"тапсырылмаған"}</span></div><div class="card kpi"><span>Орындалған тапсырма</span><b>${Object.keys(S.ch).length} / ${CHALL.length}</b><span>зертханада</span></div><div class="card kpi"><span>Диагностика</span><b>${S.diag?S.diag.sc+" / "+DIAG.length:"—"}</b><span>${S.diag?"бастапқы деңгей":"тапсырылмаған"}</span></div></div>
   <div class="card"><h3>Күн бойынша XP</h3>${days.map(d=>`<div style="display:grid;grid-template-columns:90px minmax(0,1fr) 50px;gap:10px;align-items:center;margin:6px 0"><span class="sm mut">${d[0].slice(5)}</span><div class="bar" style="height:16px"><i style="width:${d[1]/mx*100}%"></i></div><b class="sm">${d[1]}</b></div>`).join("")}</div>
   <div class="card" style="margin-top:16px"><h3>Тест нәтижелері</h3>${Object.keys(S.quiz).filter(k=>k!=="diag").length?`<table class="stack"><thead><tr><th>Тест</th><th>Ең жақсы</th><th>Соңғы</th><th>Әрекет</th></tr></thead><tbody>${Object.entries(S.quiz).filter(([k])=>k!=="diag").map(([k,v])=>`<tr><td>${esc(qName(k))}</td><td>${v.best}/${v.max}</td><td>${v.last}/${v.max}</td><td>${v.tries}</td></tr>`).join("")}</tbody></table>`:`<p class="mut">Әлі тест тапсырылмаған.</p>`}</div>
@@ -2182,9 +2265,8 @@ $("#view").addEventListener("click",e=>{const a=e.target.closest("[data-act]");i
   if(k==="saveRefl"){const r1=$("#r1").value.trim(),r2=$("#r2").value.trim(),r3=$("#r3").value.trim();const sel=document.querySelector('input[name=self]:checked');Object.assign(S.refl,{r1,r2,r3,self:sel?+sel.value:null});save();
     const m=$("#reflmsg");if(r1.length>=10&&r2.length>=5&&r3.length>=10&&sel){m.textContent="Сақталды.";award("l1-refl",10,"1-сабақ: рефлексия");refreshReq()}else{m.textContent="Сақталды. Талапты орындау үшін үш сұраққа да толық жауап жазып, өзіндік бағалауды таңда."}}
 });
-$("#menuBtn").onclick=()=>{const s=$("#side");s.classList.toggle("open");$("#menuBtn").setAttribute("aria-expanded",s.classList.contains("open"))};
 window.addEventListener("hashchange",route);
-applyTheme();drawNav();loadLang(S.lang,()=>{trEl(document.body);route()});
+applyTheme();drawNav("dashboard");loadLang(S.lang,()=>{trEl(document.body);route()});
 window.__SL={trText,trCode,transpile,lint,addGuards,evalCircuit,nets,sources,SIM,C,validateCircuit};
 }
 </script>
