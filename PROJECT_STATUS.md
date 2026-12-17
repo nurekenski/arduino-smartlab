@@ -6,21 +6,21 @@ The audit compares the app against the original master prompt plus the later req
 
 ## 1. Test results (actually run)
 
-Headless Chromium (Playwright), `file://` build, run on 2026-12-16: **43 of 43 automated checks passed, 0 page errors.**
+Command: `npx playwright test` · headless Chromium, `file://` build, 2 workers, 0 retries · 2026-12-17: **175 of 175 passed, 0 page errors.**
 
-| Area | What was checked |
+| File | What is checked |
 |---|---|
-| Navigation | 48 views render with content: 14 pages and lessons 1–34. |
-| Lessons 2–14 | Each lesson's activity reaches completion through real clicks: hotspots, Ohm's law, IDE, ordering, type matching, HIGH/LOW, if-builder, loops, blink frequency, animation, RGB, buzzer, traffic light. Wrong answers get explanatory feedback (L8 and L14 tested). |
-| Completion and XP | Lesson 5 reaches 3/3 requirements. Repeating an activity adds no XP (375 → 375). The module 2 test is scored. |
-| Circuit model | LEDs light only through a closed circuit. A button pressed on the canvas drives the LED. Moving the potentiometer wiper gives 0 and 1023. The servo angle shows. |
-| Circuit check | Flags a missing resistor, a reversed LED and a 5V–GND short. The full bench circuit passes. |
-| Editor | Wiring by clicking pins, undo/redo, drag with 10 px snap, export/import round trip, bad import rejected. |
-| Interpreter | All 16 lab examples run on the bench with no errors. The buggy example is caught. Integer division 7/2 = 3. |
-| Teacher | Class table built from two pasted reports; broken input ignored. |
-| Responsive | No horizontal overflow at 390 px (lesson 3, lab). |
+| `navigation.spec.js` | 14 pages, all 34 lesson pages complete, unknown address, EN/RU switch, no horizontal overflow at 390 px on all pages and lessons, mobile menu. |
+| `lessons.spec.js` | Lessons 1–34: activity, quiz and reflection completed through real clicks; wrong answers get feedback; XP once; module tests 1–8; diagnostic and final test; the student project carried through lessons 31–34 into the portfolio; certificate only after 34 lessons. |
+| `lab.spec.js` | LED, button, potentiometer, servo, circuit check, wiring, undo/redo, drag, rotate, delete, export/import. |
+| `interpreter.spec.js` | All lab examples run, broken example is caught, types, loops, arrays, functions, error messages. Tinkercad sketches parse (22 and 23 use another LCD library, 26 does not exist). |
+| `sensors.spec.js` | Module 4 sensors, voltage divider, circuit templates with their own code, lesson code 15, 17, 19, 20, 24, 25, 27, 30, 33 equals the Tinkercad sketches. |
+| `displays.spec.js` | LCD, OLED, 7-segment, stepper (angle, time, wrong pin order, over-speed), relay contacts, soil sensor, barrier, smart home, parking, Serial plot, 2D arrays, component library buttons. |
+| `teacher.spec.js` | Class table, broken input, HTML in names, real student report, reset. |
 
-**Not tested automatically:** screen readers, real audio output, Safari/Firefox, touch gestures.
+**The tests were tested:** 11 deliberate defects per stage were put into a copy of `index.html` one at a time. Stages 2–5: 10 of 11 caught at first (the relay test was too weak); after strengthening it, 11 of 11.
+
+**Not tested automatically:** screen readers, real audio output, Safari/Firefox, touch gestures, printing of the certificate, EN/RU texts other than lesson 5.
 
 **Arduino sketches have NOT been compiled with avr-gcc.** Installing `arduino-cli` was blocked in this environment. To verify, run on your own computer:
 
@@ -38,55 +38,62 @@ arduino-cli compile --fqbn arduino:avr:uno <sketch-folder>
 5. **Integer division.** The interpreter returned 3.5 for `int` 7/2; it now follows C (3).
 6. **Lab view.** The canvas was not fitted to the window on first open.
 7. **Palette.** Long component names overflowed; on phones the palette header overlapped the buttons.
+8. **Pressing parts during simulation (found by the new tests).** Invisible breadboard pin targets covered 49% of the push button and 45% of the potentiometer, so many clicks did nothing while the sketch was running. Pins no longer catch clicks during simulation.
+9. **Right answer always first.** In every quiz the correct option was written first and options were not shuffled. They are now shuffled each time.
+10. **Resistor networks.** Two resistors did not form a voltage divider, and a pull-down resistor could switch off a neighbouring LED while the button was pressed. Net voltages are now solved by nodal analysis.
+11. **Float printing.** `Serial.println(25.0)` printed `25`; it now prints `25.00` as on a real board.
+12. **Lab view.** "Fit" cut off the left side of the UNO and long wires.
 
 ## 3. Requirement coverage
 
 | Requirement | Status |
 |---|---|
 | 34-lesson structure (8 modules, 34 h) | Done |
-| Full content per lesson (28-part template) | **14 of 34** (lessons 1–14). Lessons 15–34: titles, objectives and planned activities only. |
-| Unique interactive activity per lesson | **14 of 34** |
-| Quiz questions (5 per lesson) | **70 of 170**, each with an explanation |
-| Module assessments (8 questions each) | **3 of 8** (modules 1–3) |
-| Diagnostic test | Done (6 questions). Final/post-test: not built. |
-| Video scripts | 14 of 34 (scripts only; no video files exist) |
+| Full content per lesson (28-part template) | **34 of 34**. |
+| Unique interactive activity per lesson | **34 of 34** |
+| Quiz questions (5 per lesson) | **170 of 170**, each with an explanation |
+| Module assessments (8 questions each) | **8 of 8** |
+| Diagnostic test | Done (6 questions). Final test: done (20 questions, pass 12). |
+| Video scripts | 34 of 34 (scripts only; no video files exist) |
 | Circuit diagrams | IEC-style schematics: battery–switch–R–LED, pin–R–LED–GND, pot→A0 and LED. Lessons without circuits say why. |
-| Virtual lab (Tinkercad-like) | Done: palette of 9 parts, drag-and-drop, breadboard with real internal strips, pin-to-pin wiring with bends and colours, rotate, delete, zoom/pan, undo/redo, properties, circuit check, run/stop, Serial Monitor, projects, export/import, parts list for rebuilding in Tinkercad. |
+| Virtual lab (Tinkercad-like) | Done: palette of 19 parts, drag-and-drop, breadboard with real internal strips, pin-to-pin wiring with bends and colours, rotate, delete, zoom/pan, undo/redo, properties, circuit check, run/stop, Serial Monitor, projects, export/import, parts list for rebuilding in Tinkercad. |
 | Simulation | Educational electrical model plus an interpreter for a subset of Arduino C/C++ (labelled). Not SPICE, not AVR8js. |
-| Unsupported components | 10 listed as "later": photoresistor, DHT22, HC-SR04, PIR, LCD, OLED, 7-segment, stepper, relay, soil sensor. |
+| Unsupported components | None of the planned parts is missing. |
 | Code editor | Highlighting, line numbers, auto-indent, templates, save/copy. `.ino` download is blocked by the sandbox; Copy is offered instead. Block mode: not built. |
-| Component encyclopedia | 6 detailed entries; 14 pending datasheet verification. |
-| Gamification | XP (once per activity), 6 levels, 11 badges (3 module badges), no public ranking. |
+| Component encyclopedia | 19 detailed entries. |
+| Gamification | XP (once per activity), 6 levels, 17 badges (7 module badges), certificate after 34 lessons, no public ranking. |
 | Student dashboard and analytics | Real local data only; empty states; per-test table. |
 | Teacher dashboard | No server. Works now: students export a JSON report, the teacher pastes several to get a class table and a CSV copy. Guide for using Tinkercad Classrooms (class code / nicknames). Planned DB schema and access rules are described. |
 | Tinkercad integration | Manual only (Tinkercad has no public classroom API): per-lesson Tinkercad link field (tinkercad.com URLs only), parts list export, teacher workflow. |
 | Data and privacy | localStorage only. Nothing leaves the browser. The name is optional; reports are shared manually by the student. |
-| Languages | Interface menu in KK/EN/RU. Lesson content is Kazakh only. |
+| Languages | Interface and lessons 1–14 in KK/EN/RU (see "Languages" below). |
 | Accessibility | Keyboard for lessons and activities, focus rings, reduced motion, labels. Lab: arrow keys move parts, R rotates, Delete removes. **Wiring needs a mouse or touch.** |
 | AI tutor | Disabled: no API is configured. |
 | Methodology document, pre/post test, questionnaires, defence slides | **Not yet produced.** |
 
 ## 4. Known limitations
 
-- **Interpreter.** No `#include` except `Servo.h`, no 2D arrays, no `switch` loop guard, and timing follows the browser clock. `String` methods are partial.
-- **Electrical model.** Resistors only mark a path as current-limited (no voltage dividers). Push buttons have 2 legs (real ones have 4). Only one UNO is simulated. The servo needs a direct 5V connection.
+- **Interpreter.** Libraries: Servo, DHT, LiquidCrystal_I2C, Adafruit_SSD1306, Stepper (subset of functions), no `switch` loop guard, and timing follows the browser clock. `String` methods are partial.
+- **Electrical model.** Resistors, photoresistor and potentiometer form a correct DC network for `analogRead`/`digitalRead`; LEDs are still on/off with a fixed threshold and are not part of that network. Push buttons have 2 legs (real ones have 4). Only one UNO is simulated. The servo needs a direct 5V connection.
+- **Sensor models (simplified on purpose).** No measurement noise; speed of sound fixed at 343 m/s; photoresistor = one typical GL5528 (15 kΩ at 10 lux, gamma 0.7); PIR has no warm-up or block time and its hold time is shortened to 1–10 s. Sources are listed in `index.html` (SENS) and `content/lessons-m4.js`.
+- **Display and motor models.** LCD address 0x27 and OLED 0x3C are fixed; relay is active-HIGH; soil output is linear (wetter = higher); stepper stalls above 1000 half-steps/s or with a wrong coil order, no load torque; the OLED buffer is not counted against UNO RAM.
+- **Tinkercad differences.** Lesson 22 uses an I2C LCD (Tinkercad: 6 wires), 23 a real OLED model (Tinkercad: I2C LCD), 26 a stepper (Tinkercad unfinished), 28 and 29 are larger systems than the Tinkercad ones. Lesson 16 code dims an LED by PWM, the Tinkercad sketch changes blink speed. Lesson 18 uses DHT22, Tinkercad has TMP36. Both are stated in the lessons.
 - **Single-browser storage.** The teacher sees data only through pasted reports.
 
 ## 5. Next tasks (in order)
 
-1. Module 4 (lessons 15–20): add the photoresistor, DHT22 (model), HC-SR04 (distance slider) and PIR (motion toggle) to the circuit model, plus content.
-2. Modules 5–6: LCD/OLED/7-segment display components, servo lessons, stepper (with a driver), barrier.
-3. Modules 7–8: smart-system models, project builder, final project workspace.
-4. Module tests 4–8, final post-test, evaluation instruments.
-5. Methodology document with verifiable references; defence presentation.
-6. Compile all sketches with `arduino-cli`; keyboard wiring; Supabase backend (Phase 5).
+1. ~~Modules 4–8, module tests, final test~~ — done 2026-12-17. Content was written by the assistant: a teacher should review it before class.
+2. Translate lessons 15–34, module tests 4–8 and the final test into EN/RU (stage 6).
+3. Methodology document with verifiable references, questionnaires, defence presentation (stage 7).
+4. Compile all sketches with `arduino-cli` and try key lessons on real hardware.
+5. Tinkercad lesson 26; keyboard wiring; Supabase backend.
 
 
 ## Languages (EN / RU) — added
 - The whole interface and the content of lessons 1–14 (theory, interactive tasks, quizzes, module tests 1–3, lab messages, code comments and Serial strings in examples) are available in English and Russian; Kazakh stays the default.
 - Approach: dictionaries `content/i18n-en.js` and `content/i18n-ru.js` (2,929 entries each), keyed by the exact Kazakh source text and applied at runtime. Code is translated only in comments and string literals; identifiers and logic are not changed. User-entered text (names, portfolio answers, sketches) is never translated.
 - Tests actually run: automated sweep of all 48 views in EN and RU (answers revealed) — no Kazakh text left except intentional items (the class letter 'Ә', the song title «Менің Қазақстаным», the language name in the selector). Kazakh functional suite re-run: 43/43 passed, 0 page errors.
-- Limitation: translations were written by the assistant and have not been reviewed by native EN/RU teachers; a review before classroom use is recommended. Lessons 15–34 do not exist yet in any language.
+- Limitation: translations were written by the assistant and have not been reviewed by native EN/RU teachers; a review before classroom use is recommended. Lessons 15–34, module tests 4–8, the final test and the newer component library entries are Kazakh only and stay untranslated as a whole in EN/RU.
 
 
 ## Tinkercad lessons — added

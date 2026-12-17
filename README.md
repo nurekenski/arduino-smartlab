@@ -13,7 +13,7 @@ python3 -m http.server 8000   # then open http://localhost:8000
 GitHub Pages: Settings → Pages → Branch `main` / root.
 
 ## Contents
-- 15 pages; course map (34 lessons); lessons 1–14 complete (modules 1–3), 70 quiz questions, 3 module tests
+- 15 pages; course map (34 lessons); all 34 lessons complete, 170 quiz questions, 8 module tests and a final test
 - Interactive activities engine (choices, classification, drag-and-drop), XP awarded once per activity
 - Tinkercad-style virtual lab: drag-and-drop parts, breadboard, wiring, circuit check, simulation (educational model + Arduino C/C++ subset interpreter, not real compilation)
 - Progress is saved only in the browser (localStorage)
@@ -26,9 +26,19 @@ index.html            the whole app (pages, lab, interpreter, styles)
 content/              lesson content and EN/RU dictionaries (plain JS)
 tinkercad/README.md   the 34 Tinkercad lessons: links, status, notes
 tinkercad/sketches/   Arduino code of each Tinkercad lesson (lesson_NN.ino)
+tests/                automated tests (Playwright)
 PROJECT_STATUS.md     what works, what is limited, next tasks
 HANDOFF.md            how to continue the project in a new chat (ready prompt)
 ```
+
+## Tests
+The app itself needs no build or install. Only the tests need Node.js 18+:
+```bash
+npm install
+npx playwright install chromium
+npm test
+```
+A new lesson must also get its activity in `ACT` in `tests/lessons.spec.js`; a test fails until it does.
 
 ## Upload to GitHub
 1. On github.com create an empty repository (for example `arduino-smartlab`), without README.

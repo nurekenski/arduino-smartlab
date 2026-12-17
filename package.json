@@ -1,0 +1,12 @@
+{
+  "name": "arduino-smartlab",
+  "private": true,
+  "description": "Test tooling only. The app itself needs no build step.",
+  "scripts": {
+    "test": "playwright test",
+    "test:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

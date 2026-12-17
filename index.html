@@ -106,6 +106,11 @@ input[type=range]{width:100%;accent-color:var(--tq);min-height:44px}
 
 <script src="content/lessons-m1-m2.js"></script>
 <script src="content/lessons-m3.js"></script>
+<script src="content/lessons-m4.js"></script>
+<script src="content/lessons-m5.js"></script>
+<script src="content/lessons-m6.js"></script>
+<script src="content/lessons-m7.js"></script>
+<script src="content/lessons-m8.js"></script>
 <style>
 main.wide{max-width:none}
 .studio{display:grid;grid-template-columns:150px minmax(0,1fr) 360px;grid-template-areas:"tb tb tb" "pal cv rp" "bot bot bot";gap:10px;--grid:light-dark(#CBD5E1,#334155)}
@@ -120,7 +125,10 @@ main.wide{max-width:none}
 .part{cursor:move}.part.sel>*:first-child{filter:drop-shadow(0 0 3px #2563EB)}.part.sel{outline:none}
 .pin{fill:transparent;cursor:crosshair}.pin:hover{fill:rgba(245,158,11,.85)}#cv.wiring .pin{fill:rgba(37,99,235,.18)}#cv.wiring .pin:hover{fill:rgba(245,158,11,.9)}
 .wire{cursor:pointer}.wire.sel polyline:nth-child(2){stroke-width:4.5}.wire.sel polyline:first-child{stroke:#2563EB;stroke-width:8}
-.running .part{cursor:pointer}
+.running .part{cursor:pointer}.running .pin{pointer-events:none}
+.putab td,.putab th{padding-left:4px;padding-right:4px;overflow-wrap:anywhere}.cert{border:6px double var(--tq);border-radius:12px;background:var(--sf);padding:36px 24px;text-align:center;max-width:820px}.cert h2{font-size:32px;margin:12px 0}.cert .nm{font-size:28px;font-weight:700;border-bottom:2px solid var(--ln);display:inline-block;padding:0 24px 6px}
+@media print{#side,#menuBtn,.noprint,header,#toast{display:none!important}main{margin:0!important}}
+.putab{table-layout:fixed;width:100%}.putab select{width:100%;min-width:0;padding-left:4px;padding-right:2px}
 .rp{grid-area:rp;min-width:0}.props{padding:12px;min-height:90px}.sw{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.swb{width:30px;height:30px;border-radius:50%;border:2px solid var(--ln)}.swb.on{outline:3px solid var(--or)}
 .btn.sm2{min-height:36px;padding:0 10px;font-size:14px}select.sm2,input.sm2{min-height:36px}
 .bot{grid-area:bot;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
@@ -162,7 +170,7 @@ const MODS=[
 [15,"Батырма арқылы басқару","Батырма күйін оқу, тартқыш (pull-up) резистор.","Виртуалды батырма тәжірибесі"],
 [16,"Потенциометр және аналогтық сигналдар","analogRead (0–1023) және analogWrite (0–255) мәндері.","Потенциометр және ШИМ тәжірибесі"],
 [17,"Фоторезистор және автоматты жарықтандыру","Жарық деңгейін өлшеп, автоматты шам жасау.","Жарық қарқындылығы және автоматты шам"],
-[18,"Температура мен ылғалдылық сенсоры","DHT22 деректерін кітапхана арқылы оқу.","Температура мен ылғалдылық модельі"],
+[18,"Температура мен ылғалдылық сенсоры","DHT22 деректерін кітапхана арқылы оқу.","Температура мен ылғалдылық моделі"],
 [19,"HC-SR04 ультрадыбыстық сенсоры","Дыбыс толқынының жүру уақыты арқылы қашықтықты есептеу.","Объект қашықтығы тәжірибесі"],
 [20,"PIR қозғалыс сенсоры","Қозғалысты анықтап, дабыл беру.","Қозғалысты анықтау сценарийі"]]},
 {n:5,t:"Ақпарат шығару құрылғылары",en:"Information Displays",l:[
@@ -176,8 +184,8 @@ const MODS=[
 [27,"Автоматты шлагбаум жасау","Сенсор мен servo моторды бір жүйеге біріктіру.","Интерактивті автоматты шлагбаум"]]},
 {n:7,t:"Ақылды жүйелер",en:"Smart Systems",l:[
 [28,"Smart Home — Ақылды үй","Бірнеше сенсор мен орындаушы құрылғыны біріктіру.","Ақылды үйді басқару жүйесі"],
-[29,"Smart Parking — Ақылды автотұрақ","Бос орындарды анықтап, санау.","Автотұрақтың толуы модельі"],
-[30,"Smart Greenhouse — Ақылды жылыжай","Топырақ ылғалдылығы, температура және автоматты суару.","Жылыжай ортасын басқару модельі"]]},
+[29,"Smart Parking — Ақылды автотұрақ","Бос орындарды анықтап, санау.","Автотұрақтың толуы моделі"],
+[30,"Smart Greenhouse — Ақылды жылыжай","Топырақ ылғалдылығы, температура және автоматты суару.","Жылыжай ортасын басқару моделі"]]},
 {n:8,t:"Қорытынды инженерлік жоба",en:"Final Engineering Project",l:[
 [31,"Проблеманы анықтау және жоба идеясын таңдау","Нақты мәселені анықтап, жоба идеясын негіздеу.","Инженерлік жоба идеясын құрастырғыш"],
 [32,"Электрондық схема мен прототип әзірлеу","Жоба схемасы мен прототипін жасау.","Схема жобалау кеңістігі"],
@@ -269,8 +277,21 @@ const COMP=[
 {id:"res",kk:"Резистор",en:"Resistor",p:"Тізбектегі токты шектейді.",w:"Ом заңы: I = U / R. Кедергі артса, ток азаяды.",pins:"Екі аяғы бар, полярлығы жоқ.",v:"Кедергі түрлі түсті жолақтармен белгіленеді (мысалы, 220 Ом: қызыл-қызыл-қоңыр).",m:"Түс кодын қате оқу; тым кіші кедергі таңдау.",s:"Қуаты жеткіліксіз резистор қызуы мүмкін — оқу тізбектерінде 0,25 Вт жеткілікті.",ls:[3,10],src:"Стандартты түс коды (IEC 60062)."},
 {id:"btn",kk:"Батырма",en:"Push button",p:"Басылғанда тізбекті тұйықтайды.",w:"Arduino пинін INPUT_PULLUP режимінде қолдансақ, басылмағанда HIGH, басылғанда LOW оқылады.",pins:"Төрт аяқ: қарама-қарсы жұптар іштей қосылған.",v:"Arduino-ның 5 В деңгейінде қолданылады.",m:"Тартқыш резисторсыз INPUT режимі — пин «қалқып» тұрады, мәні кездейсоқ өзгереді.",s:"Қауіпсіз; тек 5V пен GND-ны батырмасыз тікелей қоспа.",ls:[15],src:"Arduino ресми құжаттамасы: digitalRead, INPUT_PULLUP."},
 {id:"pot",kk:"Потенциометр",en:"Potentiometer",p:"Айналдыру арқылы кернеуді өзгертеді.",w:"Ортаңғы аяғы (сырғытпа) 0-ден 5 В-қа дейінгі кернеу береді; analogRead оны 0–1023 санына айналдырады.",pins:"Шеткі аяқтар: 5V және GND; ортаңғы аяқ: аналогтық пинге.",v:"Оқу жиынтықтарында көбіне 10 кОм.",m:"Ортаңғы аяқты 5V-қа қосып қою; analogWrite пен analogRead-ты шатастыру.",s:"Қауіпсіз төмен кернеулі компонент.",ls:[16],src:"Arduino ресми құжаттамасы: analogRead (10 биттік АЦТ)."},
-{id:"buz",kk:"Пьезо buzzer",en:"Piezo buzzer",p:"Дыбыстық сигнал береді.",w:"tone(pin, жиілік) функциясы пинде тікбұрышты сигнал жасайды; пьезоэлемент тербеліп, дыбыс шығарады.",pins:"Екі аяқ: сигнал және GND (активті buzzer-де полярлық бар).",v:"Әдетте 3–5 В.",m:"Активті және пассивті buzzer-ді шатастыру: активтісі тек бір ғана дыбыс шығарады.",s:"Қатты дыбысты ұзақ тыңдама; сыныпта дыбыс деңгейін төмен ұста.",ls:[13,14],src:"Arduino ресми құжаттамасы: tone()."}];
-const COMP_PENDING=["Breadboard (макет тақтасы)","RGB LED","Фоторезистор","DHT22","HC-SR04","PIR сенсоры","LCD 1602","OLED SSD1306","Жеті сегментті индикатор","Servo мотор","Қадамдық мотор","Реле модулі","Топырақ ылғалдылығы сенсоры","Жалғағыш сымдар"];
+{id:"buz",kk:"Пьезо buzzer",en:"Piezo buzzer",p:"Дыбыстық сигнал береді.",w:"tone(pin, жиілік) функциясы пинде тікбұрышты сигнал жасайды; пьезоэлемент тербеліп, дыбыс шығарады.",pins:"Екі аяқ: сигнал және GND (активті buzzer-де полярлық бар).",v:"Әдетте 3–5 В.",m:"Активті және пассивті buzzer-ді шатастыру: активтісі тек бір ғана дыбыс шығарады.",s:"Қатты дыбысты ұзақ тыңдама; сыныпта дыбыс деңгейін төмен ұста.",ls:[13,14],src:"Arduino ресми құжаттамасы: tone()."},
+{id:"ldr",kk:"Фоторезистор",en:"Photoresistor (LDR)",p:"Жарық деңгейін сезеді.",w:"Жарық күшейсе, кедергісі азаяды. Arduino кедергіні тікелей өлшемейді, сондықтан тұрақты резистормен бірге кернеу бөлгіш құрастырып, ортаңғы нүктенің кернеуін analogRead арқылы оқимыз.",pins:"Екі аяқ, полярлығы жоқ.",v:"GL5528: 10 люксте 8–20 кОм, қараңғыда кемінде 1 МОм; қуаты 100 мВт-қа дейін.",m:"Бөлгіш резисторды ұмыту (мән өзгермейді); шекті мәнді өлшемей, болжап қою.",s:"Қауіпсіз төмен кернеулі компонент. Нақты люксметр емес: әр данасының кедергісі әртүрлі.",ls:[17],src:"GL5528 деректер парағы (CdS photoconductive cells)."},
+{id:"dht",kk:"DHT22 (AM2302) сенсоры",en:"DHT22 / AM2302",p:"Ауаның температурасы мен салыстырмалы ылғалдылығын өлшейді.",w:"Сенсордың ішіндегі микросхема өлшенген мәнді цифрлық сигналмен бір сым арқылы жібереді; кітапхана оны °C пен % мәніне айналдырады.",pins:"4 аяқ: VCC, DATA, NC (қосылмайды), GND. DATA мен VCC арасына 10 кОм тартқыш резистор қойылады.",v:"3,3–6 В; −40…80 °C, дәлдігі шамамен ±0,5 °C; 0–100 %, дәлдігі шамамен ±2 %. Оқу аралығы кемінде 2 с.",m:"2 секундтан жиі оқу; nan мәнін тексермеу; DHT11 мен DHT22 түрін шатастыру.",s:"Су тигізбе: сенсор ауаға арналған.",ls:[18],src:"DHT22/AM2302 деректер парағы (Aosong)."},
+{id:"sonar",kk:"HC-SR04 ультрадыбыстық сенсоры",en:"HC-SR04 ultrasonic sensor",p:"Нысанға дейінгі қашықтықты өлшейді.",w:"40 кГц ультрадыбыс жіберіп, жаңғырықтың қайту уақытын ECHO импульсінің ұзақтығымен береді. Қашықтық = уақыт × 0,0343 / 2.",pins:"VCC, TRIG (іске қосу), ECHO (жаңғырық), GND.",v:"5 В, 15 мА; 2–400 см; өлшеу бұрышы шамамен 15°; TRIG импульсі кемінде 10 мкс, өлшеулер арасы 60 мс-тан көп.",m:"2-ге бөлуді ұмыту; TRIG пен ECHO-ны шатастыру; тым жиі өлшеу.",s:"Жұмсақ не қисық бет дыбысты әлсіз қайтарады — өлшеуге толық сенуге болмайды.",ls:[19,27,29],src:"HC-SR04 пайдалану нұсқаулығы (Elecfreaks / Cytron)."},
+{id:"pir",kk:"PIR қозғалыс сенсоры",en:"PIR motion sensor (HC-SR501)",p:"Адам мен жануардың қозғалысын сезеді.",w:"Пассивті: өзі сәуле шығармайды. Линзаның алдында жылу (инфрақызыл) сәулесі өзгерсе, шығысы HIGH болады да, бапталған уақыт бойы ұсталады.",pins:"VCC, OUT, GND. Аяқтарының реті модульге байланысты: платадағы жазуын қара.",v:"4,5–20 В; шығысы HIGH = 3,3 В; шамамен 7 м-ге дейін, бұрышы 100–120°-тан аз.",m:"Қосқан бойда сыну (алғашқы шамамен 1 минут дайындалады); қозғалмай тұрған адамды «сезеді» деп ойлау.",s:"Күзет жүйесінің оқу моделі ғана; нақты қауіпсіздік үшін сертификатталған құрылғы керек.",ls:[20,28],src:"HC-SR501 деректер парағы."},
+{id:"soil",kk:"Топырақ ылғалдылығы сенсоры",en:"Soil moisture sensor",p:"Топырақтағы су мөлшерін бағалайды.",w:"Екі электрод арасындағы өткізгіштікті сезеді: су көп болса, ток оңай өтеді.",pins:"VCC, GND, SIG (аналогтық шығыс).",v:"3,3–5 В. Осы модельде ылғалды топырақ — үлкен мән; кейбір модульдерде (YL-69) керісінше.",m:"Үздіксіз қоректендіру: электродтар тотығады. Бөтен шекті көшіріп алу.",s:"Платаны судан алыс ұста.",ls:[30],src:"SparkFun Soil Moisture Sensor Hookup Guide."},
+{id:"bb",kk:"Макет тақтасы және сымдар",en:"Breadboard and jumper wires",p:"Схеманы дәнекерлемей құрастырады.",w:"Ортаңғы бөлікте бір бағандағы бес тесік іштей қосылған; шеткі шиналар ұзына бойы қосылған.",pins:"a–e және f–j топтары ортаңғы саймен бөлінген; «+» және «−» шиналары.",v:"Тек төмен кернеу мен аз токқа арналған.",m:"Бөлшектің екі аяғын бір бағанға қою; шинаны қуатқа қоспау.",s:"Сымды қуат өшірулі кезде ауыстыр.",ls:[10,32],src:"Зертхана моделі және Arduino оқулықтары."},
+{id:"rgb",kk:"RGB жарықдиод",en:"RGB LED",p:"Үш түсті араластырып, көп түс шығарады.",w:"Бір корпуста қызыл, жасыл, көк үш LED; жарықтығын ШИМ басқарады.",pins:"4 аяқ: R, ортақ (ең ұзын), G, B.",v:"Қызыл ~2 В, жасыл мен көк ~3 В; әр түске жеке резистор.",m:"Ортақ анод пен ортақ катодты шатастыру.",s:"Резисторсыз қоспа.",ls:[12],src:"Өндірушілердің типтік құжаттары; нақты модельдің құжатын тексер."},
+{id:"lcd",kk:"LCD 1602 (I2C)",en:"16×2 character LCD, I2C",p:"16 баған, 2 жолға мәтін шығарады.",w:"I2C модулі төрт сыммен мәтінді қабылдап, экранға береді.",pins:"GND, VCC, SDA (A4), SCL (A5).",v:"5 В; мекенжайы көбіне 0x27, кейде 0x3F.",m:"Мекенжай қате; контраст реттелмеген; кириллица жазу; ескі таңбаларды өшірмеу.",s:"9 В берме.",ls:[22,29],src:"LiquidCrystal_I2C кітапханасы; PCF8574 модульдерінің құжаттары."},
+{id:"oled",kk:"OLED SSD1306",en:"OLED display 128×64",p:"Мәтін, график және сурет көрсетеді.",w:"Сурет алдымен жадтағы буферге салынып, display() арқылы экранға шығады.",pins:"GND, VCC, SCL (A5), SDA (A4); реті модульге байланысты.",v:"128×64 пиксель; мекенжайы 0x3C немесе 0x3D; буфері 1024 байт.",m:"display() ұмыту; y осін шатастыру; UNO жадын толтыру.",s:"Модульдің рұқсат етілген кернеуін тексер (3,3 немесе 5 В).",ls:[23],src:"Adafruit SSD1306 нұсқаулығы."},
+{id:"seg",kk:"Жеті сегментті индикатор",en:"7-segment display",p:"Цифр көрсетеді.",w:"Жеті LED-сызықшаны белгілі үйлесімде жағады.",pins:"a–g, dp және ортақ аяқ (катод немесе анод).",v:"Әр сегмент — бөлек LED: жеке 220 Ом резистор.",m:"Бір ортақ резистор; ортақ анод пен катодты шатастыру.",s:"Резисторсыз қоспа.",ls:[24],src:"Типтік индикатор құжаттары; нақты модельдің аяқ ретін тексер."},
+{id:"servo",kk:"Servo мотор",en:"Servo motor (SG90)",p:"Берілген бұрышқа бұрылып, ұстап тұрады.",w:"Ішкі потенциометр қазіргі бұрышты өлшейді, плата айырманы жояды.",pins:"Қоңыр — GND, қызыл — 5 В, қызғылт сары — сигнал.",v:"4,8–6 В; шамамен 180°; 60°-қа шамамен 0,1 с.",m:"Қуатты пиннен алу; delay қоймау; 9 және 10-пинде ШИМ күту.",s:"Бірнеше servo болса, сыртқы қуат және ортақ GND.",ls:[25,27],src:"SG90 деректер парағы; Arduino Servo құжаттамасы."},
+{id:"step",kk:"Қадамдық мотор және ULN2003",en:"Stepper motor 28BYJ-48 + ULN2003",p:"Дәл қадаммен бұрылады.",w:"Төрт орам кезекпен қосылып, роторды соңынан ертеді; драйвер токты басқарады.",pins:"Драйвер: IN1–IN4, + және −.",v:"5 В; толық айналым — шамамен 2048 қадам; 10–14 айн/мин-ға дейін.",m:"Пин ретін шатастыру (8, 10, 9, 11); драйверсіз қосу.",s:"Сыртқы 5 В көзі, ортақ GND.",ls:[26],src:"28BYJ-48 деректер парағы; Arduino Stepper кітапханасы."},
+{id:"relay",kk:"Реле модулі",en:"Relay module",p:"Әлсіз сигналмен бөлек тізбекті қосады.",w:"Орамға ток берілсе, магнит түйіспені COM–NC күйінен COM–NO күйіне ауыстырады.",pins:"VCC, GND, IN; COM, NO, NC.",v:"Басқаруы 5 В. Кейбір модульдер HIGH, кейбірі LOW деңгейімен қосылады.",m:"NO мен NC-ді шатастыру; модульдің қосылу деңгейін тексермеу.",s:"220 В желісіне қосуға болмайды: өмірге қауіпті. Тек төмен кернеулі жүктеме.",ls:[28,30],src:"Реле модульдерінің типтік құжаттары."}];
+const COMP_PENDING=[];
 
 const PROJECTS=[
 ["Smart Home","Үйде ешкім жоқта жарық пен құрылғылар бос жанып тұрады.","PIR, фоторезистор, реле модулі, LED","Тек төмен кернеулі модель; желілік 220 В-пен жұмыс істеуге болмайды."],
@@ -407,6 +428,15 @@ function schem(kind){
   if(kind==="potled")return `<svg viewBox="0 0 420 210" role="img" aria-label="Схема: потенциометр A0-ге, жарықдиод 9-пинге" style="color:var(--ink);max-width:460px;width:100%"><rect x="150" y="60" width="90" height="80" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><text x="195" y="96" font-size="11" text-anchor="middle" fill="currentColor">Arduino</text><text x="160" y="80" font-size="10" fill="currentColor">A0</text><text x="206" y="80" font-size="10" fill="currentColor">9</text>
   <text x="20" y="22" font-size="10" fill="currentColor">5V</text>${W("M40 26V50M40 104V150M40 77H70V40H160V60")}<rect x="32" y="50" width="16" height="54" fill="var(--sf)" stroke="currentColor" stroke-width="2"/><path d="M70 77H54l6 -5M54 77l6 5" stroke="currentColor" stroke-width="2" fill="none"/><text x="76" y="94" font-size="10" fill="currentColor">10 кОм</text>${gnd(40,150)}
   ${W("M215 60V30H270M306 30H330M348 30H380V150")}${res(270,30,"220 Ом")}${led(330,30)}${gnd(380,150)}</svg>`;
+  const T=(x,y,t,a)=>`<text x="${x}" y="${y}" font-size="11" text-anchor="${a||"middle"}" fill="currentColor">${t}</text>`,box=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>`,dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="3.2" fill="currentColor"/>`,resV=(x,y,l)=>`<rect x="${x-7}" y="${y}" width="14" height="36" fill="var(--sf)" stroke="currentColor" stroke-width="2"/>`+T(x+13,y+22,l,"start");
+  const fig=(h,l,b)=>`<svg viewBox="0 0 400 ${h}" role="img" aria-label="Схема: ${l}" style="color:var(--ink);max-width:440px;width:100%">${b}</svg>`;
+  if(kind==="btnpd")return fig(210,"батырма 5V пен 2-пин арасында, 10 кОм резистор GND-ге",box(250,70,110,60)+T(305,96,"Arduino")+T(262,114,"2","start")+T(110,16,"5V")+W("M110 22V40M110 70V100H250M110 100V116M110 152V164")+dot(110,40)+dot(110,70)+W("M96 46L110 70")+T(88,60,"S1","end")+dot(110,100)+resV(110,116,"10 кОм")+gnd(110,164));
+  if(kind==="ldr")return fig(210,"фоторезистор мен 10 кОм резистор кернеу бөлгіш, ортасы A0",box(250,70,110,60)+T(305,96,"Arduino")+T(262,114,"A0","start")+T(110,16,"5V")+W("M110 22V34M110 70V100H250M110 100V116M110 152V164")+`<rect x="103" y="34" width="14" height="36" fill="var(--sf)" stroke="currentColor" stroke-width="2"/><circle cx="110" cy="52" r="25" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M62 28l18 12M62 44l18 12" stroke="currentColor" stroke-width="1.6"/><path d="M82 41l-7 0 4 -6zM82 57l-7 0 4 -6z" fill="currentColor"/>`+T(142,48,"фоторезистор","start")+dot(110,100)+T(172,93,"U")+resV(110,116,"10 кОм")+gnd(110,164));
+  const mod=(nm,pins,extra)=>fig(50+pins.length*28,nm,box(20,20,120,12+pins.length*28)+T(80,14,nm)+box(260,20,120,12+pins.length*28)+T(320,14,"Arduino UNO")+pins.map(([a,b,c],i)=>{const y=40+i*28;return T(130,y+4,a,"end")+(b?T(270,y+4,b,"start")+W(`M140 ${y}H260`)+(c?`<rect x="170" y="${y-9}" width="60" height="18" fill="var(--sf)" stroke="currentColor" stroke-width="1.6"/>`+T(200,y+4,c):""):T(150,y+4,"қосылмайды","start"))}).join("")+(extra||""));
+  if(kind==="dht")return mod("DHT22",[["VCC","5V"],["DATA","2"],["NC",""],["GND","GND"]],dot(200,40)+dot(200,68)+`<rect x="193" y="44" width="14" height="20" fill="var(--sf)" stroke="currentColor" stroke-width="2"/>`+T(212,58,"10 кОм","start"));
+  if(typeof kind==="object")return [].concat(kind).map(k=>mod(k.m,k.p)).join("");
+  if(kind==="sonar")return mod("HC-SR04",[["VCC","5V"],["TRIG","6"],["ECHO","7"],["GND","GND"]]);
+  if(kind==="pir")return mod("PIR",[["VCC","5V"],["OUT","2"],["GND","GND"]]);
   return "";
 }
 
@@ -562,7 +592,7 @@ IA.anim=(el,n)=>{
     <div class="tb"><button class="btn p" data-play>${play?"Тоқтату":"Ойнату"}</button><button class="btn" data-lab>Зертханада ашу</button></div>
     <div style="display:flex;gap:16px;margin-top:6px">${C3.map((c,i)=>`<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle id="an${i}" cx="20" cy="20" r="13" fill="${c[1]}" fill-opacity="${cur>=0&&fr[cur]?.[i]?1:.15}" stroke="${c[1]}" stroke-width="2"/></svg>`).join("")}</div>
     <p class="sm" aria-live="polite">${fr.length>=6?`<b style="color:var(--gr)">${fr.length} кадр — талап орындалды.</b>`:`Талап: кемінде 6 кадр (қазір ${fr.length}).`}</p></div>
-    <div class="card"><h3>Генерацияланған код</h3><pre style="font-size:12px;margin:0;max-height:420px;overflow:auto">${hl(flat())}</pre><p class="sm mut" style="margin-top:8px">Екі өлшемді массивпен жазылған нұсқасы (зертхананың оқу моделі әзірге қолдамайды, бірақ нақты Arduino-да жұмыс істейді):</p><pre style="font-size:12px;max-height:160px;overflow:auto">${hl(code())}</pre></div></div>`};
+    <div class="card"><h3>Генерацияланған код</h3><pre style="font-size:12px;margin:0;max-height:420px;overflow:auto">${hl(flat())}</pre><p class="sm mut" style="margin-top:8px">Екі өлшемді массивпен жазылған нұсқасы (зертханада да, нақты Arduino-да да жұмыс істейді):</p><pre style="font-size:12px;max-height:160px;overflow:auto">${hl(code())}</pre></div></div>`};
   const tick=async my=>{let k=0;while(my===play&&el.isConnected){cur=k%fr.length;for(let i=0;i<3;i++){const c=document.getElementById("an"+i);if(c)c.setAttribute("fill-opacity",fr[cur][i]?1:.15)}document.querySelectorAll(".anim tbody tr").forEach((r,j)=>r.classList.toggle("cur",j===cur));k++;await new Promise(r=>setTimeout(r,dt))}};
   el.onclick=e=>{let b;if(b=e.target.closest("[data-k]")){fr[+b.dataset.k][+b.dataset.i]^=1;draw()}else if(b=e.target.closest("[data-rm]")){fr.splice(+b.dataset.rm,1);cur=-1;draw()}else if(e.target.closest("[data-addf]")){fr.push([0,0,0]);draw()}
     else if(e.target.closest("[data-play]")){if(play){play=0;cur=-1;draw()}else{play=Date.now();draw();tick(play);if(fr.length>=6&&fr.some(f=>f.some(Boolean)))iaDone(n,"жарық анимациясы")}}
@@ -609,6 +639,291 @@ IA.traffic=(el,n)=>{
   draw();
 };
 
+/* module 4 */
+const okb=(t)=>`<div class="fb r">${t}</div>`,bad=t=>`<div class="fb w">${t}</div>`;
+IA.pullup=(el,n)=>{
+  const M=[["in","INPUT, резисторсыз","pinMode(2, INPUT);",["шу","HIGH"],"Батырма 5V-қа қосылған. Басылмағанда пин ешқайда жалғанбаған: «қалқып» тұр."],["pd","INPUT + 10 кОм GND-ге","pinMode(2, INPUT);",["LOW","HIGH"],"Тартқыш резистор басылмаған кезде пинді GND-ге тартады."],["pu","INPUT_PULLUP","pinMode(2, INPUT_PULLUP);",["HIGH","LOW"],"Батырма GND-ге қосылған. Ішкі резистор пинді 5V-қа тартады, сондықтан логика керісінше."]];
+  let m=0,down=0,fb="",tm;const seen={},ans={};
+  const val=()=>{const v=M[m][3][down];return v==="шу"?(Math.random()<.5?"HIGH":"LOW"):v};
+  const mark=()=>{seen[m+"-"+down]=1};
+  const draw=()=>{const q=Object.keys(seen).length;el.innerHTML=`<div class="two"><div class="card"><h3>1. Тәжірибе</h3><div class="tb">${M.map((x,i)=>`<button class="btn ${i===m?"p":""}" data-m="${i}">${x[1]}</button>`).join("")}</div><pre style="font-size:13px;margin:0 0 8px">${hl(M[m][2]+"\nint s = digitalRead(2);")}</pre><p class="sm">${M[m][4]}</p>
+    <button class="btn" data-push style="min-height:64px;min-width:150px;touch-action:none" aria-pressed="${!!down}">${down?"Батырма басулы":"Батырманы басып тұр"}</button><p style="margin-top:10px">digitalRead(2) → <b class="notr" id="puV" style="font-size:22px">${val()}</b></p><p class="sm mut">Бақыланған күйлер: ${q} / 6</p></div>
+    <div class="card"><h3>2. Қорытынды кесте</h3><table class="sm putab"><thead><tr><th>Қосылу түрі</th><th>Басылмаған</th><th>Басылған</th></tr></thead><tbody>${M.map((x,i)=>`<tr><td>${x[1]}</td>${[0,1].map(d=>`<td><select class="in sm2" data-a="${i}-${d}" aria-label="${x[1]}, ${d?"басылған":"басылмаған"}"><option value="">…</option>${[["HIGH","HIGH"],["LOW","LOW"],["шу","кездейсоқ"]].map(o=>`<option value="${o[0]}" ${ans[i+"-"+d]===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select></td>`).join("")}</tr>`).join("")}</tbody></table>
+    <button class="btn p" data-chk style="margin-top:10px">Тексеру</button><div aria-live="polite">${fb}</div></div></div>`};
+  const tick=()=>{const v=$("#puV");if(!v||!el.isConnected)return clearInterval(tm);v.textContent=val()};
+  const set=d=>{if(down===d)return;down=d;mark();const b=el.querySelector("[data-push]");b.setAttribute("aria-pressed",!!d);b.textContent=d?"Батырма басулы":"Батырманы басып тұр";tick();el.querySelector("p.mut").textContent=`Бақыланған күйлер: ${Object.keys(seen).length} / 6`};
+  el.onpointerdown=e=>{if(e.target.closest("[data-push]"))set(1)};el.onpointerup=el.onpointerleave=()=>set(0);
+  el.onkeydown=e=>{if((e.key===" "||e.key==="Enter")&&e.target.closest("[data-push]")){e.preventDefault();set(1)}};el.onkeyup=()=>set(0);
+  el.onchange=e=>{const a=e.target.closest("[data-a]");if(a)ans[a.dataset.a]=a.value};
+  el.onclick=e=>{const b=e.target.closest("[data-m]");if(b){m=+b.dataset.m;down=0;mark();draw();return}
+    if(!e.target.closest("[data-chk]"))return;const w=M.flatMap((x,i)=>[0,1].filter(d=>ans[i+"-"+d]!==x[3][d]).map(d=>`${x[1]}, ${d?"басылған":"басылмаған"}`));
+    if(Object.keys(seen).length<6)fb=bad("<b>Алдымен тәжірибе.</b> Үш түрдің әрқайсысын батырма басылмаған және басылған күйде бақыла.");
+    else if(w.length)fb=bad(`<b>${6-w.length} / 6 дұрыс.</b> Қайта бақыла: ${w.join("; ")}.`);else{fb=okb("<b>Дұрыс!</b> Резисторсыз INPUT сенімсіз. Сыртқы 10 кОм резисторда басылса — HIGH, INPUT_PULLUP-та басылса — LOW.");iaDone(n,"батырманы қосу түрлері")}draw()};
+  mark();draw();tm=setInterval(tick,180);
+};
+IA.adc=(el,n)=>{
+  let v=300,ti=0,fb="";const U=()=>v*5/1023,pw=()=>Math.trunc(v*255/1023);
+  const TG=[["Тұтқаны кернеу 2,5 В болатындай бұр (±0,05 В).",()=>Math.abs(U()-2.5)<=.05,()=>U()<2.5?"Кернеу аз: оңға бұр.":"Кернеу көп: солға бұр."],["analogWrite мәні 64 болсын (жарықтылықтың шамамен ширегі).",()=>pw()===64,()=>pw()<64?"ШИМ мәні аз.":"ШИМ мәні көп."],["Есепте: A0-де 1 В болса, analogRead қанша қайтарады? (Сырғытпасыз, формуламен)",null]];
+  const draw=()=>{const d=pw()/255;el.innerHTML=`<div class="two"><div class="card"><label class="sm" for="adv"><b>Потенциометр тұтқасы</b></label><input type="range" id="adv" min="0" max="1023" value="${v}">
+    <table class="sm"><tbody><tr><td>A0 кернеуі</td><td><b>${U().toFixed(2).replace(".",",")} В</b></td></tr><tr><td>analogRead(A0)</td><td><b>${v}</b></td></tr><tr><td>map(мән, 0, 1023, 0, 255)</td><td><b>${pw()}</b></td></tr><tr><td>Толтыру коэффициенті</td><td><b>${Math.round(d*100)} %</b></td></tr></tbody></table>
+    <svg viewBox="0 0 300 60" style="width:100%" role="img" aria-label="ШИМ сигналы"><polyline fill="none" stroke="var(--tqd)" stroke-width="2" points="${[0,1,2,3].map(i=>`${i*75},50 ${i*75},${d?10:50} ${i*75+75*d},${d?10:50} ${i*75+75*d},${d>=1?10:50} ${i*75+75},${d>=1?10:50}`).join(" ")}"/></svg>
+    <div style="display:flex;gap:12px;align-items:center"><svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="#EF4444" opacity="${d*.5}"/><circle cx="30" cy="30" r="13" fill="#EF4444" fill-opacity="${.15+.85*d}" stroke="#EF4444"/></svg><span class="sm mut">analogWrite(9, ${pw()});</span></div></div>
+    <div class="card" aria-live="polite">${ti<3?`<p class="sm mut">Нысана ${ti+1} / 3</p><h3>${TG[ti][0]}</h3>${ti===2?`<input class="in" id="ada" type="number" min="0" max="1023" style="width:110px" aria-label="analogRead мәні"> `:""}<button class="btn p" id="adc">Тексеру</button>${fb}`:`<h3>Үш нысана орындалды!</h3><p>1 В → 1 / 5 · 1023 ≈ 205. Кіріс: 0–1023, шығыс: 0–255.</p>`}</div></div>`;
+    $("#adv").oninput=e=>{v=+e.target.value;fb="";draw();$("#adv").focus()};const c=$("#adc");if(c)c.onclick=()=>{let ok;
+      if(ti<2){ok=TG[ti][1]();fb=ok?"":bad(`<b>Әлі емес.</b> ${TG[ti][2]()}`)}
+      else{const a=$("#ada").value;ok=a!==""&&Math.abs(+a-204.6)<=1.5;fb=ok?"":bad(`<b>Қайта есепте.</b> ${+a===51?"51 — analogWrite ауқымындағы (0–255) мән. Кіріс ауқымы 0–1023.":"Формула: мән = U / 5 · 1023."}`)}
+      if(ok){ti++;if(ti===3)iaDone(n,"аналогтық мәндер")}draw()}};
+  draw();
+};
+const mkDusk=()=>{ // бір тәулік, 10 мин қадам: жарық (лк) → бөлгіштегі analogRead; күндіз бұлт өткендегі ауытқу бар (бір шекпен өту мүмкін болмайтындай алынған)
+  const a=[];for(let i=0;i<144;i++){const h=i/6,s=Math.max(0,Math.sin((h-6)/12*Math.PI));let L=-.7+3.4*Math.pow(s,.9);if(h>6&&h<18)L+=i%2?.4:-.4;const lux=10**L;a.push([h,Math.round(1023*10000/(10000+ldrR(lux))),lux])}return a};
+IA.autolamp=(el,n)=>{
+  const duskDay=mkDusk();let on=700,off=650,res=null,fb="";
+  const sim=()=>{let l=0,sw=0;const st=[];for(const [h,a] of duskDay){const p=l;if(a<on)l=1;else if(a>off)l=0;if(st.length&&l!==p)sw++;st.push(l)}return {st,sw}};
+  const draw=()=>{const X=h=>40+h*14,Y=a=>150-a/1023*130;el.innerHTML=`<div class="card"><p><b>Талап:</b> көше шамы түнде жансын, күндіз сөнсін, ымыртта бұлт өткенде жыпылықтамасын: тәулігіне тек 2 ауысу.</p>
+    <svg viewBox="0 0 390 190" style="width:100%;max-width:760px;display:block;color:var(--ink)" role="img" aria-label="Тәулік бойы analogRead мәні және шамның күйі">
+    ${[0,250,500,750,1000].map(a=>`<line x1="40" x2="376" y1="${Y(a)}" y2="${Y(a)}" stroke="var(--ln)"/><text x="35" y="${Y(a)+3}" font-size="8" text-anchor="end" fill="currentColor">${a}</text>`).join("")}${[0,6,12,18,24].map(h=>`<text x="${X(h)}" y="187" font-size="8" text-anchor="middle" fill="currentColor">${h}:00</text>`).join("")}
+    <polyline fill="none" stroke="#F59E0B" stroke-width="1.8" points="${duskDay.map(d=>X(d[0])+","+Y(d[1])).join(" ")}"/>
+    <line x1="40" x2="376" y1="${Y(on)}" y2="${Y(on)}" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="5 3"/><line x1="40" x2="376" y1="${Y(off)}" y2="${Y(off)}" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="2 3"/>
+    ${duskDay.map((d,i)=>`<rect x="${X(d[0])}" y="162" width="2.5" height="12" fill="${res&&res.st[i]?"#FACC15":"var(--sf2)"}"/>`).join("")}<text x="35" y="171" font-size="8" text-anchor="end" fill="currentColor">шам</text></svg>
+    <div class="two"><div><label class="sm" for="alO"><b style="color:#2563EB">- -</b> <code>if (light &lt; ${on})</code> → шам жанады</label><input type="range" id="alO" min="0" max="1020" step="10" value="${on}"><label class="sm" for="alF"><b style="color:#DC2626">· ·</b> <code>if (light &gt; ${off})</code> → шам сөнеді</label><input type="range" id="alF" min="0" max="1020" step="10" value="${off}"></div>
+    <div><button class="btn p" id="alR">Бір тәулікті іске қосу</button><div aria-live="polite">${fb}</div></div></div></div>`;
+    $("#alO").oninput=e=>{on=+e.target.value;res=null;fb="";draw();$("#alO").focus()};$("#alF").oninput=e=>{off=+e.target.value;res=null;fb="";draw();$("#alF").focus()};
+    $("#alR").onclick=()=>{res=sim();const at=h=>res.st[h*6];const night=at(1)&&at(3)&&at(22),day=!at(10)&&!at(12)&&!at(14);
+      if(off<on)fb=bad("<b>Шектер керісінше.</b> Сөндіру шегі жағу шегінен жоғары болуы керек, әйтпесе аралықта шам тұрақсыз болады.");
+      else if(!night)fb=bad("<b>Түнде шам жанбады.</b> Жағу шегі түнгі мәннен жоғары болсын.");else if(!day)fb=bad("<b>Күндіз шам сөнбеді.</b> Сөндіру шегі күндізгі мәннен төмен болсын.");
+      else if(res.sw>2)fb=bad(`<b>Ымыртта шам жыпылықтады: ${res.sw} ауысу.</b> Екі шектің арасын алшақтат: сонда кішкентай ауытқу шамды ауыстыра алмайды.`);
+      else{fb=okb(`<b>Керемет! Небәрі ${res.sw} ауысу.</b> Екі шек арасындағы аралық <b>гистерезис</b> деп аталады.`);iaDone(n,"автоматты шам шектері")}draw()}};
+  draw();
+};
+IA.climate=(el,n)=>{
+  const op={">":(x,t)=>x>t,"<":(x,t)=>x<t};const TG=[["Желдеткіш: температура 28 °C-тан <b>жоғары немесе</b> ылғалдылық 70 %-дан <b>жоғары</b> болса қосылсын.",(t,h)=>t>28||h>70],["Ылғалдатқыш: температура 20 °C-тан <b>жоғары және</b> ылғалдылық 30 %-дан <b>төмен</b> болса қосылсын.",(t,h)=>t>20&&h<30]];
+  let s={o1:"<",a:25,j:"&&",o2:">",b:50},ti=0,fb="",T=24,H=45,err=false;const f=(t,h)=>{const x=op[s.o1](t,s.a),y=op[s.o2](h,s.b);return s.j==="&&"?x&&y:x||y};
+  const sel=(k,os)=>`<select class="in sm2" data-s="${k}" aria-label="${{o1:"температура операторы",j:"логикалық байланыс",o2:"ылғалдылық операторы"}[k]}">${os.map(o=>`<option ${s[k]===o?"selected":""}>${esc(o)}</option>`).join("")}</select>`;
+  const draw=()=>{const X=t=>34+t*5.2,Y=h=>210-h*2;let c="";for(let t=0;t<50;t+=2)for(let h=0;h<100;h+=4){const r=f(t+1,h+2),w=err&&ti<2&&r!==TG[ti][1](t+1,h+2);c+=`<rect x="${X(t)}" y="${Y(h+4)}" width="10.4" height="8" fill="${w?"#DC2626":r?"#22C55E":"var(--sf2)"}" fill-opacity="${w?.75:r?.65:1}"/>`}
+    el.innerHTML=`<div class="two"><div class="card">${ti<2?`<p class="sm mut">Нысана ${ti+1} / 2</p><p>${TG[ti][0]}</p>`:`<h3>Екі шарт та дұрыс!</h3><p><code>||</code> — кемінде біреуі орындалса; <code>&amp;&amp;</code> — екеуі де орындалса.</p>`}
+    <div class="ifl"><code>if (t</code>${sel("o1",[">","<"])}<input class="in sm2" type="number" data-s="a" min="0" max="50" value="${s.a}" style="width:74px" aria-label="температура шегі">${sel("j",["&&","||"])}<code>h</code>${sel("o2",[">","<"])}<input class="in sm2" type="number" data-s="b" min="0" max="100" value="${s.b}" style="width:74px" aria-label="ылғалдылық шегі"><code>)</code></div>
+    ${ti<2?`<button class="btn p" data-chk style="margin-top:10px">Барлық ауа райында тексеру</button>`:""}<div aria-live="polite">${fb}</div></div>
+    <div class="card"><svg viewBox="0 0 310 240" style="width:100%;max-width:420px;color:var(--ink)" role="img" aria-label="Карта: көлденең — температура, тігінен — ылғалдылық; жасыл аймақта құрылғы қосулы">${c}${[0,10,20,30,40,50].map(t=>`<text x="${X(t)}" y="222" font-size="9" text-anchor="middle" fill="currentColor">${t}</text>`).join("")}${[0,25,50,75,100].map(h=>`<text x="30" y="${Y(h)+3}" font-size="9" text-anchor="end" fill="currentColor">${h}</text>`).join("")}<text x="164" y="236" font-size="10" text-anchor="middle" fill="currentColor">t, °C</text><text x="300" y="20" font-size="10" text-anchor="end" fill="currentColor">h, % ↑</text><circle cx="${X(T)}" cy="${Y(H)}" r="5" fill="#0F172A" stroke="#fff" stroke-width="2"/></svg>
+    <p class="sm"><span style="color:var(--gr)">■</span> құрылғы қосулы${err?` · <span style="color:var(--rd)">■</span> талапқа сай емес аймақ`:""}</p><label class="sm" for="clT">Сенсор: t = <b>${T}</b> °C</label><input type="range" id="clT" min="0" max="50" value="${T}"><label class="sm" for="clH">h = <b>${H}</b> %</label><input type="range" id="clH" min="0" max="100" value="${H}"><p>Шарт: <b>${f(T,H)?"ақиқат → қосулы":"жалған → өшірулі"}</b></p></div></div>`;
+    $("#clT").oninput=e=>{T=+e.target.value;draw();$("#clT").focus()};$("#clH").oninput=e=>{H=+e.target.value;draw();$("#clH").focus()}};
+  el.onchange=e=>{const x=e.target.closest("[data-s]");if(!x)return;const k=x.dataset.s;s[k]=x.type==="number"?+x.value:x.value;fb="";err=false;draw()};
+  el.onclick=e=>{if(!e.target.closest("[data-chk]"))return;let w=0;for(let t=0;t<=50;t++)for(let h=0;h<=100;h++)if(f(t,h)!==TG[ti][1](t,h))w++;
+    if(w){err=true;fb=bad(`<b>${w} жағдайда қате</b> (барлығы 5151). Картадағы қызыл аймақты қара: операторды, шекті немесе && мен || байланысын өзгерт.`)}else{ti++;err=false;fb=okb("<b>Дұрыс!</b> 5151 жағдайдың бәрінде талапқа сай.");if(ti===2)iaDone(n,"климат шарты")}draw()};
+  draw();
+};
+IA.echo=(el,n)=>{
+  const TG=[583,2041,6997],ds=TG.map(t=>t*SOUND/2);let ti=0,ph=0,run=0,fb="",heard=false;
+  const draw=()=>{const i=Math.min(ti,2),x=60+30+ds[i]*1.9,wx=ph<=1?48+(x-48)*ph:x-(x-48)*(ph-1),t=Math.round(TG[i]*Math.min(1,ph/2));
+    el.innerHTML=`<div class="card"><svg viewBox="0 0 400 120" style="width:100%;max-width:720px;display:block;color:var(--ink)" role="img" aria-label="Сенсор, дыбыс толқыны және нысан"><rect x="10" y="35" width="30" height="50" rx="4" fill="#1D4ED8"/><circle cx="40" cy="48" r="8" fill="#CBD5E1"/><circle cx="40" cy="72" r="8" fill="#CBD5E1"/><text x="25" y="100" font-size="9" text-anchor="middle" fill="currentColor">HC-SR04</text>
+    <rect x="${x}" y="25" width="14" height="70" rx="2" fill="#92400E"/><text x="${x+7}" y="110" font-size="9" text-anchor="middle" fill="currentColor">нысан</text>${ph>0&&ph<2?[0,7,14].map(k=>{const q=ph<=1?wx-k:wx+k;return q>46&&q<x?`<path d="M${q} 40q${ph<=1?10:-10} 20 0 40" fill="none" stroke="${ph<=1?"#0EA5E9":"#F97316"}" stroke-width="2"/>`:""}).join(""):""}
+    <text x="200" y="16" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">${ph?`ECHO: ${t} мкс`:"Импульс күтуде"}</text></svg>
+    <div class="two"><div><button class="btn p" data-ping>Импульс жіберу</button><p class="sm mut" style="margin-top:8px">Көгілдір — барған толқын, қызғылт — қайтқан жаңғырық. Қозғалыс көрінуі үшін уақыт баяулатылған; сурет масштабы шартты.</p></div>
+    <div aria-live="polite">${ti<3?`<p class="sm mut">Нысан ${ti+1} / 3</p>${heard?`<p>duration = <b>${TG[ti]}</b> мкс. Қашықтық қанша?</p><input class="in" id="ecA" type="number" step="0.1" min="0" style="width:110px" aria-label="Қашықтық, см"> см <button class="btn p" data-chk>Тексеру</button>`:`<p>Алдымен импульс жіберіп, жаңғырық уақытын өлше.</p>`}${fb}`:`<h3>Үш қашықтық та табылды!</h3><p>Дәл осы есепті скетч секундына бірнеше рет орындайды.</p>`}</div></div></div>`};
+  el.onclick=async e=>{if(e.target.closest("[data-ping]")){const my=++run,t0=performance.now();for(;;){const k=(performance.now()-t0)/1400;if(my!==run||!el.isConnected)return;ph=Math.min(2,k*2);if(k>=1)heard=true;draw();if(k>=1)return;await new Promise(r=>requestAnimationFrame(r))}}
+    if(e.target.closest("[data-chk]")){const v=$("#ecA").value,a=+v,d=ds[ti];if(v!==""&&Math.abs(a-d)<=Math.max(.5,d*.01)){fb=okb(`<b>Дұрыс:</b> ${TG[ti]} × 0,0343 / 2 ≈ ${d.toFixed(1).replace(".",",")} см.`);ti++;ph=0;run++;heard=false;if(ti===3)iaDone(n,"қашықтықты есептеу")}
+      else fb=bad(v!==""&&Math.abs(a-2*d)<=Math.max(1,d*.02)?"<b>Екі есе көп.</b> Дыбыс барып, қайтып келеді: жолды 2-ге бөл.":"<b>Қайта есепте.</b> см = мкс × 0,0343 / 2.");draw()}};
+  draw();
+};
+IA.pirzone=(el,n)=>{
+  const E=[["Адам бөлмені кесіп өтті","walk",1,"Жылы дене аймақтан аймаққа өткенде инфрақызыл сәуле өзгереді."],["Адам орындықта қозғалмай отыр","still",0,"Жылу бар, бірақ өзгеріс жоқ. Сондықтан кеңседе отырған адамның үстінде шам сөніп қалады."],["Температурасы бөлмемен бірдей доп домалап өтті","ball",0,"Доп пен қабырғаның жылулық сәулесі бірдей, айырмашылық жоқ деуге болады."],["Мысық жүгіріп өтті","cat",1,"Мысық та жылы. Жалған дабылдың жиі себебі осы."],["Адам терезе әйнегінің ар жағында өтіп барады","glass",0,"Кәдімгі терезе әйнегі дененің жылулық инфрақызыл сәулесін өткізбейді."],["Қараңғы бөлмеде адам өтті","dark",1,"PIR көрінетін жарықты емес, жылуды сезеді: қараңғыда да жұмыс істейді."]];
+  const pr={},done={};let i=0,k=-1,run=0;
+  const fig=(t,x)=>t==="ball"?`<circle cx="${x}" cy="86" r="9" fill="#64748B"/>`:t==="cat"?`<ellipse cx="${x}" cy="86" rx="14" ry="7" fill="#F97316"/><circle cx="${x+13}" cy="78" r="6" fill="#F97316"/><path d="M${x+9} 74l1 -7 4 4zM${x+14} 73l4 -5 1 7z" fill="#F97316"/>`:`<circle cx="${x}" cy="50" r="8" fill="#F97316"/><rect x="${x-8}" y="59" width="16" height="36" rx="7" fill="#F97316"/>`;
+  const draw=()=>{const c=E[i],p=Math.max(0,k),x=c[1]==="still"?200:50+300*p,n2=Object.keys(done).length;
+    const hot=c[2]&&k>=0,out=q=>c[2]&&q>.25&&q<.9;
+    el.innerHTML=`<div class="tb" role="group" aria-label="Жағдайлар">${E.map((e,j)=>`<button class="btn sm2 ${j===i?"p":""}" data-e="${j}" aria-label="${j+1}-жағдай">${j+1}${done[j]!=null?(done[j]?" ✓":" ✕"):""}</button>`).join("")}</div>
+    <div class="two"><div class="card"><svg viewBox="0 0 400 170" style="width:100%;color:var(--ink)" role="img" aria-label="Бөлме және PIR сигналы"><rect x="0" y="0" width="400" height="100" rx="6" fill="${c[1]==="dark"?"#1E293B":"var(--sf2)"}"/><path d="M200 4L90 100H310Z" fill="#22C55E" fill-opacity=".16"/><path d="M200 4L145 100M200 4L200 100M200 4L255 100" stroke="#22C55E" stroke-opacity=".5" stroke-dasharray="4 4"/><rect x="186" y="0" width="28" height="8" rx="3" fill="${hot&&out(p)?"#DC2626":"#15803D"}"/>
+    ${fig(c[1],x)}${c[1]==="glass"?`<rect x="70" y="32" width="260" height="66" fill="#7DD3FC" fill-opacity=".35" stroke="#0284C7"/>`:""}
+    <text x="2" y="128" font-size="10" fill="currentColor">HIGH</text><text x="2" y="160" font-size="10" fill="currentColor">LOW</text><polyline fill="none" stroke="var(--tqd)" stroke-width="2.5" points="${k<0?"":Array.from({length:61},(_,j)=>j/60).filter(q=>q<=p).map(q=>`${40+q*350},${out(q)?124:156}`).join(" ")}"/></svg></div>
+    <div class="card" aria-live="polite"><h3>${c[0]}</h3>${done[i]==null?`<p>Болжа: PIR шығысы HIGH бола ма?</p><div class="tb"><button class="btn" data-p="1" ${k>=0?"disabled":""}>Иә, HIGH</button><button class="btn" data-p="0" ${k>=0?"disabled":""}>Жоқ, LOW</button></div>`:`${done[i]?okb("<b>Болжам дұрыс.</b> "+c[3]):bad("<b>Болжам сәйкес келмеді.</b> "+c[3])}<div class="tb">${i<5?`<button class="btn p" data-e="${i+1}">Келесі жағдай</button>`:""}<button class="btn" data-re>Қайта болжау</button></div>`}<p class="sm mut">Тексерілді: ${n2} / 6 · дұрыс: ${Object.values(done).filter(Boolean).length}. Талап: кемінде 5.</p></div></div>`};
+  el.onclick=async e=>{let b;if(b=e.target.closest("[data-e]")){run++;i=+b.dataset.e;k=-1;draw();return}
+    if(e.target.closest("[data-re]")){run++;delete done[i];k=-1;draw();return}
+    if(b=e.target.closest("[data-p]")){const g=+b.dataset.p,my=++run,j=i,t0=performance.now();for(;;){const q=(performance.now()-t0)/1100;if(my!==run||!el.isConnected)return;k=Math.min(1,q);if(q>=1)break;draw();await new Promise(r=>requestAnimationFrame(r))}
+      done[j]=g===E[j][2];draw();if(Object.keys(done).length===6&&Object.values(done).filter(Boolean).length>=5)iaDone(n,"PIR жағдайлары")}};
+  draw();
+};
+
+/* modules 5–8 */
+IA.logdetective=(el,n)=>{
+  const D=Array.from({length:60},(_,i)=>i===14?985:i>=34&&i<=42?0:Math.round(430+180*Math.sin(i/9)+((i*37)%11-5)*3));let c=5,ti=0,fb="";
+  const TG=[["Кездейсоқ <b>бір реттік секіруді</b> (шеткі мәнді) тап.",i=>i===14,"Бұл — шеткі мән: көршілері 600-дей, ал ол 985. Келесі өлшеуде бәрі қалпына келді."],["Сенсор сымы <b>үзіліп қалған</b> аралықтан бір сәтті көрсет.",i=>i>=34&&i<=42,"Мән бірнеше секунд бойы дәл 0: нақты сенсор мұндай түзу сызық бермейді."]];
+  const X=i=>34+i*5.9,Y=v=>120-v/1023*105;
+  const draw=()=>{el.innerHTML=`<div class="card"><svg viewBox="0 0 400 140" style="width:100%;max-width:760px;display:block;color:var(--ink);cursor:crosshair" data-plot role="img" aria-label="Сенсор мәнінің графигі, 60 өлшеу">${[0,500,1000].map(v=>`<line x1="34" x2="388" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--ln)"/><text x="30" y="${Y(v)+3}" font-size="8" text-anchor="end" fill="currentColor">${v}</text>`).join("")}<polyline fill="none" stroke="#2563EB" stroke-width="1.8" points="${D.map((v,i)=>X(i)+","+Y(v)).join(" ")}"/><line x1="${X(c)}" x2="${X(c)}" y1="10" y2="122" stroke="#DC2626"/><circle cx="${X(c)}" cy="${Y(D[c])}" r="4" fill="#DC2626"/><text x="211" y="136" font-size="8" text-anchor="middle" fill="currentColor">өлшеу нөмірі</text></svg>
+    <label class="sm" for="ldC">Меңзер: ${c}-өлшеу, мәні <b>${D[c]}</b></label><input type="range" id="ldC" min="0" max="59" value="${c}"></div>
+    <div class="card" style="margin-top:12px" aria-live="polite">${ti<3?`<p class="sm mut">Тапсырма ${ti+1} / 3</p>`:""}${ti<2?`<p>${TG[ti][0]} Меңзерді сол жерге апар.</p><button class="btn p" data-chk>Осы сәт</button>`:ti===2?`<p>Бес өлшеудің орташасын есепте: <b>512, 498, 505, 490, 495</b>.</p><input class="in" id="ldA" type="number" style="width:110px" aria-label="Орташа мән"> <button class="btn p" data-chk>Тексеру</button>`:`<h3>Үш тапсырма да орындалды!</h3><p>Графиктен ақауды көру, орташа мәнмен шуды азайту — инженердің күнделікті жұмысы.</p>`}${fb}</div>`;
+    $("#ldC").oninput=e=>{c=+e.target.value;draw();$("#ldC").focus()}};
+  el.onclick=e=>{const pl=e.target.closest("[data-plot]");if(pl){const r=pl.getBoundingClientRect();c=Math.max(0,Math.min(59,Math.round(((e.clientX-r.left)/r.width*400-34)/5.9)));draw();return}
+    if(!e.target.closest("[data-chk]"))return;
+    if(ti<2){if(TG[ti][1](c)){fb=okb("<b>Дұрыс!</b> "+TG[ti][2]);ti++}else fb=bad(`<b>${c}-өлшеу қалыпты.</b> ${ti?"Ұзақ түзу сызықты ізде.":"Бір ғана нүктесі күрт жоғары шыққан жерді ізде."}`)}
+    else{const v=$("#ldA").value;if(v!==""&&+v===500){ti++;fb="";iaDone(n,"деректерді талдау")}else fb=bad(+v===2500?"<b>Бұл — қосындысы.</b> Енді өлшеу санына (5) бөл.":"<b>Қайта есепте.</b> Қосынды / 5.")}draw()};
+  draw();
+};
+const lcdSVG=rows=>`<svg viewBox="0 0 360 84" style="width:100%;max-width:620px;display:block" role="img" aria-label="LCD: ${esc(rows.map(r=>r.join("")).join(" | "))}"><rect width="360" height="84" rx="8" fill="#15803D"/><rect x="12" y="16" width="336" height="60" fill="#1D4ED8"/>${rows.map((r,j)=>r.map((ch,i)=>`<rect x="${16+i*20.6}" y="${20+j*27}" width="18.6" height="25" fill="#fff" opacity=".12"/>${ch===" "?"":`<text x="${25.3+i*20.6}" y="${39+j*27}" font-size="19" text-anchor="middle" fill="#fff" font-family="'JetBrains Mono',monospace">${esc(ch)}</text>`}`).join("")).join("")}${Array.from({length:16},(_,i)=>`<text x="${25.3+i*20.6}" y="12" font-size="8" text-anchor="middle" fill="#DCFCE7">${i}</text>`).join("")}</svg>`;
+IA.lcdedit=(el,n)=>{
+  const blank2=()=>[0,1].map(()=>Array(16).fill(" "));let g=blank2(),f={t:"",c:0,r:0},ti=0,fb="";
+  const TG=[["SMARTLAB сөзін бірінші жолдың <b>дәл ортасына</b> шығар.","SMARTLAB",4,0,"8 әріп: (16 − 8) / 2 = 4."],["<code>24 C</code> мәтінін екінші жолдың <b>оң жақ шетіне</b> тақап шығар.","24 C",12,1,"4 таңба: 16 − 4 = 12."]];
+  const OPT=[["lcd.print(99); lcd.print(\" \");",1,"Бос орын ескі нөлді жауып қояды, экран жыпылықтамайды."],["lcd.print(099);",0,"C тілінде 0-ден басталған сан сегіздік деп түсініледі, 099 — қате жазу."],["delay(2000); lcd.print(99);",0,"Күту ескі таңбаны өшірмейді."],["lcd.setCursor(1, 0); lcd.print(99);",0,"Онда «199» шығады: бірінші таңба да ескі."]];
+  const draw=()=>{el.innerHTML=`<div class="two"><div class="card">${lcdSVG(g)}${ti<2?`<div class="ifl" style="margin-top:12px"><code>lcd.setCursor(</code><input class="in sm2" id="leC" type="number" min="0" max="15" value="${f.c}" style="width:70px" aria-label="Баған"><code>,</code><input class="in sm2" id="leR" type="number" min="0" max="1" value="${f.r}" style="width:64px" aria-label="Жол"><code>);</code></div><div class="ifl"><code>lcd.print("</code><input class="in sm2 notr" id="leT" maxlength="16" value="${esc(f.t)}" style="width:160px" aria-label="Мәтін"><code>");</code></div><div class="tb" style="margin-top:8px"><button class="btn p" data-go>Экранға шығару</button><button class="btn" data-clr>lcd.clear()</button></div>`:""}</div>
+    <div class="card" aria-live="polite">${ti<3?`<p class="sm mut">Тапсырма ${ti+1} / 3</p>`:""}${ti<2?`<p>${TG[ti][0]}</p><p class="sm mut">Санау нөлден басталады.</p>`:ti===2?`<p>Экранда «100» тұрды, енді <code>lcd.print(99);</code> орындалды, сондықтан <b>990</b> көрініп тұр. Қай код дұрыс түзетеді?</p><div class="opts">${OPT.map((o,i)=>`<button class="opt" data-o="${i}"><code>${esc(o[0])}</code></button>`).join("")}</div>`:`<h3>Табло дайын!</h3><p>Ортаға қою: (16 − ұзындық) / 2. Ескі таңбаны бос орын жабады.</p>`}${fb}</div></div>`};
+  OPT.splice(0,4,OPT[2],OPT[0],OPT[3],OPT[1]);
+  el.onclick=e=>{let b;if(e.target.closest("[data-clr]")){g=blank2();fb="";draw();return}
+    if(e.target.closest("[data-go]")){f={t:$("#leT").value,c:+$("#leC").value|0,r:+$("#leR").value?1:0};[...f.t].forEach((ch,i)=>{if(f.c+i>=0&&f.c+i<16)g[f.r][f.c+i]=ch.codePointAt(0)<128?ch:"▮"});
+      const [,t,c,r,w]=TG[ti];const want=Array(16).fill(" ");[...t].forEach((ch,i)=>want[c+i]=ch);
+      if(g[r].join("")===want.join("")){fb=okb("<b>Дұрыс!</b> "+w);ti++;f={t:"",c:0,r:0};if(ti<2)g=blank2();else{g=blank2();"990".split("").forEach((x,i)=>g[0][i]=x)}}
+      else if(/[^\x00-\x7f]/.test(f.t))fb=bad("<b>LCD бұл әріптерді білмейді.</b> Мәтінді латынша жаз.");else if(f.t!==t)fb=bad(`<b>Мәтін сәйкес емес.</b> Керегі: ${t}`);else if(f.r!==r)fb=bad("<b>Жол қате.</b> Бірінші жол — 0, екінші жол — 1.");else if(f.c!==c)fb=bad(`<b>${Math.abs(f.c-c)} бағанға ${f.c<c?"солға":"оңға"} ауытқыды.</b> Мәтін ұзындығын ескер.`);else fb=bad("<b>Жолда артық таңба қалды.</b> Алдымен lcd.clear() бас.");draw();return}
+    if(b=e.target.closest("[data-o]")){const o=OPT[+b.dataset.o];if(o[1]){g[0][2]=" ";ti=3;fb=okb("<b>Дұрыс!</b> "+o[2]);iaDone(n,"LCD мәтіні")}else fb=bad("<b>Қате.</b> "+o[2]);draw()}};
+  draw();
+};
+IA.pixels=(el,n)=>{
+  const W=16,H=12;let on=new Set(),ti=0,fb="";const ln=(a,b)=>Array.from({length:8},(_,i)=>(a+i)+","+(b-i)),rect=(x,y,w,h)=>{const o=[];for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(!i||!j||i===w-1||j===h-1)o.push((x+i)+","+(y+j));return o};
+  const TG=[["oled.drawPixel(12, 3, SSD1306_WHITE);",["12,3"]],["oled.drawLine(2, 9, 9, 2, SSD1306_WHITE);",ln(2,9)],["oled.drawRect(3, 2, 8, 5, SSD1306_WHITE);",rect(3,2,8,5)]];
+  const draw=()=>{const z=20;el.innerHTML=`<div class="two"><div class="card"><svg viewBox="-16 -14 ${W*z+20} ${H*z+18}" style="width:100%;touch-action:manipulation;color:var(--ink)" role="img" aria-label="Пиксель торы 16×12"><rect width="${W*z}" height="${H*z}" fill="#0B1220"/>${Array.from({length:W*H},(_,k)=>{const x=k%W,y=k/W|0,o=on.has(x+","+y);return `<rect data-x="${x}" data-y="${y}" x="${x*z+1}" y="${y*z+1}" width="${z-2}" height="${z-2}" fill="${o?"#7DD3FC":"#1E293B"}" style="cursor:pointer"/>`}).join("")}${Array.from({length:W},(_,i)=>`<text x="${i*z+10}" y="-4" font-size="8" text-anchor="middle" fill="currentColor">${i}</text>`).join("")}${Array.from({length:H},(_,i)=>`<text x="-4" y="${i*z+13}" font-size="8" text-anchor="end" fill="currentColor">${i}</text>`).join("")}</svg></div>
+    <div class="card" aria-live="polite">${ti<3?`<p class="sm mut">Команда ${ti+1} / 3</p><pre style="font-size:13px;margin:0 0 8px;white-space:pre-wrap">${hl(TG[ti][0])}</pre><p class="sm">Сен — экранның микросхемасысың: осы команда жағатын пиксельдерді бас (x — оңға, y — төмен). Бұл — экранның 16×12 бұрышы.</p>
+    <div class="ifl"><label class="sm">x <input class="in sm2" id="pxX" type="number" min="0" max="15" value="0" style="width:64px"></label><label class="sm">y <input class="in sm2" id="pxY" type="number" min="0" max="11" value="0" style="width:64px"></label><button class="btn sm2" data-tog>Қосу / өшіру</button></div>
+    <div class="tb" style="margin-top:8px"><button class="btn p" data-chk>oled.display()</button><button class="btn" data-clr>clearDisplay()</button></div>`:`<h3>Үш команда да дұрыс!</h3><p>drawRect(3, 2, 8, 5): x 3-тен 10-ға дейін, y 2-ден 6-ға дейін.</p>`}${fb}</div></div>`};
+  const tog=(x,y)=>{const k=x+","+y;if(on.has(k))on.delete(k);else on.add(k);fb="";draw()};
+  el.onclick=e=>{const r=e.target.closest("[data-x]");if(r&&ti<3){tog(+r.dataset.x,+r.dataset.y);return}if(e.target.closest("[data-tog]")){const x=+$("#pxX").value,y=+$("#pxY").value;if(x>=0&&x<W&&y>=0&&y<H)tog(x,y);return}if(e.target.closest("[data-clr]")){on.clear();fb="";draw();return}
+    if(e.target.closest("[data-chk]")){const w=TG[ti][1],miss=w.filter(k=>!on.has(k)).length,ex=[...on].filter(k=>!w.includes(k)).length;if(!miss&&!ex){fb=okb("<b>Дәл солай!</b>");ti++;on=new Set();if(ti===3)iaDone(n,"пиксельдік графика")}else fb=bad(`<b>Жетіспейтін пиксель: ${miss}, артық: ${ex}.</b> ${ti===2?"Ені 8 дегені — 3-бағаннан бастап 8 пиксель: соңғысы 10.":ti===1?"Сызықтың екі ұшы да кіреді.":"Алдымен x, содан кейін y."}`);draw()}};
+  draw();
+};
+IA.segments=(el,n)=>{
+  const D={2:"abdeg",5:"acdfg",7:"abc",9:"abcdfg"},T=[2,5,7,9];let on=new Set(),ti=0,fb="";
+  const h=(x,y)=>`M${x} ${y}l8 -8h56l8 8l-8 8h-56z`,v=(x,y)=>`M${x} ${y}l8 8v48l-8 8l-8 -8v-48z`,P={a:h(34,20),b:v(110,24),c:v(110,94),d:h(34,162),e:v(30,94),f:v(30,24),g:h(34,91)};
+  const draw=()=>{el.innerHTML=`<div class="two"><div class="card" style="text-align:center"><svg viewBox="0 0 140 182" style="width:170px;max-width:100%" role="group" aria-label="Жеті сегментті индикатор"><rect width="140" height="182" rx="8" fill="#1F2937"/>${Object.entries(P).map(([k,d])=>`<path d="${d}" data-s="${k}" tabindex="0" role="button" aria-label="${k} сегменті" aria-pressed="${on.has(k)}" fill="${on.has(k)?"#EF4444":"#4B5563"}" style="cursor:pointer"/>`).join("")}${[["a",70,23],["b",110,58],["c",110,128],["d",70,165],["e",30,128],["f",30,58],["g",70,94]].map(([k,x,y])=>`<text x="${x}" y="${y}" font-size="10" text-anchor="middle" fill="#fff" pointer-events="none">${k}</text>`).join("")}</svg><pre style="font-size:13px;margin:8px 0 0">{${[..."abcdefg"].map(k=>on.has(k)?1:0).join(",")}}  // a b c d e f g</pre></div>
+    <div class="card" aria-live="polite">${ti<4?`<p class="sm mut">Цифр ${ti+1} / 4</p><h3>${T[ti]} цифрын құрастыр</h3><p class="sm">Сегментті бассаң, қосылады не өшеді. Төменде массивке жазылатын жол шығады.</p><button class="btn p" data-chk>Тексеру</button>`:`<h3>Төрт цифр да дайын!</h3><p>Осындай он жол — DIGITS кестесі.</p>`}${fb}</div></div>`};
+  const tog=k=>{if(on.has(k))on.delete(k);else on.add(k);fb="";draw();el.querySelector(`[data-s="${k}"]`)?.focus()};
+  el.onkeydown=e=>{const s=e.target.closest("[data-s]");if(s&&(e.key==="Enter"||e.key===" ")){e.preventDefault();tog(s.dataset.s)}};
+  el.onclick=e=>{const s=e.target.closest("[data-s]");if(s){tog(s.dataset.s);return}if(!e.target.closest("[data-chk]"))return;const w=[...D[T[ti]]],ms=w.filter(k=>!on.has(k)),ex=[...on].filter(k=>!w.includes(k)).sort();
+    if(!ms.length&&!ex.length){fb=okb(`<b>Дұрыс!</b> ${T[ti]} = ${w.join(", ")}.`);ti++;on=new Set();if(ti===4)iaDone(n,"цифрларды кодтау")}else fb=bad(`<b>Әлі емес.</b> ${ms.length?"Жетіспейді: "+ms.join(", ")+". ":""}${ex.length?"Артық: "+ex.join(", ")+".":""}`);draw()};
+  draw();
+};
+IA.servoaim=(el,n)=>{
+  let a=90,ti=0,fb="";const TG=[45,120];
+  const draw=()=>{const r=d=>(180-d)*Math.PI/180,x=150+105*Math.cos(r(a)),y=130-105*Math.sin(r(a));el.innerHTML=`<div class="two"><div class="card"><svg viewBox="0 0 300 160" style="width:100%;color:var(--ink)" role="img" aria-label="Servo тұтқасы"><path d="M30 130a120 120 0 0 1 240 0" fill="none" stroke="var(--ln)" stroke-width="3"/>${[0,90,180].map(d=>`<text x="${150+134*Math.cos(r(d))}" y="${134-126*Math.sin(r(d))}" font-size="11" text-anchor="middle" fill="currentColor">${d}°</text>`).join("")}${Array.from({length:13},(_,i)=>i*15).map(d=>`<line x1="${150+114*Math.cos(r(d))}" y1="${130-114*Math.sin(r(d))}" x2="${150+122*Math.cos(r(d))}" y2="${130-122*Math.sin(r(d))}" stroke="currentColor"/>`).join("")}<rect x="118" y="112" width="64" height="40" rx="5" fill="#2563EB"/><line x1="150" y1="130" x2="${x}" y2="${y}" stroke="#F97316" stroke-width="9" stroke-linecap="round"/><circle cx="150" cy="130" r="8" fill="#E5E7EB"/></svg><label class="sm" for="saR">Тұтқа${ti>=2?`: <b>${a}°</b>`:""}</label><input type="range" id="saR" min="0" max="180" value="${a}"></div>
+    <div class="card" aria-live="polite">${ti<3?`<p class="sm mut">Тапсырма ${ti+1} / 3</p>`:""}${ti<2?`<p>Тұтқаны көзбен бағалап, <b>${TG[ti]}°</b> бұрышына қой (±5°). Бөліктердің арасы — 15°.</p><button class="btn p" data-chk>motor.write()</button>`:ti===2?`<p>Мотор 0°-тан 180°-қа <b>5° қадаммен</b> барады, әр қадамнан кейін <code>delay(40)</code>. 36 қадамға қанша миллисекунд кетеді?</p><input class="in" id="saA" type="number" style="width:120px" aria-label="Миллисекунд"> <button class="btn p" data-chk>Тексеру</button>`:`<h3>Барлығы орындалды!</h3><p>180 / 5 = 36 қадам, 36 · 40 = 1440 мс ≈ 1,4 с.</p>`}${fb}</div></div>`;
+    $("#saR").oninput=e=>{a=+e.target.value;fb="";draw();$("#saR").focus()}};
+  el.onclick=e=>{if(!e.target.closest("[data-chk]"))return;if(ti<2){const d=a-TG[ti];if(Math.abs(d)<=5){fb=okb(`<b>Дәл!</b> Бұрышы ${a}°.`);ti++}else fb=bad(`<b>Қазір ${a}°.</b> Тағы ${Math.abs(d)}° ${d>0?"азайт":"арттыр"}.`)}
+    else{const v=+$("#saA").value;if(v===1440){ti++;fb="";iaDone(n,"servo бұрышы")}else fb=bad(v===7200?"<b>180 · 40 емес:</b> қадам 5°, сондықтан қадам саны аз.":"<b>Қайта есепте.</b> Қадам саны · 40 мс.")}draw()};
+  draw();
+};
+IA.coils=(el,n)=>{
+  let M=Array.from({length:4},()=>[0,0,0,0]),ti=0,fb="",pos=0,cur=-1,run=0;const mask=r=>r.reduce((a,v,i)=>a|v<<i,0);
+  const turn=()=>{let t=0,ph=null;for(let k=0;k<8;k++){const f=PHASE[mask(M[k%4])];if(f==null)return {bad:k%4};if(ph!=null){const d=((f-ph+12)%8)-4;if(d===-4)return {jump:k%4};if(d===0)return {same:k%4};if(k>=1)t+=d}ph=f}return {t}};
+  const draw=()=>{el.innerHTML=`<div class="two"><div class="card"><p class="sm mut">Әр жол — бір қадам. Ұяшықты басып, орамды қос. Бір қадамда бір немесе көрші екі орам қосулы болсын.</p><table class="sm anim"><thead><tr><th>Қадам</th>${[1,2,3,4].map(i=>`<th>IN${i}</th>`).join("")}</tr></thead><tbody>${M.map((r,j)=>`<tr class="${cur===j?"cur":""}"><td>${j+1}</td>${r.map((v,i)=>`<td><button class="cell" data-j="${j}" data-i="${i}" aria-pressed="${!!v}" aria-label="${j+1}-қадам, IN${i+1}" style="background:${v?"#EF4444":"var(--sf2)"}"></button></td>`).join("")}</tr>`).join("")}</tbody></table></div>
+    <div class="card" aria-live="polite"><svg viewBox="0 0 200 170" style="width:200px;max-width:100%;display:block;margin:auto;color:var(--ink)" role="img" aria-label="Ротор және төрт орам"><circle cx="100" cy="85" r="46" fill="var(--sf2)" stroke="currentColor"/>${[0,1,2,3].map(i=>{const a=i*Math.PI/2,on=cur>=0&&M[cur][i];return `<circle cx="${100+64*Math.sin(a)}" cy="${85-64*Math.cos(a)}" r="14" fill="${on?"#EF4444":"#64748B"}"/><text x="${100+64*Math.sin(a)}" y="${89-64*Math.cos(a)}" font-size="10" text-anchor="middle" fill="#fff">${i+1}</text>`}).join("")}<path d="M100 85V48" stroke="#2563EB" stroke-width="9" stroke-linecap="round" transform="rotate(${pos*45} 100 85)"/><circle cx="100" cy="85" r="7" fill="currentColor"/></svg>
+    ${ti<3?`<p class="sm mut">Тапсырма ${ti+1} / 3</p>`:""}${ti<2?`<p>Ротор <b>${ti?"кері бағытта (1 → 4 → 3 → 2)":"сағат тілімен (1 → 2 → 3 → 4)"}</b> айналсын.</p><button class="btn p" data-run>Іске қосу</button> <button class="btn" data-clr>Тазалау</button>`:ti===2?`<p>28BYJ-48: толық айналым — 2048 қадам. <b>90°</b> үшін неше қадам?</p><input class="in" id="coA" type="number" style="width:110px" aria-label="Қадам саны"> <button class="btn p" data-chk>Тексеру</button>`:`<h3>Мотор бағынады!</h3><p>Рет — бағытты, қадам саны — бұрышты анықтайды.</p>`}${fb}</div></div>`};
+  el.onclick=async e=>{let b;if(b=e.target.closest("[data-j]")){run++;cur=-1;M[+b.dataset.j][+b.dataset.i]^=1;fb="";draw();return}if(e.target.closest("[data-clr]")){run++;cur=-1;M=M.map(()=>[0,0,0,0]);fb="";draw();return}
+    if(e.target.closest("[data-chk]")){const v=+$("#coA").value;if(v===512){ti++;fb="";iaDone(n,"орамдар реті")}else fb=bad("<b>Қайта есепте.</b> 90 / 360 · 2048.");draw();return}
+    if(!e.target.closest("[data-run]"))return;const my=++run,res=turn(),t0=ti;let ph=null;for(let k=0;k<8;k++){if(my!==run||!el.isConnected)return;cur=k%4;const f=PHASE[mask(M[cur])];if(f!=null){if(ph==null)pos=f;else{const d=((f-ph+12)%8)-4;if(d!==-4)pos+=d}ph=f}draw();await new Promise(r=>setTimeout(r,130))}
+    if(my!==run||!el.isConnected)return;cur=-1;
+    if(res.bad!=null)fb=bad(`<b>${res.bad+1}-қадамда ротор не істерін білмейді.</b> Бір немесе көрші екі орам қосулы болуы керек (1 мен 4 те көрші).`);else if(res.jump!=null)fb=bad(`<b>${res.jump+1}-қадамда қарама-қарсы орамға секірді.</b> Ротор қай жаққа бұрыларын білмей, дірілдейді.`);else if(res.same!=null)fb=bad(`<b>${res.same+1}-қадам алдыңғысымен бірдей.</b> Ротор қозғалмайды.`);
+    else if(res.t===0)fb=bad("<b>Ротор ары-бері тербеліп тұр.</b> Орамдар бір бағытта кезектессін.");else if((res.t>0)===(t0===0)){fb=okb("<b>Дұрыс!</b> Ротор керек бағытта айналды.");ti++}else fb=bad("<b>Айналады, бірақ бағыты керісінше.</b> Жолдардың ретін аудар.");draw()};
+  draw();
+};
+IA.gate=(el,n)=>{
+  let O=15,Wt=0,T=-1,run=0,fb=null;
+  // көлік 20 см/с, t=0-де 100 см; кабина 3 с, аралық 1,5 с, тіркеме 2 с сенсор алдында; жаяу адам 60 см-де
+  const t1=()=>(100-O)/20,tIn=5,gap=[8,9.5],out=11.5;
+  const st=t=>{const a=t1();let up=0;if(t>=a)up=Math.min(1,t-a);const c1=gap[0]+Wt;if(Wt<gap[1]-gap[0]&&t>c1&&t<gap[1])up=Math.max(0,1-(t-c1));if(Wt<gap[1]-gap[0]&&t>=gap[1])up=Math.min(1,Math.max(0,1-(gap[1]-c1))+(t-gap[1]));if(t>out+Wt)up=Math.max(0,1-(t-out-Wt));return up};
+  const chk=()=>[["Көлік жеткенше білік толық көтерілді",O>=25,"Білік 1 секундта көтеріледі, көлік 20 см/с жүреді: қор қалдыр."],["60 см-дегі жаяу адамға ашылмады",O<60,"Шек тым үлкен: өтіп бара жатқан адамға да ашылады."],["Кабина мен тіркеме арасында жабылмады",Wt>1.5,"Сенсор 1,5 с ештеңе көрмейді: күту уақыты одан үлкен болсын."],["Көлік кеткен соң 4 секундтан кешіктірмей жабылды",Wt<=4,"Тым ұзақ ашық тұрса, рұқсатсыз көлік кіріп кетеді."]];
+  const draw=()=>{const t=Math.max(0,T),up=T<0?0:st(t),cx=t<tIn?270-t*20*1.9:80-(t-tIn)*20,ang=-up*80;el.innerHTML=`<div class="card"><svg viewBox="0 0 400 130" style="width:100%;max-width:760px;display:block;color:var(--ink);overflow:hidden" role="img" aria-label="Шлагбаум моделі"><rect x="0" y="100" width="400" height="6" fill="#64748B"/>${[0,45,95].map((dx,i)=>i===1?"":`<rect x="${cx+dx+8}" y="${i?66:72}" width="${i?60:38}" height="${i?28:22}" rx="4" fill="${i?"#0EA5E9":"#2563EB"}"/><circle cx="${cx+dx+18}" cy="97" r="6" fill="#111"/><circle cx="${cx+dx+(i?58:38)}" cy="97" r="6" fill="#111"/>`).join("")}<rect x="60" y="50" width="12" height="52" fill="#334155"/><g transform="rotate(${ang} 66 56)"><rect x="66" y="52" width="86" height="8" fill="#DC2626"/><path d="M86 52h14v8h-14zM114 52h14v8h-14z" fill="#fff"/></g><circle cx="200" cy="66" r="6" fill="#F97316" opacity=".9"/><rect x="194" y="73" width="12" height="24" rx="5" fill="#F97316" opacity=".9"/><text x="200" y="120" font-size="9" text-anchor="middle" fill="currentColor">жаяу адам, 60 см</text><text x="390" y="14" font-size="10" text-anchor="end" fill="currentColor">${T<0?"":t.toFixed(1)+" с"}</text></svg>
+    <div class="two"><div><label class="sm" for="gaO"><code>OPEN_CM</code> = <b>${O}</b> см</label><input type="range" id="gaO" min="5" max="80" step="5" value="${O}"><label class="sm" for="gaW"><code>WAIT_MS</code> = <b>${Wt*1000}</b></label><input type="range" id="gaW" min="0" max="6" step=".5" value="${Wt}"></div><div aria-live="polite"><button class="btn p" data-run>Көлікті жіберу</button>${fb?`<ul class="clean req" style="margin-top:10px">${fb.map(f=>`<li class="${f[1]?"ok":""}">${f[0]}${f[1]?"":` — <b>жоқ.</b> ${f[2]}`}</li>`).join("")}</ul>${fb.every(f=>f[1])?okb("<b>Төрт талап та орындалды!</b> Қауіпсіз әрі ыңғайлы шлагбаум."):""}`:`<p class="sm mut">Көлік жылдамдығы 20 см/с, білік 1 с көтеріледі, тіркемесі бар. Сурет масштабы шартты.</p>`}</div></div></div>`;
+    $("#gaO").oninput=e=>{run++;O=+e.target.value;T=-1;fb=null;draw();$("#gaO").focus()};$("#gaW").oninput=e=>{run++;Wt=+e.target.value;T=-1;fb=null;draw();$("#gaW").focus()}};
+  el.onclick=async e=>{if(!e.target.closest("[data-run]"))return;const my=++run,t0=performance.now();fb=null;for(;;){T=(performance.now()-t0)/1000*6;if(my!==run||!el.isConnected)return;if(T>=18)break;draw();await new Promise(r=>requestAnimationFrame(r))}T=18;fb=chk();if(fb.every(f=>f[1]))iaDone(n,"шлагбаум талаптары");draw()};
+  draw();
+};
+IA.homerules=(el,n)=>{
+  const SN=[["dark","қараңғы"],["motion","қозғалыс"],["hot","ыстық (27 °C-тан жоғары)"],["home","үйде адам бар"]];
+  const DV=[["Шам","Қараңғыда қозғалыс болса жансын.",s=>s[0]&&s[1]],["Желдеткіш","Ыстық болса және үйде адам болса қосылсын.",s=>s[2]&&s[3]],["Дабыл","Үйде ешкім жоқта қозғалыс болса қосылсын.",s=>s[1]&&!s[3]]];
+  const R0=DV.map(()=>["","","",""]);let rep=null;const ev=(r,s)=>r.some(x=>x!=="")&&r.every((x,i)=>x===""||!!s[i]===(x==="1"));const cases=Array.from({length:16},(_,k)=>[k&1,k>>1&1,k>>2&1,k>>3&1]);
+  const code=r=>{const p=r.map((x,i)=>x===""?"":(x==="1"?"":"!")+SN[i][0]).filter(Boolean);return "if ("+(p.join(" && ")||"…")+")"};
+  const draw=()=>{el.innerHTML=`<div class="grid">${DV.map((d,k)=>`<div class="card"><h3>${d[0]}</h3><p class="sm">${d[1]}</p>${SN.map((x,i)=>`<label class="sm" style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin:6px 0"><span>${x[1]}</span><select class="in sm2" data-d="${k}" data-i="${i}" aria-label="${d[0]}: ${x[1]}">${[["","маңызды емес"],["1","иә"],["0","жоқ"]].map(o=>`<option value="${o[0]}" ${R0[k][i]===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select></label>`).join("")}<pre style="font-size:12px;margin:8px 0 0;white-space:pre-wrap">${hl(code(R0[k]))}</pre>${rep?rep[k]?bad(`<b>${rep[k].n} / 16 жағдайда қате.</b> Мысалы: ${rep[k].ex}.`):okb("<b>16 / 16 дұрыс.</b>"):""}</div>`).join("")}</div><div class="tb" style="margin-top:12px"><button class="btn p" data-chk>16 жағдайдың бәрін тексеру</button></div><p class="sm mut" aria-live="polite">${rep&&rep.every(x=>!x)?"Үш ереже де дұрыс: үй ақылды болды!":""}</p>`};
+  el.onchange=e=>{const s=e.target.closest("[data-d]");if(s){R0[+s.dataset.d][+s.dataset.i]=s.value;rep=null;draw()}};
+  el.onclick=e=>{if(!e.target.closest("[data-chk]"))return;rep=DV.map((d,k)=>{const w=cases.filter(s=>ev(R0[k],s)!==!!d[2](s));return w.length?{n:w.length,ex:SN.map((x,i)=>x[1]+" — "+(w[0][i]?"иә":"жоқ")).join(", ")+"; құрылғы "+(d[2](w[0])?"қосылуы керек еді":"қосылмауы керек еді")}:null});if(rep.every(x=>!x))iaDone(n,"ақылды үй ережелері");draw()};
+  draw();
+};
+IA.parking=(el,n)=>{
+  const occ=[14,null,22,31,null,null],fr=[85,92,88,90,78,95];let o=occ.map(x=>x!=null),L=100,ti=0,fb="";const cm=i=>o[i]?(occ[i]??18+i*2):fr[i],free=()=>o.filter((_,i)=>cm(i)>L).length;
+  const draw=()=>{const f=free();el.innerHTML=`<div class="two"><div class="card"><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${o.map((x,i)=>`<button class="btn" data-s="${i}" ${ti?"":"disabled"} aria-label="${i+1}-орын" style="min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;opacity:1;border:2px solid ${cm(i)>L?"var(--gr)":"var(--rd)"}"><svg width="44" height="22" viewBox="0 0 44 22" aria-hidden="true">${x?`<rect x="2" y="7" width="40" height="10" rx="4" fill="#2563EB"/><rect x="11" y="2" width="20" height="8" rx="3" fill="#60A5FA"/><circle cx="11" cy="18" r="4" fill="#111"/><circle cx="33" cy="18" r="4" fill="#111"/>`:""}</svg><span class="sm">${cm(i)} см</span><b class="sm" style="color:${cm(i)>L?"var(--gr)":"var(--rd)"}">${cm(i)>L?"бос":"бос емес"}</b></button>`).join("")}</div><label class="sm" for="paL" style="margin-top:10px;display:block"><code>LIMIT_CM</code> = <b>${L}</b></label><input type="range" id="paL" min="5" max="120" value="${L}" ${ti?"disabled":""}>${lcdSVG([[..."SMART PARKING   "],[...(f?"Bos oryn: "+f:"TOLDY").padEnd(16)]])}</div>
+    <div class="card" aria-live="polite">${ti<3?`<p class="sm mut">Тапсырма ${ti+1} / 3</p>`:""}${ti===0?`<p>Алты орынның бәрі дұрыс танылатындай шек таңда. Көлігі бар орын — «бос емес», көліксіз орын — «бос».</p><button class="btn p" data-chk>Тексеру</button>`:ti===1?`<p>Орындарды басып, көлік қой не алып таста: таблода <b>Bos oryn: 1</b> шықсын.</p><button class="btn p" data-chk>Тексеру</button>`:ti===2?`<p>Тұрақты толтыр: <b>TOLDY</b> шықсын. Содан кейін шлагбаум ережесін таңда.</p><div class="opts">${[["if (freeCount >= 0) ашу",0],["if (freeCount > 0) ашу",1],["if (freeCount == 6) ашу",0]].map((x,i)=>`<button class="opt" data-g="${x[1]}"><code>${esc(x[0])}</code></button>`).join("")}</div>`:`<h3>Тұрақ дайын!</h3><p>Бос орын болса — ашылады, толса — «TOLDY» және жабық.</p>`}${fb}</div></div>`;
+    $("#paL").oninput=e=>{L=+e.target.value;fb="";draw();$("#paL").focus()}};
+  el.onclick=e=>{let b;if(b=e.target.closest("[data-s]")){o[+b.dataset.s]=!o[+b.dataset.s];fb="";draw();return}
+    if(b=e.target.closest("[data-g]")){if(free()>0)fb=bad(`<b>Әлі ${free()} бос орын бар.</b> Алдымен тұрақты толтыр.`);else if(b.dataset.g==="1"){ti=3;fb=okb("<b>Дұрыс!</b> 0 болғанда шарт жалған, шлагбаум ашылмайды.");iaDone(n,"автотұрақ жүйесі")}else fb=bad("<b>Қате.</b> Толық тұрақта (freeCount = 0) және жартылай бос тұрақта не болатынын тексер.");draw();return}
+    if(!e.target.closest("[data-chk]"))return;
+    if(ti===0){const w=o.map((x,i)=>(cm(i)>L)===x?i+1:0).filter(Boolean);if(w.length)fb=bad(`<b>Қате танылған орын: ${w.join(", ")}.</b> Көліктер 14–31 см, бос орындар 78–95 см.`);else{fb=okb(`<b>Дұрыс!</b> ${L} см екі топты ажыратады.${L<40||L>70?" Бірақ ортаға жақынырақ шек сенімдірек болар еді.":""}`);ti=1}}
+    else if(free()===1){ti=2;fb=okb("<b>Дұрыс!</b>")}else fb=bad(`<b>Қазір ${free()} бос орын.</b>`);draw()};
+  draw();
+};
+IA.greenhouse=(el,n)=>{
+  let on=20,off=85,res=null,fb="";
+  // 3 тәулік, 15 мин қадам; су сенсорға 1 сағатта жетеді
+  const sim=()=>{const m=[],P=[];let v=55,p=0,w=0;for(let i=0;i<288;i++){const h=(i/4)%24,seen=m[Math.max(0,i-4)]??v;if(!p&&seen<on){p=1;w++}else if(p&&seen>off)p=0;v=Math.max(0,Math.min(100,v-(h>7&&h<20?.55:.2)+(p?3.2:0)));m.push(v);P.push(p)}return {m,P,w,lo:Math.min(...m),hi:Math.max(...m)}};
+  const draw=()=>{const X=i=>36+i*1.22,Y=v=>140-v*1.25;el.innerHTML=`<div class="card"><p><b>Талап:</b> ылғалдылық үш күн бойы <b>30–80 %</b> аралығында болсын, сорғы ең көбі <b>5 рет</b> қосылсын. Су сенсорға шамамен 1 сағат кешігіп жетеді.</p>
+    <svg viewBox="0 0 400 165" style="width:100%;max-width:760px;display:block;color:var(--ink)" role="img" aria-label="Үш күндік ылғалдылық графигі"><rect x="36" y="${Y(80)}" width="352" height="${Y(30)-Y(80)}" fill="#22C55E" opacity=".14"/>${[0,30,80,100].map(v=>`<line x1="36" x2="388" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--ln)"/><text x="32" y="${Y(v)+3}" font-size="8" text-anchor="end" fill="currentColor">${v}%</text>`).join("")}<line x1="36" x2="388" y1="${Y(on)}" y2="${Y(on)}" stroke="#2563EB" stroke-dasharray="5 3"/><line x1="36" x2="388" y1="${Y(off)}" y2="${Y(off)}" stroke="#DC2626" stroke-dasharray="2 3"/>${res?`<polyline fill="none" stroke="#7C2D12" stroke-width="2" points="${res.m.map((v,i)=>X(i)+","+Y(v)).join(" ")}"/>${res.P.map((p,i)=>p?`<rect x="${X(i)}" y="145" width="1.4" height="8" fill="#0EA5E9"/>`:"").join("")}`:""}<text x="32" y="152" font-size="8" text-anchor="end" fill="currentColor">сорғы</text>${[0,1,2,3].map(d=>`<text x="${X(d*96)}" y="163" font-size="8" text-anchor="middle" fill="currentColor">${d}-күн</text>`).join("")}</svg>
+    <div class="two"><div><label class="sm" for="grO"><b style="color:#2563EB">- -</b> сорғы қосылады: ылғал &lt; <b>${on} %</b></label><input type="range" id="grO" min="10" max="70" step="5" value="${on}"><label class="sm" for="grF"><b style="color:#DC2626">· ·</b> сорғы өшеді: ылғал &gt; <b>${off} %</b></label><input type="range" id="grF" min="15" max="95" step="5" value="${off}"></div><div><button class="btn p" data-run>Үш күнді іске қосу</button><div aria-live="polite">${fb}</div></div></div></div>`;
+    $("#grO").oninput=e=>{on=+e.target.value;res=null;fb="";draw();$("#grO").focus()};$("#grF").oninput=e=>{off=+e.target.value;res=null;fb="";draw();$("#grF").focus()}};
+  el.onclick=e=>{if(!e.target.closest("[data-run]"))return;if(off<on){res=null;fb=bad("<b>Шектер керісінше.</b> Өшіру шегі қосу шегінен жоғары болсын.");draw();return}res=sim();const r=[res.lo<30?`Топырақ ${Math.round(res.lo)} %-ға дейін кепті: қосу шегін көтер.`:"",res.hi>80?`Ылғалдылық ${Math.round(res.hi)} %-ға жетті: су кешігіп жетеді, сондықтан сорғыны ертерек өшір.`:"",res.w>5?`Сорғы ${res.w} рет қосылды: шектердің арасын алшақтат.`:""].filter(Boolean);if(r.length)fb=bad("<b>Әлі емес.</b> "+r.join(" "));else{fb=okb(`<b>Өсімдік аман!</b> ${Math.round(res.lo)}–${Math.round(res.hi)} %, сорғы ${res.w} рет қосылды.`);iaDone(n,"жылыжай климаты")}draw()};
+  draw();
+};
+/* module 8: one project (S.proj) goes through lessons 31–34 */
+const PJ=()=>S.proj||(S.proj={});
+const PIN_IN={ldr:"Фоторезистор",dht:"DHT22",sonar:"HC-SR04",pir:"PIR сенсоры",btn:"Батырма",pot:"Потенциометр",soil:"Топырақ сенсоры"},PIN_OUT={led:"Жарықдиод",rgb:"RGB жарықдиод",buz:"Buzzer",lcd:"LCD 1602",oled:"OLED",seg:"7-сегмент",servo:"Servo мотор",step:"Қадамдық мотор",relay:"Реле модулі"};
+const PIN_NEED={ldr:[["бөлгіш","ana"]],dht:[["DATA","dig"]],sonar:[["TRIG","dig"],["ECHO","dig"]],pir:[["OUT","dig"]],btn:[["пин","dig"]],pot:[["сырғытпа","ana"]],soil:[["SIG","ana"]],led:[["анод","dig"]],rgb:[["R","pwm"],["G","pwm"],["B","pwm"]],buz:[["+","dig"]],lcd:[["SDA","sda"],["SCL","scl"]],oled:[["SDA","sda"],["SCL","scl"]],seg:[..."abcdefg"].map(x=>[x,"dig"]),servo:[["сигнал","dig"]],step:[1,2,3,4].map(i=>["IN"+i,"dig"]),relay:[["IN","dig"]]};
+const fld=(k,l,ph,v,big)=>`<label class="sm" style="display:block;margin-top:10px"><b>${l}</b>${big?`<textarea class="txt notr" data-f="${k}" placeholder="${ph}">${esc(v||"")}</textarea>`:`<input class="in notr" data-f="${k}" placeholder="${ph}" value="${esc(v||"")}" style="width:100%">`}</label>`;
+const reqList=r=>`<ul class="clean req">${r.map(x=>`<li class="${x[1]?"ok":""}">${x[0]}</li>`).join("")}</ul>`;
+const ln=v=>(v||"").trim().length;
+IA.idea=(el,n)=>{
+  const p=PJ();p.ins=p.ins||[];p.outs=p.outs||[];
+  const req=()=>[["Атауы мен пайдаланушысы",ln(p.title)>=3&&ln(p.who)>=3],["Мәселе (кемінде 20 таңба) және себебі",ln(p.problem)>=20&&ln(p.cause)>=10],["Кемінде бір сенсор және бір шығыс",p.ins.length>0&&p.outs.length>0],["Алгоритмде «егер» мен «онда» бар",/егер/i.test(p.rule||"")&&/онда/i.test(p.rule||"")],["Критерийде сан бар",ln(p.crit)>=15&&/\d/.test(p.crit||"")]];
+  const box=(o,k)=>`<div style="display:flex;flex-wrap:wrap;gap:6px 14px">${Object.entries(o).map(([id,t])=>`<label class="sm" style="display:inline-flex;gap:6px;align-items:center;min-height:36px"><input type="checkbox" data-c="${k}" value="${id}" ${p[k].includes(id)?"checked":""}> ${t}</label>`).join("")}</div>`;
+  const draw=()=>{el.innerHTML=`<div class="two"><div class="card"><h3>Жоба паспорты</h3><label class="sm">Үлгіден бастау (қаласаң): <select class="in sm2" id="idS"><option value="">өз идеям</option>${PROJECTS.slice(0,9).map((x,i)=>`<option value="${i}">${esc(x[0])}</option>`).join("")}</select></label>
+    ${fld("title","Жобаның атауы","Мысалы: Ақылды дәліз шамы",p.title)}${fld("who","Кімге керек?","Кезекші мұғалім, әжем, сынып…",p.who)}${fld("problem","Мәселе: кім, қайда, қандай қиындық көреді?","",p.problem,1)}${fld("cause","Өйткені…","Мәселенің себебі",p.cause)}</div>
+    <div class="card"><b class="sm">Кіріс (сенсорлар)</b>${box(PIN_IN,"ins")}<b class="sm" style="display:block;margin-top:10px">Шығыс (орындаушылар)</b>${box(PIN_OUT,"outs")}${fld("rule","Алгоритм","Егер … болса, онда …",p.rule,1)}${fld("crit","Табыс критерийі (санмен)","10 сынақтың 9-ында 2 секунд ішінде…",p.crit,1)}<button class="btn p" data-chk style="margin-top:10px">Паспортты тексеру</button><div id="idR" aria-live="polite" style="margin-top:8px"></div></div></div>`};
+  el.oninput=e=>{const k=e.target.dataset.f;if(k){p[k]=e.target.value;save()}};
+  el.onchange=e=>{const c=e.target.closest("[data-c]");if(c){const k=c.dataset.c;p[k]=p[k].filter(x=>x!==c.value);if(c.checked)p[k].push(c.value);save()}if(e.target.id==="idS"&&e.target.value!==""){const x=PROJECTS[+e.target.value];if(!ln(p.title))p.title=x[0];if(!ln(p.problem))p.problem=x[1];save();draw()}};
+  el.onclick=e=>{if(!e.target.closest("[data-chk]"))return;const r=req(),ok=r.every(x=>x[1]);$("#idR").innerHTML=reqList(r)+(ok?okb("<b>Паспорт толық.</b> Келесі сабақта осы бөлшектерге пин таңдайсың."):bad("<b>Белгіленбеген тармақтарды толтыр.</b>"));if(ok)iaDone(n,"жоба паспорты")};
+  draw();
+};
+IA.pinmap=(el,n)=>{
+  const p=PJ(),own=(p.ins||[]).length&&(p.outs||[]).length,L=own?[...p.ins,...p.outs]:["ldr","pir","servo","rgb","lcd"];const M=own?(p.pins=p.pins||{}):{};
+  const rows=L.flatMap(t=>PIN_NEED[t].map(([a,k])=>({id:t+"."+a,t,a,k}))),ALL=[...Array(14).keys()].map(String).concat(["A0","A1","A2","A3","A4","A5"]);
+  const KN={ana:"аналогтық (A0–A5)",dig:"кез келген цифрлық",pwm:"ШИМ (~)",sda:"I2C: A4",scl:"I2C: A5"};let rep=null;
+  const check=()=>{const E=[],use={};for(const r of rows){const v=M[r.id],nm=(PIN_IN[r.t]||PIN_OUT[r.t])+" "+r.a;if(!v){E.push(nm+": пин таңдалмаған.");continue}const i2c=r.k==="sda"||r.k==="scl";if(use[v]&&!(i2c&&use[v].i2c))E.push(`${v}-пинде қақтығыс: ${use[v].nm} және ${nm}.`);else use[v]={nm,i2c};
+      if(v==="0"||v==="1")E.push(`${nm}: 0 және 1-пин Serial үшін керек.`);if(r.k==="ana"&&v[0]!=="A")E.push(nm+": кернеуді тек A0–A5 өлшейді.");if(r.k==="pwm"&&!PWM.map(String).includes(v))E.push(nm+": ШИМ пині керек (3, 5, 6, 9, 10, 11).");
+      if(r.k==="pwm"&&L.includes("servo")&&(v==="9"||v==="10"))E.push(nm+": Servo кітапханасы 9 және 10-пиннің ШИМ-ін өшіреді.");if(r.k==="pwm"&&L.includes("buz")&&(v==="3"||v==="11"))E.push(nm+": tone() 3 және 11-пиннің ШИМ-іне кедергі жасайды.");
+      if(r.k==="sda"&&v!=="A4")E.push(nm+": UNO-да SDA — A4.");if(r.k==="scl"&&v!=="A5")E.push(nm+": UNO-да SCL — A5.")}return E};
+  const draw=()=>{el.innerHTML=`<div class="two"><div class="card"><h3>${own?"Жоба: <span class=\"notr\">"+esc(p.title||"атаусыз")+"</span>":"Үлгі жоба"}</h3>${own?"":`<p class="note sm">31-сабақтағы жоба паспорты әлі толмаған, сондықтан үлгі берілді. Паспортты толтырсаң, мұнда өз бөлшектерің шығады.</p>`}<table class="sm putab"><thead><tr><th>Құрылғы</th><th>Керегі</th><th>Пин</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${PIN_IN[r.t]||PIN_OUT[r.t]} · ${r.a}</td><td>${KN[r.k]}</td><td><select class="in sm2" data-r="${r.id}" aria-label="${PIN_IN[r.t]||PIN_OUT[r.t]} ${r.a}"><option value="">…</option>${ALL.map(x=>`<option ${M[r.id]===x?"selected":""}>${x}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table></div>
+    <div class="card"><button class="btn p" data-chk>Кестені тексеру</button><div aria-live="polite">${rep?rep.length?bad("<b>Түзететін жерлер:</b><br>"+rep.map(esc).join("<br>")):okb("<b>Қақтығыс жоқ!</b> Осы кестемен схеманы зертханада құрастыр."):""}</div><pre style="font-size:12px;white-space:pre-wrap">${hl(rows.filter(r=>M[r.id]).map(r=>`const int ${(r.t+"_"+({"бөлгіш":"PIN","пин":"PIN","сырғытпа":"PIN","анод":"PIN","сигнал":"PIN","+":"PIN"}[r.a]||r.a)).toUpperCase()} = ${M[r.id]};`).join("\n")||"// пиндерді таңдаған сайын код осында жазылады")}</pre></div></div>`};
+  el.onchange=e=>{const r=e.target.closest("[data-r]");if(r){M[r.dataset.r]=r.value;rep=null;if(own)save();draw()}};
+  el.onclick=e=>{if(!e.target.closest("[data-chk]"))return;rep=check();if(!rep.length)iaDone(n,"пиндер кестесі");draw()};
+  draw();
+};
+IA.testlog=(el,n)=>{
+  const p=PJ();p.tests=p.tests&&p.tests.length?p.tests:[{},{},{}];let msg="";
+  const draw=()=>{el.innerHTML=`<div class="card"><p class="sm">Жағдай мен күтілетін нәтижені сынаққа <b>дейін</b> жаз. Содан кейін іске қосып, шынымен не болғанын жаз. Өтпеген сынақ — қате емес, пайдалы дерек.</p>${p.tests.map((t,i)=>`<div class="q"><div class="tb" style="justify-content:space-between"><b>${i+1}-сынақ</b><label class="sm" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" data-t="${i}" data-k="edge" ${t.edge?"checked":""}> шекаралық жағдай</label></div><div class="two">${[["cond","Жағдай (не істедім)"],["exp","Күтілетін нәтиже"],["act","Нақты нәтиже"]].map(([k,l])=>`<label class="sm">${l}<input class="in notr" style="width:100%" data-t="${i}" data-k="${k}" value="${esc(t[k]||"")}"></label>`).join("")}<label class="sm">Қорытынды<select class="in" style="width:100%" data-t="${i}" data-k="res"><option value="">…</option><option value="ok" ${t.res==="ok"?"selected":""}>өтті</option><option value="no" ${t.res==="no"?"selected":""}>өтпеді</option></select></label></div></div>`).join("")}
+    <div class="tb"><button class="btn" data-add ${p.tests.length>=10?"disabled":""}>+ Сынақ</button></div>${fld("fix","Не түзеттім немесе не жақсарттым?","Белгісі, себебі, өзгерісі",p.fix,1)}<button class="btn p" data-chk style="margin-top:10px">Журналды тексеру</button><div aria-live="polite" id="tlR">${msg}</div></div>`};
+  el.oninput=e=>{const d=e.target.dataset;if(d.t!=null&&d.k!=="edge"){p.tests[+d.t][d.k]=e.target.value;save()}else if(d.f){p[d.f]=e.target.value;save()}};
+  el.onchange=e=>{const d=e.target.dataset;if(d.k==="edge"){p.tests[+d.t].edge=e.target.checked;save()}};
+  el.onclick=e=>{if(e.target.closest("[data-add]")){p.tests.push({});save();msg="";draw();return}if(!e.target.closest("[data-chk]"))return;const f=p.tests.filter(t=>ln(t.cond)>=5&&ln(t.exp)>=3&&ln(t.act)>=3&&t.res),r=[["Кемінде 3 сынақ толық толтырылған",f.length>=3],["Кемінде біреуі — шекаралық жағдай",f.some(t=>t.edge)],["Түзету немесе жетілдіру сипатталған (20 таңба)",ln(p.fix)>=20]],ok=r.every(x=>x[1]),no=f.filter(t=>t.res==="no").length;
+    $("#tlR").innerHTML=reqList(r)+(ok?okb(`<b>Журнал толық:</b> ${f.length} сынақ, өткені ${f.length-no}, өтпегені ${no}.${no?" Түзеткеннен кейін сол сынақтарды қайталап, жаңа жол қос.":""}`):"");if(ok)iaDone(n,"тест журналы")};
+  draw();
+};
+const DEF_PARTS=[["d1","1. Мәселе және кімге керек"],["d2","2. Шешім (бір-екі сөйлем)"],["d3","3. Қалай жұмыс істейді: кіріс → өңдеу → шығыс"],["d4","4. Сынақ нәтижесі (санмен)"],["d5","5. Қиындығы және келесі қадам"]],RUB=["Мәселе анық айтылды","Құрылғы жұмыс істейді","Код пен схеманы түсіндіре аламын","Нәтижені дерекпен дәлелдедім","Уақытқа сыйды, анық сөйледім"];
+const projText=()=>{const p=S.proj||{},d=p.pitch||{};return `${p.title||"Қорытынды жоба"}${S.name?" — "+S.name:""}\n\n`+DEF_PARTS.map(([k,t])=>t+"\n"+(d[k]||"-")).join("\n\n")};
+IA.defence=(el,n)=>{
+  const p=PJ(),d=p.pitch=p.pitch||{},rb=p.rub=p.rub||{};const nm=a=>(a||[]).map(x=>PIN_IN[x]||PIN_OUT[x]).join(", "),T=(p.tests||[]).filter(t=>t.res);
+  if(d.d1==null&&ln(p.problem))d.d1=`${p.problem}${p.cause?" Себебі: "+p.cause:""}${p.who?" Бұл керек: "+p.who+".":""}`;if(d.d2==null&&ln(p.title))d.d2=p.title+(p.crit?". Мақсаты: "+p.crit:"");if(d.d3==null&&(p.ins||[]).length)d.d3=`Кіріс: ${nm(p.ins)}. Өңдеу: ${p.rule||"…"} Шығыс: ${nm(p.outs)}.`;if(d.d4==null&&T.length)d.d4=`${T.length} сынақ жасадым, ${T.filter(t=>t.res==="ok").length} өтті.`;if(d.d5==null&&ln(p.fix))d.d5=p.fix;
+  let t0=0,used=false,tm;
+  el.innerHTML=`<div class="two"><div class="card"><h3>Қорғау сөзі</h3><p class="sm mut">Паспорт пен журналдан бастапқы мәтін алынды (толтырылған болса). Өз сөзіңмен жөнде.</p>${DEF_PARTS.map(([k,t])=>fld(k,t,"",d[k],1)).join("")}</div>
+  <div class="card"><h3>Жаттығу таймері</h3><p><b id="dfT" class="notr" style="font-size:30px">0:00</b> <span class="sm mut">мақсат: 3–5 минут</span></p><button class="btn" data-tm>Бастау</button>
+  <h3 style="margin-top:18px">Өзіңді бағала</h3>${RUB.map((r,i)=>`<label class="sm" style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin:6px 0"><span>${r}</span><select class="in sm2" data-rb="${i}" aria-label="${r}"><option value="">…</option>${[["1","әлі емес"],["2","жартылай"],["3","толық"]].map(o=>`<option value="${o[0]}" ${rb[i]===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select></label>`).join("")}
+  <div class="tb" style="margin-top:12px"><button class="btn p" data-chk>Дайындықты тексеру</button><button class="btn" data-cp>Мәтінді көшіру</button></div><div id="dfR" aria-live="polite"></div></div></div>`;save();
+  el.oninput=e=>{const k=e.target.dataset.f;if(k){d[k]=e.target.value;save()}};el.onchange=e=>{const k=e.target.dataset.rb;if(k!=null){rb[k]=e.target.value;save()}};
+  el.onclick=async e=>{let b;if(b=e.target.closest("[data-tm]")){if(t0){clearInterval(tm);t0=0;b.textContent="Қайта бастау"}else{used=true;t0=Date.now();b.textContent="Тоқтату";tm=setInterval(()=>{const x=$("#dfT");if(!x||!el.isConnected)return clearInterval(tm);const s=Math.floor((Date.now()-t0)/1000);x.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");x.style.color=s>300?"var(--rd)":""},250)}return}
+    if(e.target.closest("[data-cp]")){try{await navigator.clipboard.writeText(projText());toast("Қорғау мәтіні көшірілді")}catch(x){toast("Көшіру рұқсат етілмеді.")}return}
+    if(!e.target.closest("[data-chk]"))return;const r=[["Бес бөлім толтырылған (әрқайсысы кемінде 20 таңба)",DEF_PARTS.every(([k])=>ln(d[k])>=20)],["Сынақ бөлімінде сан бар",/\d/.test(d.d4||"")],["Таймермен жаттығу басталды",used],["Бес критерий бойынша өзіңді бағаладың",RUB.every((_,i)=>rb[i])]],ok=r.every(x=>x[1]);$("#dfR").innerHTML=reqList(r)+(ok?okb("<b>Қорғауға дайынсың!</b> Мәтінді көшіріп ал немесе портфолиодан аш."):"");if(ok)iaDone(n,"қорғауға дайындық")};
+};
+
 function lessonN(n){
   const L=LESSONS.find(l=>l.n===n),D=LX[n],R=RF(n),st=lnStatus(n);
   const secs=[["s-goal","Мақсат"],["s-mot","Мотивация"],["s-terms","Терминдер"],["s-th","Теория"],["s-vid","Бейнесценарий"],["s-act","Интерактив"],["s-comp","Компонент және схема"],D.code?["s-code","Код"]:null,["s-lab","Зертхана"],["s-task","Өзіндік жұмыс"],["s-mis","Қателер"],["s-dbg","Жөндеу"],["s-quiz","Тест"],["s-crit","Бағалау"],["s-refl","Рефлексия"],["s-meth","Әдістер"]].filter(Boolean);
@@ -626,7 +941,7 @@ function lessonN(n){
   <section class="blk" id="s-act"><h2>Интерактивті модель: ${esc(L.ia)} · 5 мин</h2><div id="ia"></div></section>
   <section class="blk" id="s-comp"><h2>Компонент және схема</h2><div class="two"><div class="card"><p>${D.comp}</p></div><div class="card">${D.circuit?`${schem(D.circuit)}<p class="sm" style="margin:8px 0 0"><b>Қосылым:</b> ${D.circuitNote}</p>`:`<p class="sm mut">${D.noCircuit}</p>`}</div></div></section>
   ${D.code?`<section class="blk" id="s-code"><h2>Arduino коды</h2><div class="two"><div><pre class="card" style="font-size:13px;margin:0">${hl(EX[D.code])}</pre></div><div class="card"><h3>Жол-жолымен түсіндірме</h3><table><tbody>${D.lines.map(l=>`<tr><td><code>${esc(l[0])}</code></td><td>${l[1]}</td></tr>`).join("")}</tbody></table></div></div></section>`:""}
-  <section class="blk" id="s-lab"><h2>Практикалық зертхана · 20 мин</h2><div class="two"><div class="card"><h3>Басшылықпен орындау</h3><ol class="clean">${D.guided.map(g=>`<li>${g}</li>`).join("")}</ol>${D.labEx?`<button class="btn p" data-act="openEx" data-ex="${D.labEx}">Зертханада ашу</button> <span class="sm mut">Схема: «Оқу стенді»</span>`:""}</div><div id="predict"></div></div></section>
+  <section class="blk" id="s-lab"><h2>Практикалық зертхана · 20 мин</h2><div class="two"><div class="card"><h3>Басшылықпен орындау</h3><ol class="clean">${D.guided.map(g=>`<li>${g}</li>`).join("")}</ol>${D.labEx?`<button class="btn p" data-act="openEx" data-ex="${D.labEx}" data-pre="${D.labPre||""}">Зертханада ашу</button> <span class="sm mut">Схема: «${D.labPre?PRESETS[D.labPre][0]:"Оқу стенді"}»</span>`:""}</div><div id="predict"></div></div></section>
   <section class="blk" id="s-task"><h2>Өзіндік практикалық тапсырма</h2><div class="card"><p>${D.task}</p><textarea class="txt" id="taskN" aria-label="Өзіндік тапсырма жауабы">${esc(R.task||"")}</textarea><div class="tb" style="margin-top:8px"><button class="btn" data-act="saveTaskN" data-n="${n}">Портфолиоға сақтау</button><span class="sm mut" id="taskmsg"></span></div>
   <h3 style="margin-top:12px">Tinkercad Circuits сілтемесі (міндетті емес)</h3><p class="sm">Егер мұғалім Tinkercad сыныбында тапсырма берсе, схеманы сонда құрастырып, жобаның сілтемесін осында қой — ол портфолиоға және мұғалімге жіберілетін есепке қосылады.</p><div class="tb"><input class="in" id="tkN" type="url" placeholder="https://www.tinkercad.com/things/…" value="${esc(R.tk||"")}" style="flex:1 1 260px" aria-label="Tinkercad сілтемесі"><button class="btn" data-act="saveTkN" data-n="${n}">Сақтау</button><span class="sm" id="tkmsg"></span></div>
   <h3 style="margin-top:12px">Қосымша тапсырма (қаласаң)</h3><p>${D.extra}</p><textarea class="txt" id="extraN" aria-label="Қосымша тапсырма жауабы">${esc(R.extra||"")}</textarea><div class="tb" style="margin-top:8px"><button class="btn" data-act="saveExtraN" data-n="${n}">Сақтау</button><span class="sm mut" id="extramsg"></span></div></div></section>
@@ -747,9 +1062,11 @@ ${MODS.map(m=>`<div class="mod"><h2>${m.n}-модуль. ${esc(m.t)} <small>${es
 V.lesson=()=>{
   const L=LESSONS.find(l=>l.n===curLesson)||LESSONS[0];
   if(!L.ready)return `<p><a href="#course">← Оқу бағдарламасы</a></p><h1>${L.n}-сабақ. ${esc(L.t)}</h1><p class="mut">${L.m}-модуль · ${esc(MODS[L.m-1].t)}</p>
-  <div class="card"><p><b>Сабақтың мақсаты:</b> ${esc(L.o)}</p><p><b>Жоспарланған интерактив:</b> ${esc(L.ia)}.</p><p class="note">Бұл сабақтың толық мазмұны (теория, бейнесценарий, зертхана, 5 сұрақтық тест, бағалау критерийлері) 2–3-кезеңде 1-сабақ үлгісі бойынша қосылады. Әзірге бұл бетте ойдан шығарылған мазмұн көрсетілмейді.</p>
+  <div class="card"><p><b>Сабақтың мақсаты:</b> ${esc(L.o)}</p><p><b>Жоспарланған интерактив:</b> ${esc(L.ia)}.</p><p class="note">Бұл сабақтың толық мазмұны (теория, бейнесценарий, зертхана, 5 сұрақтық тест, бағалау критерийлері) келесі кезеңдерде 1-сабақ үлгісі бойынша қосылады. Әзірге бұл бетте ойдан шығарылған мазмұн көрсетілмейді.</p>
   <div class="tb">${L.n>1?`<a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#lesson-${L.n-1}">← ${L.n-1}-сабақ</a>`:""}${L.n<34?`<a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#lesson-${L.n+1}">${L.n+1}-сабақ →</a>`:""}<a class="btn p" style="display:inline-flex;align-items:center;text-decoration:none" href="#lesson-1">1-сабақ (үлгі)</a></div></div>`;
-  return L.n===1?lesson1():lessonN(L.n);
+  if(L.n===1)return lesson1();
+  const own=S.lang!=="kk"&&LX[L.n].kkOnly;
+  return own?`<p class="note notr" lang="${S.lang}">${S.lang==="en"?"This lesson is available only in Kazakh for now.":"Этот урок пока доступен только на казахском языке."}</p><div class="notr" lang="kk">${lessonN(L.n)}</div>`:lessonN(L.n);
 };
 
 function lesson1(){
@@ -803,14 +1120,16 @@ function lesson1(){
 /* ---- reusable interaction engine ---- */
 function mcq(el,qs,id,opts){
   // qs: [{q,o:[[text,correct,fb?]],e}] ; opts: {pass, xp, label, onDone}
-  const st={ans:{}};
+  // show options in random order (data-o keeps the original index): in the content the right answer is always written first
+  const mix=()=>qs.map(q=>{const a=q.o.map((_,j)=>j);for(let k=a.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[a[k],a[r]]=[a[r],a[k]]}return a});
+  const st={ans:{},ord:mix()};
   const draw=()=>{
-    el.innerHTML=qs.map((q,i)=>{const a=st.ans[i];return `<div class="q"><b>${qs.length>1?(i+1)+". ":""}${esc(q.q)}</b><div class="opts" role="group">${q.o.map((o,j)=>`<button class="opt ${a!=null?(o[1]?"r":(a===j?"w":"")):""}" data-q="${i}" data-o="${j}" ${a!=null?"disabled":""}>${esc(o[0])}</button>`).join("")}</div>${a!=null?`<div class="fb ${q.o[a][1]?"r":"w"}" role="status"><b>${q.o[a][1]?"Дұрыс.":"Қате."}</b> ${esc(q.o[a][2]||q.e||"")}</div>`:""}</div>`}).join("")+
+    el.innerHTML=qs.map((q,i)=>{const a=st.ans[i];return `<div class="q"><b>${qs.length>1?(i+1)+". ":""}${esc(q.q)}</b><div class="opts" role="group">${st.ord[i].map(j=>[q.o[j],j]).map(([o,j])=>`<button class="opt ${a!=null?(o[1]?"r":(a===j?"w":"")):""}" data-q="${i}" data-o="${j}" ${a!=null?"disabled":""}>${esc(o[0])}</button>`).join("")}</div>${a!=null?`<div class="fb ${q.o[a][1]?"r":"w"}" role="status"><b>${q.o[a][1]?"Дұрыс.":"Қате."}</b> ${esc(q.o[a][2]||q.e||"")}</div>`:""}</div>`}).join("")+
     (Object.keys(st.ans).length===qs.length?`<div class="card"><b>Нәтиже: ${score()} / ${qs.length}</b> ${score()>=opts.pass?"— табыс критерийі орындалды.":"— табыс критерийі: кемінде "+opts.pass+". Қайталап көр."} <button class="btn" data-reset style="margin-left:8px">Қайта бастау</button></div>`:"");
   };
   const score=()=>Object.entries(st.ans).filter(([i,j])=>qs[i].o[j][1]).length;
   el.onclick=e=>{const b=e.target.closest("button");if(!b)return;
-    if(b.hasAttribute("data-reset")){st.ans={};draw();return}
+    if(b.hasAttribute("data-reset")){st.ans={};st.ord=mix();draw();return}
     const i=+b.dataset.q,j=+b.dataset.o;if(isNaN(i)||st.ans[i]!=null)return;st.ans[i]=j;
     if(Object.keys(st.ans).length===qs.length){const sc=score();S.quiz[id]=S.quiz[id]||{best:0,tries:0,last:0};S.quiz[id].tries++;S.quiz[id].last=sc;S.quiz[id].best=Math.max(S.quiz[id].best,sc);S.quiz[id].max=qs.length;save();logH(`${opts.label}: ${sc}/${qs.length}`);if(sc>=opts.pass&&opts.xp)award(id,opts.xp,opts.label);opts.onDone&&opts.onDone(sc)}
     draw();const fb=el.querySelectorAll(".q")[i];fb&&fb.querySelector(".fb")?.focus?.()};
@@ -924,13 +1243,23 @@ const TYPES="(?:int|long|float|double|bool|boolean|byte|char|String|short|word|u
 const INTT="(?:int|long|byte|short|word|uint8_t|int16_t|uint16_t|int32_t|uint32_t)";
 function transpile(src){
   let s=src.replace(/\/\*[\s\S]*?\*\//g,"").replace(/\/\/.*$/gm,"");
-  s=s.replace(/#include\s*<Servo\.h>/g,"");
+  s=s.replace(/#include\s*[<"](?:Servo|DHT|Adafruit_Sensor|Wire|SPI|LiquidCrystal_I2C|Adafruit_GFX|Adafruit_SSD1306|Stepper)\.h[>"]/g,"");
+  const fl=[...s.matchAll(/\b(?:float|double)\s+(\w+)/g)].map(m=>m[1]); // Serial.print(float) — C-дегідей 2 таңба: 25.00
+  const isF=new RegExp("\\d\\.\\d|\\.read(?:Temperature|Humidity)\\("+(fl.length?"|(?<![\\w.])(?:"+fl.join("|")+")(?![\\w(])":""));
+  s=s.replace(/(\b\w+\.print(?:ln)?\()((?:[^()"';,]|\([^()"';,]*\))+)\)\s*;/g,(m,a,x)=>isF.test(x)&&!/[<>=!]=|[<>?]/.test(x)&&!/^\s*\(?\s*int\b/.test(x)?a+x+", 2);":m);
   const inc=s.match(/#include\s*[<"]([^>"]+)[>"]/);
-  if(inc)throw new UErr(`#include <${inc[1]}>: бұл кітапхана оқу моделінде әзірге қолдау таппайды (тек Servo.h бар). Мұндай скетчті Tinkercad Circuits-те немесе нақты платада тексер.`);
+  if(inc)throw new UErr(`#include <${inc[1]}>: бұл кітапхана оқу моделінде әзірге қолдау таппайды (Servo, DHT, LiquidCrystal_I2C, Adafruit_SSD1306 және Stepper бар). Мұндай скетчті Tinkercad Circuits-те немесе нақты платада тексер.`);
   s=s.replace(/#define\s+(\w+)\s+([^\n]+)/g,"const $1 = $2;");
   s=s.replace(/\bServo\s+(\w+)\s*;/g,"let $1 = new __Servo();");
+  s=s.replace(/&Wire\b/g,"Wire");const mot=[];
+  s=s.replace(/\b(DHT|LiquidCrystal_I2C|Adafruit_SSD1306|Stepper)\s+(\w+)\s*\(([^()]*)\)\s*;/g,(m,c,n,a)=>{if(c==="Stepper")mot.push(n);return `let ${n} = new __${c}(${a});`});
+  for(const n of mot)s=s.replace(new RegExp("\\b"+n+"\\.step\\s*\\(","g"),"await "+n+".step(");
+  // 2D arrays and arrays without initial values
+  s=s.replace(new RegExp("\\b(?:const\\s+)?(?:unsigned\\s+)?"+TYPES+"\\s+(\\w+)\\s*\\[[^\\]]*\\]\\s*\\[[^\\]]*\\]\\s*=\\s*\\{((?:[^{}]|\\{[^{}]*\\})*)\\}","g"),(m,n,b)=>`let ${n} = [${b.replace(/\{/g,"[").replace(/\}/g,"]")}]`);
+  s=s.replace(new RegExp("\\b(?:unsigned\\s+)?"+TYPES+"\\s+(\\w+)\\s*\\[([^\\]]+)\\]\\s*;","g"),(m,n,k)=>`let ${n} = new Array(${k}).fill(0);`);
   const names=[];
-  s=s.replace(new RegExp("\\b(?:void|unsigned\\s+long|unsigned\\s+int|"+TYPES.slice(3,-1)+")\\s+(\\w+)\\s*\\(([^)]*)\\)\\s*\\{","g"),(m,n,p)=>{names.push(n);const ps=p.trim()==="void"?"":p.split(",").map(x=>x.trim().split(/\s+/).pop().replace(/[&*]/g,"")).filter(Boolean).join(",");return `async function ${n}(${ps}){`});
+  const intF=[];
+  s=s.replace(new RegExp("\\b(void|unsigned\\s+long|unsigned\\s+int|"+TYPES.slice(3,-1)+")\\s+(\\w+)\\s*\\(([^)]*)\\)\\s*\\{","g"),(m,ty,n,p)=>{names.push(n);const iF=/^(unsigned|int|long|byte|short|word|u?int\d+_t)/.test(ty);if(iF)intF.push(n);const ps=p.trim()==="void"?"":p.split(",").map(x=>x.trim().split(/\s+/).pop().replace(/[&*]/g,"")).filter(Boolean).join(",");return `async function ${n}${iF?"$I":""}(${ps}){`});
   if(!names.includes("setup"))throw new UErr("void setup() функциясы табылмады. Әр Arduino скетчінде setup() болуы керек.");
   if(!names.includes("loop"))throw new UErr("void loop() функциясы табылмады. Әр Arduino скетчінде loop() болуы керек.");
   s=s.replace(new RegExp("\\b(?:const\\s+)?(?:unsigned\\s+)?"+TYPES+"\\s+(\\w+)\\s*\\[\\s*\\w*\\s*\\]\\s*=\\s*\\{([^}]*)\\}","g"),"let $1 = [$2]");
@@ -945,11 +1274,12 @@ function transpile(src){
   for(const n of names){if(n==="setup"||n==="loop")continue;s=s.replace(new RegExp("(?<!function )(?<![\\w.])"+n+"\\s*\\(","g"),"await "+n+"(")}
   s=s.replace(/(?<![\w.])delay\s*\(/g,"await __delay(");
   s=addGuards(s);
+  for(const n of intF)s+=`\nasync function ${n}(...a){return __t(await ${n}$I(...a))}`;
   return s;
 }
-const API=["pinMode","digitalWrite","digitalRead","analogWrite","analogRead","__delay","delayMicroseconds","millis","micros","Serial","tone","noTone","random","randomSeed","map","constrain","abs","min","max","__g","__t","__Servo","HIGH","LOW","INPUT","OUTPUT","INPUT_PULLUP","LED_BUILTIN","A0","A1","A2","A3","A4","A5"];
+const API=["pinMode","digitalWrite","digitalRead","analogWrite","analogRead","__delay","delayMicroseconds","millis","micros","Serial","tone","noTone","random","randomSeed","map","constrain","abs","min","max","__g","__t","__Servo","__DHT","__LiquidCrystal_I2C","__Adafruit_SSD1306","__Stepper","Wire","F","SSD1306_SWITCHCAPVCC","SSD1306_WHITE","SSD1306_BLACK","SSD1306_INVERSE","WHITE","BLACK","sin","cos","sqrt","pow","PI","bitRead","DHT22","DHT11","isnan","pulseIn","HIGH","LOW","INPUT","OUTPUT","INPUT_PULLUP","LED_BUILTIN","A0","A1","A2","A3","A4","A5"];
 class Stop extends Error{}
-const SIM={used:new Set(),run:false,token:0,mode:{},val:{},pressed:new Set(),t0:0,serialOn:false,warned:{},osc:null,ac:null,toneP:null,freq:0,servo:{},guard:0,obs:null};
+const SIM={used:new Set(),run:false,token:0,mode:{},val:{},pressed:new Set(),t0:0,serialOn:false,warned:{},osc:null,ac:null,toneP:null,freq:0,servo:{},guard:0,obs:null,us:0,son:{},pir:{},rel:{},stp:{},lcd:{},oled:{}};
 function newObs(){return {t13:[],last13:null,btnOnPress:0,btnOffRelease:0,pwm10:new Set(),serNums:0}}
 function warn(key,msg){if(SIM.warned[key])return;SIM.warned[key]=1;addErr(msg,true)}
 function addErr(msg,w,ok){const e=$("#errs");if(!e)return;const d=document.createElement("div");if(w)d.className="wn";if(ok){d.className="wn";d.style.borderColor="var(--gr)"}d.textContent=msg;e.appendChild(d)}
@@ -963,34 +1293,67 @@ function mkApi(tok){
     if(p===10&&SIM.obs&&SIM.mode[10]===1&&v>0&&v<1)SIM.obs.pwm10.add(Math.round(v*16))};
   const pinOk=(p,fn)=>{if(typeof p==="number")SIM.used.add(p);if(typeof p!=="number"||p<0||p>19||!Number.isInteger(p)){throw new UErr(`${fn}(): «${p}» деген пин Arduino UNO-да жоқ. Пиндер: 0–13 және A0–A5.`)}};
   class Servo{constructor(){this.pin=null;this.a=90}attach(p){chk();pinOk(p,"attach");this.pin=p;SIM.servo[p]=this.a;markLive()}write(a){chk();this.a=Math.max(0,Math.min(180,Math.round(a)));if(this.pin!=null){SIM.servo[this.pin]=this.a;markLive()}else warn("srv","Ескерту: servo.write() шақырылды, бірақ attach(пин) жоқ.")}read(){return this.a}detach(){if(this.pin!=null)delete SIM.servo[this.pin];this.pin=null;markLive()}}
+  class DHT{constructor(p,type){this.p=p;this.type=type;this.ok=false;this.t=-1e9;this.d=null}begin(){chk();pinOk(this.p,"DHT");this.ok=true}
+    read(){chk();if(!this.ok){warn("dhb","Ескерту: dht.begin() шақырылмаған. setup() ішіне dht.begin(); қос.");return null}const now=performance.now();if(now-this.t>=2000){this.t=now;this.d=readDht(this.p,this.type)}return this.d} // сенсор 2 с сайын ғана жаңарады
+    readTemperature(){return this.read()?.t??NaN}readHumidity(){return this.read()?.h??NaN}}
+  class LCD{constructor(a,c,r){this.a=a;this.c=c||16;this.r=r||2;this.st=null;this.x=0;this.y=0;this.ch={}}
+    init(){chk();const p=i2cPart("lcd",this.a,"LiquidCrystal_I2C");if(p)this.st=SIM.lcd[p.id]={rows:[0,1].map(()=>new Array(40).fill(32)),bl:0,ch:this.ch};markLive()}begin(){this.init()}
+    ok(){chk();if(!this.st)warn("lcdi","Ескерту: lcd.init() шақырылмаған немесе дисплей табылмады, сондықтан экранға ештеңе шықпайды.");return !!this.st}
+    backlight(){if(this.ok()){this.st.bl=1;markLive()}}noBacklight(){if(this.ok()){this.st.bl=0;markLive()}}
+    clear(){if(this.ok()){this.st.rows.forEach(r=>r.fill(32));this.x=this.y=0;markLive()}}home(){this.x=this.y=0}setCursor(c,r){chk();this.x=Math.max(0,c|0);this.y=r>0?1:0}
+    put(c){if(this.x<40)this.st.rows[this.y][this.x]=c;this.x++}write(c){if(this.ok()){this.put(c&255);markLive()}}createChar(i,b){chk();this.ch[i&7]=[...b]}
+    print(x,d){if(!this.ok())return;for(const c of fmtS(x,d)){const k=c.codePointAt(0);if(k<128)this.put(k);else{warn("lcdk","Ескерту: LCD 1602 кириллица мен қазақ әріптерін көрсетпейді: орнына түсініксіз таңбалар шығады. Мәтінді латынша жаз немесе createChar() қолдан.");this.put(255);this.put(255)}}markLive()}println(x,d){this.print(x,d)}}
+  class OLED{constructor(w,h){this.W=w||128;this.H=h||64;this.b=null;this.x=0;this.y=0;this.z=1;this.col=1}width(){return this.W}height(){return this.H}
+    begin(v,a){chk();const p=i2cPart("oled",a,"Adafruit_SSD1306");if(!p)return false;this.b=new Uint8Array(8192);this.st=SIM.oled[p.id]={d:""};return true}
+    ok(){chk();if(!this.b)warn("oli","Ескерту: oled.begin(SSD1306_SWITCHCAPVCC, 0x3C) сәтті орындалмаған, сондықтан экранға ештеңе шықпайды.");return !!this.b}
+    clearDisplay(){if(this.ok())this.b.fill(0)}px(x,y,c){x=Math.trunc(x);y=Math.trunc(y);if(x>=0&&y>=0&&x<128&&y<64){const i=y*128+x;this.b[i]=c===2?1-this.b[i]:c?1:0;this.dirty=1}}
+    drawPixel(x,y,c){if(this.ok())this.px(x,y,c)}
+    drawLine(x0,y0,x1,y1,c){if(!this.ok())return;[x0,y0,x1,y1]=[x0,y0,x1,y1].map(Math.trunc);const dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1;let e=dx+dy;for(let k=0;k<4000;k++){this.px(x0,y0,c);if(x0===x1&&y0===y1)break;const q=2*e;if(q>=dy){e+=dy;x0+=sx}if(q<=dx){e+=dx;y0+=sy}}}
+    drawRect(x,y,w,h,c){this.drawLine(x,y,x+w-1,y,c);this.drawLine(x,y+h-1,x+w-1,y+h-1,c);this.drawLine(x,y,x,y+h-1,c);this.drawLine(x+w-1,y,x+w-1,y+h-1,c)}
+    fillRect(x,y,w,h,c){if(this.ok())for(let j=0;j<Math.min(h,128);j++)for(let i=0;i<Math.min(w,256);i++)this.px(x+i,y+j,c)}fillScreen(c){this.fillRect(0,0,128,64,c)}
+    drawCircle(x,y,r,c){if(this.ok())for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(Math.abs(Math.hypot(i,j)-r)<.5)this.px(x+i,y+j,c)}fillCircle(x,y,r,c){if(this.ok())for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(Math.hypot(i,j)<r+.5)this.px(x+i,y+j,c)}
+    setTextSize(z){chk();this.z=Math.max(1,z|0)}setTextColor(c,b){chk();this.col=c;this.bg=b;this.tc=1}setCursor(x,y){chk();this.x=x|0;this.y=y|0}
+    print(v,d){if(!this.ok())return;if(!this.tc)warn("olc","Ескерту: oled.setTextColor(SSD1306_WHITE); шақырылмаған, мәтін көрінбеуі мүмкін.");for(const ch of fmtS(v,d)){if(ch==="\n"){this.x=0;this.y+=8*this.z;continue}const k=ch.codePointAt(0);if(k>126)warn("olk","Ескерту: кітапхананың стандартты қарпінде кириллица жоқ. Мәтінді латынша жаз.");
+        if(this.x+6*this.z>128){this.x=0;this.y+=8*this.z}const g=glyph(k);for(let i=0;i<6;i++)for(let j=0;j<8;j++){const on=i<5&&g[i]>>j&1;if(on||this.bg!=null)for(let a=0;a<this.z;a++)for(let b=0;b<this.z;b++)this.px(this.x+i*this.z+a,this.y+j*this.z+b,on?this.col:this.bg)}this.x+=6*this.z}}println(v,d){if(v!==undefined)this.print(v,d);this.x=0;this.y+=8*this.z}
+    display(){if(!this.ok())return;let d="";for(let y=0;y<64;y++)for(let x=0;x<128;x++)if(this.b[y*128+x]){let e=x;while(e<128&&this.b[y*128+e])e++;d+=`M${x} ${y}h${e-x}v1h${x-e}z`;x=e}this.st.d=d;this.st.b=this.b.slice();this.dirty=0;markLive()}}
+  class Stepper{constructor(n,...p){if(p.length!==4)throw new UErr("Stepper: оқу моделі төрт пинді нұсқаны ғана қолдайды: Stepper motor(2048, 8, 10, 9, 11);");this.n=n;this.p=p;this.rpm=0;this.k=0}setSpeed(r){chk();this.rpm=r}
+    async step(m){chk();this.p.forEach(x=>{pinOk(x,"Stepper");SIM.mode[x]=1});m=Math.trunc(m);const rpm=this.rpm;if(!(rpm>0)){warn("stS","Ескерту: motor.setSpeed() шақырылмаған, мотор қозғалмайды.");return}
+      const n=nets(),S2=sources(n),R=this.p.map(x=>unoRoot(n,x));let part=null,bit=[];for(const q of C().parts)if(q.t==="step"){const b=R.map(r=>[1,2,3,4].findIndex(k=>n.root(pk(q.id,"IN"+k))===r));if(b.every(x=>x>=0)){part=q;bit=b}}
+      if(!part)warn("stP","Ескерту: Stepper пиндері ULN2003 драйверінің IN1–IN4 аяқтарына түгел қосылмаған.");else if(!powered(S2,n,part,4.5)){warn("stV"+part.id,`Ескерту: ${part.label} драйверінің қуаты (+ → 5V, − → GND) дұрыс қосылмаған.`);part=null}
+      const dt=60000/this.n/rpm,N=Math.abs(m),fast=2000/dt>1000;if(part&&fast){warn("stF","Ескерту: жылдамдық тым жоғары. 28BYJ-48 шамамен 14 айн/мин-нан жылдам үлгермейді: мотор дірілдеп, орнында тұрады.");part=null}
+      const SEQ=[[1,0,1,0],[0,1,1,0],[0,1,0,1],[1,0,0,1]],t0=performance.now();let i=0;
+      for(;;){chk();SIM.guard=0;const due=Math.min(N,Math.floor((performance.now()-t0)/dt));for(;i<due;i++){this.k=(this.k+(m>0?1:3))%4;const q=SEQ[this.k];this.p.forEach((x,j)=>SIM.val[x]=q[j]);if(part){let k=0;q.forEach((v,j)=>{if(v)k|=1<<bit[j]});if(!stepTo(part,k))warn("stO"+part.id,`Ескерту: ${part.label}: орамдар қате ретпен қосылып жатыр, мотор дірілдеп, бұрылмайды. 28BYJ-48 үшін пин реті: Stepper motor(2048, 8, 10, 9, 11); (IN1, IN3, IN2, IN4).`)}}
+        markLive();if(i>=N)break;await new Promise(r=>setTimeout(r,12))}}}
   return {
+    __LiquidCrystal_I2C:LCD,__Adafruit_SSD1306:OLED,__Stepper:Stepper,Wire:{begin(){}},F:x=>x,SSD1306_SWITCHCAPVCC:2,SSD1306_WHITE:1,SSD1306_BLACK:0,SSD1306_INVERSE:2,WHITE:1,BLACK:0,sin:Math.sin,cos:Math.cos,sqrt:Math.sqrt,pow:Math.pow,PI:Math.PI,bitRead:(v,b)=>v>>b&1,
+    __DHT:DHT,DHT22:22,DHT11:11,isnan:x=>Number.isNaN(x),pulseIn:(p,v,tmo)=>{chk();pinOk(p,"pulseIn");return echo(p,v,tmo||1e6)},
     HIGH:1,LOW:0,INPUT:0,OUTPUT:1,INPUT_PULLUP:2,LED_BUILTIN:13,A0:14,A1:15,A2:16,A3:17,A4:18,A5:19,
     __Servo:Servo,__t:v=>typeof v==="number"?Math.trunc(v):v,
     pinMode:(p,m)=>{chk();pinOk(p,"pinMode");SIM.mode[p]=m;markLive()},
     digitalWrite:(p,v)=>{chk();pinOk(p,"digitalWrite");v=v?1:0;
       if(SIM.mode[p]!==1&&SIM.mode[p]!==2&&v)warn("dw"+p,`Ескерту: ${PIN_NAME(p)}-пин OUTPUT ретінде бапталмаған. Нақты платада digitalWrite(HIGH) бұл жағдайда тек ішкі тартқыш резисторды қосады, сондықтан LED өте әлсіз жанады. setup() ішіне pinMode(${PIN_NAME(p)}, OUTPUT); қос.`);
-      setPin(p,v)},
+      setPin(p,v);trigger(p,v);coils(p);relayTick()},
     digitalRead:(p)=>{chk();pinOk(p,"digitalRead");return readDigital(p)},
     analogWrite:(p,v)=>{chk();pinOk(p,"analogWrite");v=Math.max(0,Math.min(255,Math.round(v)));SIM.mode[p]=1;
       if(!PWM.includes(p)){warn("aw"+p,`Ескерту: ${PIN_NAME(p)}-пин ШИМ (PWM) қолдамайды. UNO-да ШИМ пиндері: 3, 5, 6, 9, 10, 11. Мұндай пинде мән 128-ден кіші болса LOW, әйтпесе HIGH беріледі.`);setPin(p,v>=128?1:0);return}
       setPin(p,v/255)},
     analogRead:(p)=>{chk();if(p>=0&&p<=5)p+=14;pinOk(p,"analogRead");if(p<14)throw new UErr(`analogRead(${p}): аналогтық мәнді тек A0–A5 пиндері оқиды.`);return readAnalog(p)},
-    __delay:async(ms)=>{chk();SIM.guard=0;const end=performance.now()+Math.max(0,+ms||0);while(performance.now()<end){await new Promise(r=>setTimeout(r,Math.min(50,end-performance.now())));chk()}},
-    delayMicroseconds:()=>{chk()},
+    __delay:async(ms)=>{chk();SIM.guard=0;SIM.us+=(+ms||0)*1000;const end=performance.now()+Math.max(0,+ms||0);while(performance.now()<end){await new Promise(r=>setTimeout(r,Math.min(50,end-performance.now())));chk()}},
+    delayMicroseconds:us=>{chk();SIM.us+=+us||0},
     millis:()=>Math.floor(performance.now()-SIM.t0),micros:()=>Math.floor((performance.now()-SIM.t0)*1000),
     Serial:{begin:(b)=>{chk();SIM.serialOn=true;if(b!==9600)ser(`[оқу моделі: жылдамдық ${b} бод]\n`)},
-      print:(x)=>{chk();if(!SIM.serialOn){warn("ser","Ескерту: Serial.begin(9600) шақырылмаған. Нақты платада бұл жағдайда Serial Monitor-ға ештеңе шықпайды.");return}ser(fmtS(x))},
-      println:(x)=>{chk();if(!SIM.serialOn){warn("ser","Ескерту: Serial.begin(9600) шақырылмаған. Нақты платада бұл жағдайда Serial Monitor-ға ештеңе шықпайды.");return}ser((x===undefined?"":fmtS(x))+"\n");if(SIM.obs&&typeof x==="number")SIM.obs.serNums++}},
+      print:(x,d)=>{chk();if(!SIM.serialOn){warn("ser","Ескерту: Serial.begin(9600) шақырылмаған. Нақты платада бұл жағдайда Serial Monitor-ға ештеңе шықпайды.");return}ser(fmtS(x,d))},
+      println:(x,d)=>{chk();if(!SIM.serialOn){warn("ser","Ескерту: Serial.begin(9600) шақырылмаған. Нақты платада бұл жағдайда Serial Monitor-ға ештеңе шықпайды.");return}ser((x===undefined?"":fmtS(x,d))+"\n");if(SIM.obs&&typeof x==="number")SIM.obs.serNums++}},
     tone:(p,f,d)=>{chk();pinOk(p,"tone");SIM.toneP=p;SIM.freq=Math.round(f);markLive();if(d)setTimeout(()=>{if(tok===SIM.token&&SIM.toneP===p){SIM.toneP=null;SIM.freq=0;markLive()}},d)},
-    noTone:(p)=>{chk();if(SIM.toneP===p){SIM.toneP=null;SIM.freq=0;markLive()}},
+    noTone:(p)=>{chk();pinOk(p,"noTone");if(SIM.toneP===p){SIM.toneP=null;SIM.freq=0;markLive()}},
     random:(a,b)=>b===undefined?Math.floor(Math.random()*a):a+Math.floor(Math.random()*(b-a)),randomSeed:()=>{},
     map:(x,a,b,c,d)=>Math.trunc((x-a)*(d-c)/(b-a)+c),constrain:(x,a,b)=>Math.min(b,Math.max(a,x)),abs:Math.abs,min:Math.min,max:Math.max,
     __g:()=>{if(++SIM.guard>200000)throw new UErr("Цикл delay() жоқ шексіз айналып тұрған сияқты. Оқу моделі браузер қатып қалмас үшін тоқтатты.")}
   };
 }
-const fmtS=x=>typeof x==="number"&&!Number.isInteger(x)?x.toFixed(2):String(x);
+const fmtS=(x,d)=>Number.isNaN(x)?"nan":typeof x==="number"&&d!=null?x.toFixed(Math.max(0,Math.min(10,d))):typeof x==="number"&&!Number.isInteger(x)?x.toFixed(2):String(x);
 function audio(f){try{if(!f){if(SIM.osc){SIM.osc.stop();SIM.osc=null}return}if(!SIM.ac)return;if(!SIM.osc){SIM.osc=SIM.ac.createOscillator();const g=SIM.ac.createGain();g.gain.value=0.04;SIM.osc.type="square";SIM.osc.connect(g).connect(SIM.ac.destination);SIM.osc.start()}SIM.osc.frequency.value=f}catch(e){}}
-function stopSim(){SIM.token++;SIM.run=false;clearInterval(SIM.chkT);SIM.mode={};SIM.val={};SIM.toneP=null;SIM.freq=0;SIM.servo={};audio(0);markLive()}
+function stopSim(){SIM.token++;SIM.run=false;clearInterval(SIM.chkT);SIM.mode={};SIM.val={};SIM.toneP=null;SIM.freq=0;SIM.servo={};SIM.us=0;SIM.son={};SIM.pir={};SIM.rel={};SIM.stp={};SIM.lcd={};SIM.oled={};SIM.pressed.clear();audio(0);markLive()}
 function unusedPins(){
   const uno=new Set(C().parts.filter(p=>p.t==="uno").map(p=>p.id)),pins=new Set();
   C().wires.forEach(w=>[w.a,w.b].forEach(e=>{if(!uno.has(e.c))return;const m=/^([DA])(\d+)$/.exec(e.p);if(!m)return;const n=m[1]==="A"?14+(+m[2]):+m[2];if(!SIM.used.has(n))pins.add(n)}));
@@ -1048,10 +1411,35 @@ const DEF={
  pot:{nm:"Потенциометр",pre:"P",pins:[{id:"1",x:0,y:0,l:"1-шеткі аяқ"},{id:"W",x:10,y:0,l:"сырғытпа (ортаңғы)"},{id:"2",x:20,y:0,l:"2-шеткі аяқ"}],props:{pos:512,ohm:10000}},
  buz:{nm:"Пьезо buzzer",pre:"BZ",pins:[{id:"+",x:0,y:0,l:"+"},{id:"-",x:20,y:0,l:"−"}]},
  rgb:{nm:"RGB жарықдиод (ортақ катод)",pre:"D",pins:[{id:"R",x:0,y:0,l:"қызыл (R)"},{id:"K",x:10,y:0,l:"ортақ катод (−)"},{id:"G",x:20,y:0,l:"жасыл (G)"},{id:"B",x:30,y:0,l:"көк (B)"}]},
- servo:{nm:"Servo мотор (SG90 типті)",pre:"M",pins:[{id:"GND",x:0,y:0,l:"GND (қоңыр сым)"},{id:"V",x:10,y:0,l:"+5 В (қызыл сым)"},{id:"S",x:20,y:0,l:"сигнал (сарғылт сым)"}]}};
-const PALN={uno:"Arduino UNO",bb:"Макет тақтасы",led:"Жарықдиод",rgb:"RGB жарықдиод",res:"Резистор",btn:"Батырма",pot:"Потенциометр",buz:"Buzzer",servo:"Servo мотор"};
-const PALETTE=[["uno"],["bb"],["led"],["rgb"],["res"],["btn"],["pot"],["buz"],["servo"]];
-const PAL_SOON=["Фоторезистор","DHT22","HC-SR04","PIR сенсоры","LCD 1602","OLED SSD1306","Жеті сегментті индикатор","Қадамдық мотор","Реле модулі","Топырақ ылғалдылығы сенсоры"];
+ servo:{nm:"Servo мотор (SG90 типті)",pre:"M",pins:[{id:"GND",x:0,y:0,l:"GND (қоңыр сым)"},{id:"V",x:10,y:0,l:"+5 В (қызыл сым)"},{id:"S",x:20,y:0,l:"сигнал (сарғылт сым)"}]},
+ ldr:{nm:"Фоторезистор (GL5528 типті)",pre:"F",pins:[{id:"1",x:0,y:0,l:"1-аяқ"},{id:"2",x:20,y:0,l:"2-аяқ"}],props:{lux:100}},
+ dht:{nm:"DHT22 температура және ылғалдылық сенсоры",pre:"T",pins:[{id:"VCC",x:0,y:0,l:"VCC (3,3–6 В)"},{id:"D",x:10,y:0,l:"DATA"},{id:"NC",x:20,y:0,l:"NC (қосылмайды)"},{id:"GND",x:30,y:0,l:"GND"}],props:{temp:24,hum:45}},
+ sonar:{nm:"HC-SR04 ультрадыбыстық сенсоры",pre:"H",pins:[{id:"VCC",x:0,y:0,l:"VCC (5 В)"},{id:"TRIG",x:10,y:0,l:"TRIG"},{id:"ECHO",x:20,y:0,l:"ECHO"},{id:"GND",x:30,y:0,l:"GND"}],props:{dist:50}},
+ pir:{nm:"PIR қозғалыс сенсоры (HC-SR501 типті)",pre:"Q",pins:[{id:"VCC",x:0,y:0,l:"VCC (5 В)"},{id:"OUT",x:10,y:0,l:"OUT"},{id:"GND",x:20,y:0,l:"GND"}],props:{hold:3}},
+ lcd:{nm:"LCD 1602 (I2C модулімен)",pre:"L",pins:[{id:"GND",x:0,y:0,l:"GND"},{id:"VCC",x:10,y:0,l:"VCC (5 В)"},{id:"SDA",x:20,y:0,l:"SDA → A4"},{id:"SCL",x:30,y:0,l:"SCL → A5"}],props:{}},
+ oled:{nm:"OLED SSD1306 (128×64, I2C)",pre:"O",pins:[{id:"GND",x:0,y:0,l:"GND"},{id:"VCC",x:10,y:0,l:"VCC"},{id:"SCL",x:20,y:0,l:"SCL → A5"},{id:"SDA",x:30,y:0,l:"SDA → A4"}],props:{}},
+ seg:{nm:"Жеті сегментті индикатор (ортақ катод)",pre:"G",pins:["a","b","c","d","e","f","g","dp","COM"].map((id,i)=>({id,x:i*10,y:0,l:id==="COM"?"ортақ катод (−)":id+" сегменті"})),props:{}},
+ step:{nm:"Қадамдық мотор 28BYJ-48 + ULN2003 драйвері",pre:"M",pins:["IN1","IN2","IN3","IN4"].map((id,i)=>({id,x:i*10,y:0,l:id})).concat([{id:"VCC",x:40,y:0,l:"+ (5 В)"},{id:"GND",x:50,y:0,l:"− (GND)"}]),props:{}},
+ relay:{nm:"Реле модулі (5 В)",pre:"K",pins:[{id:"VCC",x:0,y:0,l:"VCC (5 В)"},{id:"GND",x:10,y:0,l:"GND"},{id:"IN",x:20,y:0,l:"IN (басқару)"},{id:"COM",x:40,y:0,l:"COM (ортақ түйіспе)"},{id:"NO",x:50,y:0,l:"NO (қосылғанда тұйықталады)"},{id:"NC",x:60,y:0,l:"NC (қосылғанда ажырайды)"}],props:{}},
+ soil:{nm:"Топырақ ылғалдылығы сенсоры",pre:"W",pins:[{id:"VCC",x:0,y:0,l:"VCC (5 В немесе пин)"},{id:"GND",x:10,y:0,l:"GND"},{id:"SIG",x:20,y:0,l:"SIG → аналогтық пин"}],props:{moist:50}}};
+/* Displays, motors, relay. Sources: LiquidCrystal_I2C (PCF8574, usual address 0x27); Adafruit_SSD1306 (128×64, 0x3C, drawing goes to a buffer until display());
+   28BYJ-48 datasheet (5 V, 4 phases, 5.625°/64 per half-step → 4096 half-steps per turn, pull-out about 1000 half-steps/s); Arduino Stepper library (4-wire sequence);
+   SparkFun soil moisture sensor (conductivity type: wetter soil → higher SIG). Simplified: relay module is active-HIGH, soil output is linear, no mechanical load. */
+const FONT5=/* oled-font-5x7, MIT */"000000000000005f00000007000700147f147f14242a7f2a12231308646236495522500005030000001c2241000041221c00082a1c2a0808083e080800503000000808080808006060000020100804023e5149453e00427f400042615149462141454b311814127f1027454545393c4a49493001710905033649494936064949291e003636000000563600000008142241141414141441221408000201510906324979413e7e1111117e7f494949363e414141227f4141221c7f494949417f090901013e414151327f0808087f00417f41002040413f017f081422417f404040407f0204027f7f0408107f3e4141413e7f090909063e4151215e7f09192946464949493101017f01013f4040403f1f2040201f7f2018207f6314081463030478040361514945437d12127d003d4242423d3d4040403d00007f4141020408102041417f000004020102044040404040000102040020545454787f484444383844444420384444487f3854545418087e090102081454543c7f0804047800447d40002040443d00007f10284400417f40007c041804787c0804047838444444387c14141408081414187c7c080404084854545420043f4440203c4040207c1c2040201c3c4030403c44281028440c5050503c4464544c442055545578".match(/../g).map(h=>parseInt(h,16));
+const glyph=c=>c>=32&&c<127?FONT5.slice((c-32)*5,(c-32)*5+5):[127,127,127,127,127];
+const RELIVE=new Set(["rgb","servo","btn","pot","seg","lcd","oled","step","relay"]);
+/* Sensor models. Sources: GL5528 datasheet (8–20 kΩ at 10 lux, gamma 0.7, dark ≥ 1 MΩ — the model takes 15 kΩ);
+   DHT22/AM2302 datasheet (3.3–6 V, −40…80 °C, 0–100 %RH, resolution 0.1, reading period 2 s);
+   HC-SR04 manual (5 V, trigger ≥ 10 µs, 2–400 cm); HC-SR501 datasheet (4.5–20 V, output 3.3 V, hold time adjustable).
+   Simplified: no measurement noise, speed of sound fixed at 343 m/s, no PIR warm-up or 2.5 s block time, hold time shortened to 1–10 s. */
+const SENS={ldr:[["lux","Жарық",-100,300,5,v=>(v<10?(+v.toFixed(1)).toString().replace(".",","):Math.round(v))+" лк"]],dht:[["temp","Температура",-40,80,.5,v=>String(v).replace(".",",")+" °C"],["hum","Ылғалдылық",0,100,1,v=>v+" %"]],sonar:[["dist","Нысанға дейін",2,400,1,v=>v+" см"]],pir:[["hold","Сигналды ұстау уақыты",1,10,1,v=>v+" с"]],soil:[["moist","Топырақ ылғалдылығы",0,100,1,v=>v+" %"]]};
+const sv=(p,k)=>{const d=DEF[p.t].props[k],v=p.props?.[k];return Number.isFinite(v)?v:d};
+const senIn=(k,v)=>k==="lux"?Math.round(Math.log10(Math.max(.1,v))*100):v,senOut=(k,v)=>k==="lux"?10**(v/100):v;
+const ldrR=lux=>Math.min(1e6,15000*Math.pow(10/Math.max(.001,lux),.7));
+const SOUND=.0343; // см/мкс
+const PALN={uno:"Arduino UNO",bb:"Макет тақтасы",led:"Жарықдиод",rgb:"RGB жарықдиод",res:"Резистор",btn:"Батырма",pot:"Потенциометр",buz:"Buzzer",servo:"Servo мотор",ldr:"Фоторезистор",dht:"DHT22 сенсоры",sonar:"HC-SR04 сенсоры",pir:"PIR сенсоры",lcd:"LCD 1602 (I2C)",oled:"OLED SSD1306",seg:"7-сегментті индикатор",step:"Қадамдық мотор",relay:"Реле модулі",soil:"Топырақ сенсоры"};
+const PALETTE=[["uno"],["bb"],["led"],["rgb"],["res"],["btn"],["pot"],["buz"],["servo"],["ldr"],["dht"],["sonar"],["pir"],["soil"],["lcd"],["oled"],["seg"],["step"],["relay"]];
+const PAL_SOON=[];
 const WCOL=[["#16A34A","Жасыл"],["#DC2626","Қызыл"],["#111827","Қара"],["#2563EB","Көк"],["#F59E0B","Сары"],["#F97316","Қызғылт сары"],["#7C3AED","Күлгін"],["#F8FAFC","Ақ"]];
 
 /* circuit presets */
@@ -1082,7 +1470,34 @@ function presetBench(){
 }
 function presetLed(){return {parts:[{id:"p1",t:"uno",x:40,y:260,r:0,label:"U1"},{id:"p2",t:"bb",x:360,y:40,r:0,label:"BB1"},{id:"p3",t:"led",x:410,y:130,r:0,label:"D1",props:{color:"red"}},{id:"p4",t:"res",x:410,y:50,r:90,label:"R1",props:{ohm:220}}],wires:[{id:"w1",a:{c:"p1",p:"D9"},b:{c:"p2",p:"c6"},col:"#16A34A",pts:[]},{id:"w2",a:{c:"p1",p:"GND1"},b:{c:"p2",p:"tn1"},col:"#111827",pts:[]}],seq:4}}
 function presetServo(){return {parts:[{id:"p1",t:"uno",x:40,y:260,r:0,label:"U1"},{id:"p2",t:"servo",x:420,y:200,r:0,label:"M1"}],wires:[{id:"w1",a:{c:"p1",p:"GND1"},b:{c:"p2",p:"GND"},col:"#111827",pts:[[140,230],[420,230]]},{id:"w2",a:{c:"p1",p:"5V"},b:{c:"p2",p:"V"},col:"#DC2626",pts:[[170,500],[380,500],[380,240],[430,240]]},{id:"w3",a:{c:"p1",p:"D9"},b:{c:"p2",p:"S"},col:"#F97316",pts:[[190,220],[440,220]]}],seq:2}}
-const PRESETS={bench:["Оқу стенді (3 LED, buzzer, батырма, потенциометр)",presetBench],led:["Бір LED макет тақтасында",presetLed],servo:["Servo мотор",presetServo],empty:["Бос жұмыс алаңы",()=>({parts:[],wires:[],seq:0})]};
+/* module 4: shared base = UNO + breadboard with both lower rails powered; parts sit in row f from column 18 */
+function presetSensor(parts,wires,led){
+  const P=[{id:"p1",t:"uno",x:40,y:260,r:0,label:"U1"},{id:"p2",t:"bb",x:360,y:40,r:0,label:"BB1"}],W=[];
+  const X=c=>360+c*10,Y=r=>40+BBROWS[r];const w=(a,b,col,pts)=>W.push({id:"w"+(W.length+1),a:{c:a[0],p:a[1]},b:{c:b[0],p:b[1]},col,pts:pts||[]});
+  w(["p1","5V"],["p2","bp1"],"#DC2626",[[170,480],[330,480],[330,220]]);w(["p1","GND2"],["p2","bn2"],"#111827",[[180,490],[340,490],[340,230]]);
+  if(led){P.push({id:"p3",t:"led",x:X(3),y:Y("e"),r:0,label:"D1",props:{color:led}},{id:"p4",t:"res",x:X(3),y:Y("tn"),r:90,label:"R1",props:{ohm:220}});w(["p1","D9"],["p2","c4"],"#16A34A");w(["p1","GND1"],["p2","tn1"],"#111827")}
+  parts.forEach(([t,c,r,label,props,rot])=>P.push({id:"p"+(P.length+1),t,x:Array.isArray(c)?c[0]:X(c),y:Array.isArray(c)?c[1]:Y(r),r:rot||0,label,props:{...(DEF[t].props||{}),...props}}));
+  const en=x=>{const m=/^(u|p\d+):(.+)$/.exec(x);return m?[m[1]==="u"?"p1":m[1],m[2]]:["p2",x]};wires.forEach(([a,b,col,pts])=>w(en(a),en(b),col,pts));
+  return {parts:P,wires:W,seq:P.length}}
+const RD="#DC2626",BK="#111827",BL="#2563EB",OR="#F97316",VI="#7C3AED";
+const presetBtn=()=>presetSensor([["btn",18,"f","S1"],["res",21,"h","R2",{ohm:10000}]],[["j18","bp18",RD],["j25","bn25",BK],["u:D2","i21",BL,[[270,210],[555,210],[555,180]]]]);
+const presetLdr=()=>presetSensor([["ldr",18,"f","F1"],["res",20,"h","R2",{ohm:10000}]],[["j18","bp18",RD],["j24","bn24",BK],["u:A0","i20",OR,[[220,500],[700,500],[700,205],[560,205]]]],"yellow");
+const presetDht=()=>presetSensor([["dht",18,"f","T1"],["res",19,"h","R2",{ohm:10000}]],[["j18","bp18",RD],["j23","bp23",RD],["j21","bn21",BK],["u:D2","i19",BL,[[270,210],[525,210],[525,180]]]]);
+const presetSonar=()=>presetSensor([["sonar",18,"f","H1"]],[["j18","bp18",RD],["j21","bn21",BK],["u:D6","i19",OR,[[230,214],[522,214],[522,180]]],["u:D7","h20",VI,[[220,204],[512,204],[512,170]]]]);
+const presetPir=()=>presetSensor([["pir",18,"f","Q1"]],[["j18","bp18",RD],["j20","bn20",BK],["u:D2","i19",BL,[[270,210],[525,210],[525,180]]]]);
+const GR="#16A34A",YE="#F59E0B";
+const i2c=(da,cl)=>[["u:A4",da[0],BL,[[260,500],[700,500],[700,215],[da[1],215]]],["u:A5",cl[0],OR,[[270,510],[710,510],[710,205],[cl[1],205]]]];
+const presetLcd=()=>presetSensor([["lcd",14,"f","L1"]],[["j14","bn14",BK],["j15","bp15",RD],...i2c(["i16",520],["h17",530])]);
+const presetOled=()=>presetSensor([["oled",14,"f","O1"]],[["j14","bn14",BK],["j15","bp15",RD],...i2c(["i17",530],["h16",520])]);
+const presetSeg=()=>presetSensor([["seg",12,"b","G1"],...[0,1,2,3,4,5,6].map(i=>["res",12+i,"e","R"+(i+1),{ohm:220},90])],[["e20","bn20",BK],...[0,1,2,3,4,5,6].map(i=>["u:D"+(2+i),"j"+(12+i),[BL,GR,OR,VI,RD,YE,BK][i],[[[270,260,250,240,230,220,200][i],246+i*3],[480+i*10,246+i*3]]])]);
+const presetStep=()=>({parts:[{id:"p1",t:"uno",x:40,y:260,r:0,label:"U1"},{id:"p2",t:"step",x:400,y:180,r:0,label:"M1",props:{}}],wires:[["D8","IN1",BL,[[200,240],[400,240]]],["D9","IN2",GR,[[190,232],[410,232]]],["D10","IN3",YE,[[180,224],[420,224]]],["D11","IN4",VI,[[170,216],[430,216]]],["5V","VCC",RD,[[170,480],[440,480]]],["GND2","GND",BK,[[180,490],[450,490]]]].map(([a,b,col,pts],i)=>({id:"w"+(i+1),a:{c:"p1",p:a},b:{c:"p2",p:b},col,pts})),seq:2});
+const SONW=[["j18","bp18",RD],["j21","bn21",BK],["u:D6","i19",OR,[[230,214],[522,214],[522,180]]],["u:D7","h20",VI,[[220,204],[512,204],[512,170]]]];
+const presetGate=()=>presetSensor([["sonar",18,"f","H1"],["servo",[480,430],0,"M1"]],[...SONW,["u:D9","p4:S",YE,[[190,254],[355,254],[355,450],[500,450]]],["bp28","p4:V",RD,[[640,445],[490,445]]],["bn29","p4:GND",BK,[[650,455],[480,455]]]]);
+const presetHome=()=>presetSensor([["pir",8,"f","Q1"],["ldr",18,"f","F1"],["res",20,"h","R2",{ohm:10000}],["buz",27,"f","BZ1"]],[["j8","bp8",RD],["j10","bn10",BK],["u:D2","i9",BL,[[270,210],[445,210],[445,180]]],["j18","bp18",RD],["j24","bn24",BK],["u:A0","i20",OR,[[220,500],[700,500],[700,205],[560,205]]],["j29","bn29",BK],["u:D8","i27",VI,[[200,250],[625,250],[625,180]]]],"yellow");
+const presetPark=()=>presetSensor([["sonar",4,"f","H1"],["sonar",18,"f","H2"],["lcd",[470,430],0,"L1"]],[["j4","bp4",RD],["j7","bn7",BK],["u:D6","i5",OR,[[230,214],[405,214],[405,180]]],["u:D7","h6",VI,[[220,204],[395,204],[395,170]]],["j18","bp18",RD],["j21","bn21",BK],["u:D4","i19",BL,[[250,250],[545,250],[545,180]]],["u:D5","h20",GR,[[240,256],[555,256],[555,170]]],["u:A4","p5:SDA",BL,[[260,500],[490,500]]],["u:A5","p5:SCL",OR,[[270,510],[500,510]]],["bp28","p5:VCC",RD,[[640,445],[480,445]]],["bn29","p5:GND",BK,[[650,455],[470,455]]]]);
+const presetGreen=()=>presetSensor([...[["red"],["yellow"],["yellow"],["green"],["blue"]].flatMap(([c],i)=>[["led",2+i*3,"e","D"+(i+1),{color:c}],["res",2+i*3,"tn","R"+(i+1),{ohm:220},90]]),["soil",22,"f","W1"]],[...[12,11,10,9,8].map((d,i)=>["u:D"+d,"c"+(3+i*3),[RD,YE,YE,GR,BL][i]]),["u:GND1","tn1",BK],["j23","bn23",BK],["u:A0","i22",RD,[[220,500],[700,500],[700,210],[580,210]]],["u:A1","h24",OR,[[230,510],[710,510],[710,200],[600,200]]]]);
+const PRE_EX={lcd:"lcd22",oled:"oled23",seg:"seg24",step:"step26",gate:"gate27",home:"home28",park:"park29",green:"green30",button:"btn15",ldr:"ldr17",dht:"dht18",sonar:"sonar19",pir:"pir20"};
+const PRESETS={button:["Батырма + тартқыш резистор (15-сабақ)",presetBtn],ldr:["Фоторезистор + LED (17-сабақ)",presetLdr],dht:["DHT22 (18-сабақ)",presetDht],sonar:["HC-SR04 (19-сабақ)",presetSonar],pir:["PIR сенсоры (20-сабақ)",presetPir],lcd:["LCD 1602 (22-сабақ)",presetLcd],oled:["OLED (23-сабақ)",presetOled],seg:["Жеті сегментті индикатор (24-сабақ)",presetSeg],step:["Қадамдық мотор (26-сабақ)",presetStep],gate:["Шлагбаум: HC-SR04 + servo (27-сабақ)",presetGate],home:["Ақылды үй (28-сабақ)",presetHome],park:["Ақылды автотұрақ (29-сабақ)",presetPark],green:["Ақылды жылыжай (30-сабақ)",presetGreen],bench:["Оқу стенді (3 LED, buzzer, батырма, потенциометр)",presetBench],led:["Бір LED макет тақтасында",presetLed],servo:["Servo мотор",presetServo],empty:["Бос жұмыс алаңы",()=>({parts:[],wires:[],seq:0})]};
 const BENCH_SK=`// Оқу стенді: 3 жарықдиод (D9, D10, D11) кезекпен жанады.
 // Жылдамдықты потенциометр (A0) басқарады.
 // Батырманы (D2) басып тұрғанда buzzer (D8) дыбыс береді.
@@ -1173,10 +1588,11 @@ function staticNets(){
   NS={ver:circVer,idx,keys,par:par.map((_,i)=>f(i)),dyn:null};return NS;
 }
 function nets(){
-  const s=staticNets();const pv=[...SIM.pressed].sort().join(",");
+  const s=staticNets(),RL=C().parts.filter(p=>p.t==="relay");const pv=[...SIM.pressed].sort().join(",")+"|"+RL.map(p=>SIM.rel[p.id]?1:0).join("");
   if(s.dyn&&s.dyn.pv===pv)return s.dyn;
   const par=s.par.slice();const f=i=>{while(par[i]!==i){par[i]=par[par[i]];i=par[i]}return i};
   for(const id of SIM.pressed){const a=s.idx.get(pk(id,"1")),b=s.idx.get(pk(id,"2"));if(a!=null&&b!=null){const x=f(a),y=f(b);if(x!==y)par[x]=y}}
+  for(const p of RL){const x=f(s.idx.get(pk(p.id,"COM"))),y=f(s.idx.get(pk(p.id,SIM.rel[p.id]?"NO":"NC")));if(x!==y)par[x]=y}
   const root=k=>{const i=s.idx.get(k);return i==null?null:f(i)};
   // super-nets: merge across resistors (current-limited paths)
   const sp=new Map();const sf=r=>{while(sp.has(r)&&sp.get(r)!==r)r=sp.get(r);return r};
@@ -1192,16 +1608,51 @@ function sources(n){
     else if(SIM.servo[p]!=null)add(id,{v:5,st:1,pin:p,duty:.075,servo:1});
     else if(m===1)add(id,{v:v>0?5:0,st:1,pin:p,duty:v});
     else if(m===2||v>0)add(id,{v:5,weak:1,pin:p,duty:.06});}
+  if(SIM.run)for(const p of C().parts)if(p.t==="pir"&&powered({src},n,p,4.5)){const r=n.root(pk(p.id,"OUT")),o={v:pirOn(p)?3.3:0,st:1,nm:p.label+" OUT"};(src.get(r)||src.set(r,[]).get(r)).push(o)}
+  for(const p of C().parts)if(p.t==="soil"){const at=k=>(src.get(n.root(pk(p.id,k)))||[]).filter(o=>o.st);const v=Math.max(0,...at("VCC").map(o=>o.v));
+    if(at("GND").some(o=>o.v===0)){const r=n.root(pk(p.id,"SIG"));(src.get(r)||src.set(r,[]).get(r)).push({v:v*.86*sv(p,"moist")/100,st:1,nm:p.label+" SIG"})}}
   return {src,sup};
 }
+function relayTick(){const L=C().parts.filter(p=>p.t==="relay");if(!L.length)return;for(let k=0;k<3;k++){let ch=0;const n=nets(),S2=sources(n);for(const p of L){const i=lvl(n,S2,n.root(pk(p.id,"IN")));const on=SIM.run&&powered(S2,n,p,4.5)&&!!i&&!i.weak&&i.v>=3&&(i.duty==null||i.duty>.5);if(!!SIM.rel[p.id]!==on){SIM.rel[p.id]=on;ch=1}}if(!ch)break}}
+function i2cPart(t,addr,cls){
+  const n=nets(),S2=sources(n),a4=unoRoot(n,18),a5=unoRoot(n,19),L=C().parts.filter(p=>p.t===t),at=(p,k)=>n.root(pk(p.id,k));
+  const p=L.find(p=>at(p,"SDA")===a4&&at(p,"SCL")===a5);
+  if(!p){const sw=L.find(p=>at(p,"SDA")===a5&&at(p,"SCL")===a4);warn("i2"+t,`Ескерту: ${cls}: ${sw?sw.label+": SDA мен SCL ауысып кеткен (SDA → A4, SCL → A5).":"дисплей табылмады. SDA → A4, SCL → A5 сымдарын тексер."}`);return null}
+  if(!powered(S2,n,p,t==="oled"?3.3:4.5)){warn("iv"+p.id,`Ескерту: ${p.label} сенсорының қуаты (VCC → 5V, GND → GND) дұрыс қосылмаған.`.replace("сенсорының","дисплейінің"));return null}
+  const A=t==="lcd"?39:60;if(addr!==A){warn("ia"+p.id,`Ескерту: ${p.label}: кодтағы мекенжай 0x${(+addr||0).toString(16).toUpperCase()}, ал модельдегі дисплейдікі 0x${A.toString(16).toUpperCase()}.`);return null}
+  SIM.used.add(18);SIM.used.add(19);return p}
+const PHASE={1:0,3:1,2:2,6:3,4:4,12:5,8:6,9:7}; // қосулы IN1..IN4 биттері → жарты қадам фазасы
+function stepTo(p,mask){const st=SIM.stp[p.id]||(SIM.stp[p.id]={ph:null,pos:0,mask:0});st.mask=mask;const f=PHASE[mask];if(f==null)return false;if(st.ph!=null){const d=((f-st.ph+12)%8)-4;if(d!==-4)st.pos+=d}st.ph=f;return true}
+function coils(pin){const L=C().parts.filter(p=>p.t==="step");if(!L.length)return;const n=nets(),S2=sources(n),r=unoRoot(n,pin);for(const p of L){const R=[1,2,3,4].map(k=>n.root(pk(p.id,"IN"+k)));if(!R.includes(r)||!powered(S2,n,p,4.5))continue;let m=0;R.forEach((x,k)=>{const l=lvl(n,S2,x);if(l&&!l.weak&&l.v>=3)m|=1<<k});stepTo(p,m)}}
+function powered(S2,n,p,min){const at=id=>(S2.src.get(n.root(pk(p.id,id)))||[]).filter(o=>o.st);return at("VCC").some(o=>o.v>=min&&o.pin==null)&&at("GND").some(o=>o.v===0&&o.pin==null)}
+const pirOn=p=>SIM.pressed.has(p.id)||SIM.pir[p.id]!=null&&performance.now()-SIM.pir[p.id]<sv(p,"hold")*1000;
+function press(id,on){const p=C().parts.find(x=>x.id===id);if(on)SIM.pressed.add(id);else SIM.pressed.delete(id);if(p?.t==="pir"&&SIM.run){SIM.pir[id]=performance.now();if(!on)setTimeout(markLive,sv(p,"hold")*1000+30)}markLive()}
+/* Resistive network: list of [net, net, ohms]. LEDs are not included (they are non-linear). */
+function ohmic(n){const E=[];for(const p of C().parts){const r=id=>n.root(pk(p.id,id));
+    if(p.t==="res")E.push([r("1"),r("2"),+p.props?.ohm||220,1]);
+    if(p.t==="ldr")E.push([r("1"),r("2"),ldrR(sv(p,"lux"))]);
+    if(p.t==="pot"){const k=(p.props?.pos??512)/1023,o=p.props?.ohm||10000;E.push([r("1"),r("W"),Math.max(.001,o*k)],[r("W"),r("2"),Math.max(.001,o*(1-k))])}}
+  return E.filter(e=>e[0]!==e[1])}
+/* Voltage of a net by nodal analysis (Kirchhoff); null if no path to a source. pull = resistance to 5V (INPUT_PULLUP). */
+function nodeV(n,S2,r0,excl,pull){
+  if(r0==null)return null;const fix=r=>{const l=(S2.src.get(r)||[]).filter(o=>o.st&&(excl==null||o.pin!==excl));return l.length?Math.max(...l.map(o=>o.v)):null};
+  const f0=fix(r0);if(f0!=null)return f0;
+  const E=ohmic(n),ix=new Map([[r0,0]]),q=[r0];let any=!!pull;
+  for(let i=0;i<q.length;i++)for(const e of E){const o=e[0]===q[i]?e[1]:e[1]===q[i]?e[0]:null;if(o==null)continue;if(fix(o)!=null)any=true;else if(!ix.has(o)){ix.set(o,q.length);q.push(o)}}
+  if(!any)return null;
+  const N=q.length,A=q.map(()=>new Array(N+1).fill(0));if(pull){A[0][0]+=1/pull;A[0][N]+=5/pull}
+  for(const [a,b,o] of E)for(const [x,y] of [[a,b],[b,a]]){const i=ix.get(x);if(i==null)continue;A[i][i]+=1/o;const j=ix.get(y);if(j!=null)A[i][j]-=1/o;else A[i][N]+=(fix(y)||0)/o}
+  for(let i=0;i<N;i++){let m=i;for(let k=i+1;k<N;k++)if(Math.abs(A[k][i])>Math.abs(A[m][i]))m=k;[A[i],A[m]]=[A[m],A[i]];if(Math.abs(A[i][i])<1e-15)return null;for(let k=0;k<N;k++)if(k!==i){const f=A[k][i]/A[i][i];if(f)for(let j=i;j<=N;j++)A[k][j]-=f*A[i][j]}}
+  return A[0][N]/A[0][0]}
 function lvl(n,S2,r,excl){if(r==null)return null;
   const pick=l=>{const s=(l||[]).filter(o=>o.st&&(excl==null||o.pin!==excl));if(!s.length)return null;return s.reduce((a,b)=>b.v>a.v?b:a)};
   const d=pick(S2.src.get(r));if(d)return {...d,lim:false};
-  const sp=pick(S2.sup.get(n.sup(r)));if(sp)return {...sp,lim:true};
+  const seen=new Set([r]),q=[r],got=[],E=ohmic(n);for(let i=0;i<q.length;i++)for(const e of E){if(!e[3])continue;const o=e[0]===q[i]?e[1]:e[1]===q[i]?e[0]:null;if(o==null||seen.has(o))continue;seen.add(o);const l=(S2.src.get(o)||[]).filter(x=>x.st&&(excl==null||x.pin!==excl));if(l.length)got.push(...l);else q.push(o)}
+  const sp=pick(got);if(sp)return {...sp,lim:true};
   const w=(S2.src.get(r)||[]).find(o=>o.weak&&(excl==null||o.pin!==excl));if(w)return {...w,lim:false};
   return null}
 function evalCircuit(){
-  const n=nets(),S2=sources(n),out={led:{},buz:{},servo:{},short:false,warn:[]};
+  const n=nets(),S2=sources(n),out={led:{},buz:{},servo:{},pir:{},short:false,warn:[]};
   for(const [r,l] of S2.src){const st=l.filter(o=>o.st);if(st.some(o=>o.v>0)&&st.some(o=>o.v===0)){out.short=true;const hi=st.find(o=>o.v>0);out.warn.push(hi.pin!=null?`Қысқа тұйықталу: ${PIN_NAME(hi.pin)}-пин HIGH, бірақ ол GND-ге тікелей қосылған. Пин зақымдалуы мүмкін!`:`Қысқа тұйықталу: ${hi.nm} пен GND тікелей қосылған!`)}}
   const ledOne=(p,a,k,vf)=>{const A=lvl(n,S2,n.root(pk(p.id,a))),K=lvl(n,S2,n.root(pk(p.id,k)));if(!A||!K)return {b:0};const dv=A.v-K.v;
     if(dv>=vf){const b=A.weak?0.06:(A.pin!=null?A.duty:1)*(K.pin!=null&&K.duty>0?1-K.duty:1);return {b,over:!A.lim&&!K.lim&&!A.weak}}
@@ -1209,19 +1660,37 @@ function evalCircuit(){
   for(const p of C().parts){
     if(p.t==="led"){out.led[p.id]=ledOne(p,"A","K",(LEDC[p.props?.color]||LEDC.red)[2])}
     if(p.t==="rgb"){out.led[p.id]={r:ledOne(p,"R","K",1.8),g:ledOne(p,"G","K",2.8),b:ledOne(p,"B","K",2.8)}}
+    if(p.t==="seg"){const o=out.led[p.id]={};for(const k of ["a","b","c","d","e","f","g","dp"])o[k]=ledOne(p,k,"COM",1.8)}
+    if(p.t==="pir")out.pir[p.id]=powered(S2,n,p,4.5)&&pirOn(p);
     if(p.t==="buz"){const A=lvl(n,S2,n.root(pk(p.id,"+"))),K=lvl(n,S2,n.root(pk(p.id,"-")));out.buz[p.id]=A&&A.tone&&K&&K.v===0?A.tone:0}
     if(p.t==="servo"){const s=(S2.src.get(n.root(pk(p.id,"S")))||[]).find(o=>o.pin!=null);const V=lvl(n,S2,n.root(pk(p.id,"V"))),G0=lvl(n,S2,n.root(pk(p.id,"GND")));
       const pw=V&&V.v>=4.5&&!V.lim&&G0&&G0.v===0;out.servo[p.id]={a:s&&SIM.servo[s.pin]!=null?SIM.servo[s.pin]:null,pw}}
   }
   return out;
 }
+const unoRoot=(n,p)=>{const u=C().parts.find(x=>x.t==="uno");return u?n.root(pk(u.id,p<14?"D"+p:"A"+(p-14))):null};
+function trigger(pin,v){ // HC-SR04: TRIG импульсінің ұзақтығын виртуалды микросекундпен өлшеу
+  const L=C().parts.filter(p=>p.t==="sonar");if(!L.length)return;const n=nets(),r=unoRoot(n,pin);if(r==null)return;
+  for(const p of L)if(n.root(pk(p.id,"TRIG"))===r){const st=SIM.son[p.id]||(SIM.son[p.id]={});if(v)st.up=st.up??SIM.us;else if(st.up!=null){st.w=SIM.us-st.up;st.up=null}}}
+function echo(pin,v,tmo){
+  const n=nets(),S2=sources(n),r=unoRoot(n,pin),p=C().parts.find(x=>x.t==="sonar"&&n.root(pk(x.id,"ECHO"))===r&&r!=null);
+  if(!p){warn("pi"+pin,`Ескерту: pulseIn(${PIN_NAME(pin)}): бұл пинге HC-SR04 сенсорының ECHO аяғы қосылмаған, сондықтан 0 қайтады.`);return 0}
+  if(!powered(S2,n,p,4.5)){warn("sv"+p.id,`Ескерту: ${p.label} сенсорының қуаты (VCC → 5V, GND → GND) дұрыс қосылмаған.`);return 0}
+  const st=SIM.son[p.id];if(!st||st.w==null){warn("st"+p.id,`Ескерту: ${p.label}: TRIG аяғына импульс келмеді. Алдымен TRIG-ке HIGH беріп, 10 мкс күтіп, LOW бер.`);return 0}
+  const w=st.w;st.w=null;if(w<10){warn("sw"+p.id,`Ескерту: ${p.label}: TRIG импульсі тым қысқа (${w} мкс). Кемінде 10 мкс керек: delayMicroseconds(10).`);return 0}
+  if(!v)return 0;const t=Math.round(2*sv(p,"dist")/SOUND);return t>tmo?0:t}
+function readDht(pin,type){
+  const n=nets(),S2=sources(n),r=unoRoot(n,pin),p=C().parts.find(x=>x.t==="dht"&&n.root(pk(x.id,"D"))===r&&r!=null);
+  if(!p){warn("dh"+pin,`Ескерту: ${PIN_NAME(pin)}-пинге DHT22 сенсорының DATA аяғы қосылмаған, сондықтан nan (сан емес) қайтады.`);return null}
+  if(!powered(S2,n,p,3.3)){warn("dv"+p.id,`Ескерту: ${p.label} сенсорының қуаты (VCC → 5V, GND → GND) дұрыс қосылмаған.`);return null}
+  if(type!==22){warn("dt"+p.id,"Ескерту: схемада DHT22 тұр, ал кодта басқа түрі жазылған. DHT dht(пин, DHT22); деп жаз.");return null}
+  return {t:Math.round(sv(p,"temp")*10)/10,h:Math.round(sv(p,"hum")*10)/10}}
 function readDigital(p){
   const uno=C().parts.find(x=>x.t==="uno");if(SIM.mode[p]===1)return SIM.val[p]>0?1:0;
   if(!uno){warn("nouno","Ескерту: Arduino UNO жоқ — кіріс мәні анықталмаған.");return 0}
   const n=nets(),S2=sources(n),r=n.root(pk(uno.id,p<14?"D"+p:"A"+(p-14)));
-  const L=lvl(n,S2,r,p);
-  if(L&&!L.weak)return L.v>=3?1:0;
-  if(SIM.mode[p]===2)return 1;
+  const V=nodeV(n,S2,r,p,SIM.mode[p]===2?35000:0); // ішкі тартқыш: 20–50 кОм (Arduino docs), модельде 35 кОм
+  if(V!=null)return V>=3?1:0;
   warn("fl"+p,`Ескерту: ${PIN_NAME(p)}-пин «қалқып» тұр: ол 5V-қа да, GND-ге де қосылмаған. Мұндай кіріс кездейсоқ мән береді. Батырма GND-ге қосылса, pinMode(${PIN_NAME(p)}, INPUT_PULLUP) қолдан немесе тартқыш резистор қос.`);
   return Math.random()<.5?1:0;
 }
@@ -1233,7 +1702,7 @@ function readAnalog(p){
     if(!a||!b){warn("pe"+q.id,`Ескерту: ${q.label} потенциометрінің шеткі аяқтарының бірі 5V-қа немесе GND-ге қосылмаған — мән тұрақсыз.`);return 300+Math.floor(Math.random()*200)}
     const pos=(q.props?.pos??512)/1023;return Math.round(Math.max(0,Math.min(1023,(a.v+(b.v-a.v)*pos)/5*1023)));
   }
-  const L=lvl(n,S2,r);if(L&&!L.weak)return Math.round(Math.min(1023,L.v/5*1023));
+  const V=nodeV(n,S2,r);if(V!=null)return Math.round(Math.max(0,Math.min(1023,V/5*1023)));
   warn("af"+p,`Ескерту: ${PIN_NAME(p)}-пинге ештеңе қосылмаған — мән кездейсоқ «шу» болады.`);return 300+Math.floor(Math.random()*200);
 }
 function validateCircuit(){
@@ -1245,6 +1714,7 @@ function validateCircuit(){
   for(const q of DEF.uno.pins){const r=R(pk(uno.id,q.id));if(/^GND/.test(q.id))addK(r,"gnd");else if(q.id==="5V"||q.id==="3V3")addK(r,"pwr");else if(pinNum(q.id)!=null)addK(r,"pin")}
   const sp=new Map();const sf=r=>{while(sp.has(r))r=sp.get(r);return r};
   for(const p of c.parts)if(p.t==="res"){const a=sf(R(pk(p.id,"1"))),b=sf(R(pk(p.id,"2")));if(a!==b)sp.set(a,b)}
+  for(const p of c.parts)if(p.t==="relay")for(const q of ["NO","NC"]){const a=sf(R(pk(p.id,q))),b=sf(R(pk(p.id,"COM")));if(a!==b)sp.set(a,b)}
   const sk=new Map();for(const [r,k] of kinds){const t=sf(r);(sk.get(t)||sk.set(t,new Set()).get(t));k.forEach(x=>sk.get(t).add(x))}
   const K=r=>kinds.get(r)||new Set(),SK=r=>sk.get(sf(r))||new Set();
   for(const [r,k] of kinds)if(k.has("gnd")&&k.has("pwr"))out.push(["Қысқа тұйықталу: 5V (немесе 3.3V) GND-ге тікелей қосылған! Бұл платаны және компьютердің USB портын зақымдауы мүмкін.",1]);
@@ -1263,7 +1733,19 @@ function validateCircuit(){
     if(p.t==="servo"){if(!K(R(pk(p.id,"V"))).has("pwr")||!K(R(pk(p.id,"GND"))).has("gnd"))out.push([`${p.label}: қуат (қызыл сым → 5V, қоңыр сым → GND) дұрыс қосылмаған.`,1]);if(!K(R(pk(p.id,"S"))).has("pin"))out.push([`${p.label}: сигнал сымы пинге қосылмаған.`,0]);out.push([`${p.label}: нақты жобада бірнеше немесе үлкен servo сыртқы қуат көзін қажет етеді (USB тогы жеткіліксіз болуы мүмкін).`,0])}
     if(p.t==="btn"){const a=K(R(pk(p.id,"1"))),b=K(R(pk(p.id,"2")));if(!(a.has("pin")||b.has("pin")))out.push([`${p.label}: батырманың бір аяғы цифрлық пинге қосылуы керек.`,0])}
     if(p.t==="buz"){if(!K(R(pk(p.id,"-"))).has("gnd")&&!SK(R(pk(p.id,"-"))).has("gnd"))out.push([`${p.label}: «−» аяғы GND-ге қосылмаған.`,0])}
-    if(p.t!=="bb"&&p.t!=="uno")for(const q of DEF[p.t].pins){const r=R(pk(p.id,q.id));if((count.get(r)||0)<2&&!kinds.has(r))out.push([`${p.label}: «${q.l||q.id}» аяғы ешқайда қосылмаған.`,0])}
+    if(p.t==="dht"||p.t==="sonar"||p.t==="pir"){if(!K(R(pk(p.id,"VCC"))).has("pwr")||!K(R(pk(p.id,"GND"))).has("gnd"))out.push([`${p.label}: қуат (VCC → 5V, GND → GND) дұрыс қосылмаған.`,1]);
+      for(const q of {dht:["D"],sonar:["TRIG","ECHO"],pir:["OUT"]}[p.t])if(!K(R(pk(p.id,q))).has("pin"))out.push([`${p.label}: ${q==="D"?"DATA":q} аяғы пинге қосылмаған.`,0]);
+      if(p.t==="dht"){const d=R(pk(p.id,"D"));if(!c.parts.some(x=>x.t==="res"&&[["1","2"],["2","1"]].some(([a,b])=>R(pk(x.id,a))===d&&K(R(pk(x.id,b))).has("pwr"))))out.push([`${p.label}: DATA мен VCC арасында тартқыш резистор (10 кОм) жоқ. Онсыз деректер тұрақсыз оқылуы мүмкін.`,0])}}
+    if(p.t==="lcd"||p.t==="oled"||p.t==="step"||p.t==="relay"){if(!K(R(pk(p.id,"VCC"))).has("pwr")||!K(R(pk(p.id,"GND"))).has("gnd"))out.push([`${p.label}: қуат (VCC → 5V, GND → GND) дұрыс қосылмаған.`,1])}
+    if(p.t==="lcd"||p.t==="oled")for(const [q,u] of [["SDA","A4"],["SCL","A5"]])if(R(pk(p.id,q))!==R(pk(uno.id,u)))out.push([`${p.label}: ${q} аяғы ${u} пиніне қосылуы керек.`,1]);
+    if(p.t==="step"||p.t==="relay")for(const q of p.t==="step"?["IN1","IN2","IN3","IN4"]:["IN"])if(!K(R(pk(p.id,q))).has("pin"))out.push([`${p.label}: ${q} аяғы пинге қосылмаған.`,0]);
+    if(p.t==="soil"){const v=K(R(pk(p.id,"VCC")));if(!(v.has("pwr")||v.has("pin"))||!K(R(pk(p.id,"GND"))).has("gnd"))out.push([`${p.label}: қуат (VCC → 5V, GND → GND) дұрыс қосылмаған.`,1]);if(!K(R(pk(p.id,"SIG"))).has("pin"))out.push([`${p.label}: SIG аяғы пинге қосылмаған.`,0])}
+    if(p.t==="seg")for(const q of "abcdefg")two(p,q,"COM"," ("+q+")");
+    if(p.t==="ldr"){const a=R(pk(p.id,"1")),b=R(pk(p.id,"2"));const aP=K(a).has("pin"),bP=K(b).has("pin"),m=aP?a:b,o=aP?b:a;
+      if(!aP&&!bP)out.push([`${p.label}: аяқтарының бірі A0–A5 пиндерінің біріне қосылмаған.`,0]);
+      else if(!K(o).has("pwr")&&!K(o).has("gnd"))out.push([`${p.label}: екінші аяғы 5V-қа (немесе GND-ге) қосылмаған.`,0]);
+      else{const need=K(o).has("pwr")?"gnd":"pwr";if(!c.parts.some(x=>x.t==="res"&&[["1","2"],["2","1"]].some(([i,j])=>R(pk(x.id,i))===m&&K(R(pk(x.id,j))).has(need))))out.push([`${p.label}: кернеу бөлгіштің екінші резисторы (10 кОм) жоқ. Онсыз analogRead жарықтың өзгерісін көрсетпейді.`,1])}}
+    if(p.t!=="bb"&&p.t!=="uno")for(const q of DEF[p.t].pins){if(q.id==="NC"||q.id==="dp"||p.t==="relay"&&/^(COM|NO)$/.test(q.id))continue;const r=R(pk(p.id,q.id));if((count.get(r)||0)<2&&!kinds.has(r))out.push([`${p.label}: «${q.l||q.id}» аяғы ешқайда қосылмаған.`,0])}
   }
   return out;
 }
@@ -1294,11 +1776,25 @@ function drawPart(p,live){
   if(p.t==="rgb"){const l=L||{};const col=`rgb(${Math.round(255*(l.r?.b||0))},${Math.round(255*(l.g?.b||0))},${Math.round(255*(l.b?.b||0))})`,on=Math.max(l.r?.b||0,l.g?.b||0,l.b?.b||0);
     return `<circle cx="15" cy="-30" r="18" fill="${col}" opacity="${.6*on}" id="lvg-${p.id}"/><path d="M0 0V-12M10 0V-12M20 0V-12M30 0V-12" stroke="#94A3B8" stroke-width="1.6"/><path d="M5 -12v-16a10 10 0 0 1 20 0v16z" fill="${on?col:"#E5E7EB"}" fill-opacity=".85" stroke="#94A3B8" id="lv-${p.id}"/><text x="0" y="-14" font-size="6" fill="currentColor" text-anchor="middle">R</text><text x="30" y="-14" font-size="6" fill="currentColor" text-anchor="middle">B</text>`}
   if(p.t==="servo"){const a=L.a==null?90:L.a;return `<line x1="0" y1="0" x2="0" y2="-20" stroke="#7C2D12" stroke-width="2.4"/><line x1="10" y1="0" x2="10" y2="-20" stroke="#DC2626" stroke-width="2.4"/><line x1="20" y1="0" x2="20" y2="-20" stroke="#F97316" stroke-width="2.4"/><rect x="-20" y="-80" width="60" height="60" rx="4" fill="#2563EB"/><text x="10" y="-26" font-size="7" fill="#fff" text-anchor="middle">SG90</text><circle cx="10" cy="-58" r="9" fill="#E5E7EB"/><g id="lvh-${p.id}" transform="rotate(${a-90} 10 -58)"><path d="M10 -58 L10 -92" stroke="#F8FAFC" stroke-width="7" stroke-linecap="round"/><circle cx="10" cy="-58" r="4" fill="#94A3B8"/></g><text x="10" y="-100" font-size="9" fill="currentColor" text-anchor="middle" id="lvt-${p.id}">${L.a==null?"—":a+"°"}</text>`}
+  const legs=xs=>xs.map(x=>`<line x1="${x}" y1="0" x2="${x}" y2="-12" stroke="#94A3B8" stroke-width="1.6"/>`).join(""),val=(x,y,t)=>`<text class="notr" x="${x}" y="${y}" font-size="8" font-weight="700" fill="#0F172A" text-anchor="middle" stroke="#fff" stroke-width="2.4" paint-order="stroke">${t}</text>`;
+  if(p.t==="ldr"){const lux=sv(p,"lux"),g=Math.max(0,Math.min(1,(Math.log10(lux)+1)/4));return `<circle cx="10" cy="-22" r="20" fill="#FDE047" opacity="${(.75*g).toFixed(2)}"/><path d="M0 0L5 -12M20 0L15 -12" stroke="#94A3B8" stroke-width="1.6"/><circle cx="10" cy="-22" r="11" fill="#F3D9B1" stroke="#B45309" stroke-width="1.5"/><path d="M4 -28h12v4H4v4h12v4H4" fill="none" stroke="#DC2626" stroke-width="1.6"/>${val(10,-38,SENS.ldr[0][5](lux))}`}
+  if(p.t==="dht")return `${legs([0,10,20,30])}<rect x="-8" y="-58" width="46" height="48" rx="3" fill="#F8FAFC" stroke="#94A3B8"/>${[0,1,2,3].map(i=>[0,1,2,3,4].map(j=>`<rect x="${-3+j*8}" y="${-53+i*6}" width="4" height="3" fill="#CBD5E1"/>`).join("")).join("")}<text x="15" y="-22" font-size="8" font-weight="700" fill="#0F172A" text-anchor="middle">${SENS.dht[0][5](sv(p,"temp"))}</text><text x="15" y="-13.5" font-size="8" font-weight="700" fill="#1D4ED8" text-anchor="middle">${sv(p,"hum")} %</text>`;
+  if(p.t==="sonar")return `${legs([0,10,20,30])}<rect x="-18" y="-46" width="66" height="36" rx="3" fill="#1D4ED8"/><circle cx="-1" cy="-30" r="12" fill="#CBD5E1" stroke="#64748B"/><circle cx="31" cy="-30" r="12" fill="#CBD5E1" stroke="#64748B"/><circle cx="-1" cy="-30" r="7" fill="#475569"/><circle cx="31" cy="-30" r="7" fill="#475569"/><text x="15" y="-13" font-size="5.5" fill="#fff" text-anchor="middle">HC-SR04</text>${val(15,-50,SENS.sonar[0][5](sv(p,"dist")))}`;
+  if(p.t==="pir"){const on=L.on;return `${legs([0,10,20])}<rect x="-12" y="-22" width="44" height="12" rx="2" fill="#15803D"/><path d="M-8 -22a18 20 0 0 1 36 0z" fill="${on?"#FCA5A5":"#F8FAFC"}" stroke="${on?"#DC2626":"#94A3B8"}" stroke-width="1.5" class="press"/><path d="M10 -42v20M0 -39l4 17M20 -39l-4 17" stroke="#CBD5E1"/>${val(10,-46,on?"HIGH":"LOW")}`}
+  const board=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${f}"/>`;
+  if(p.t==="lcd"){const on=L.bl,cw=7.4,CH=(c,i,j)=>{const x=-50+i*cw,y=-66+j*14;if(c<8){const g=(L.ch||{})[c]||[];return g.map((r,a)=>[0,1,2,3,4].map(b=>r>>(4-b)&1?`<rect x="${x+.7+b*1.2}" y="${y+1+a*1.35}" width="1.1" height="1.25" fill="#fff"/>`:"").join("")).join("")}if(c===255)return `<rect x="${x+.7}" y="${y+1}" width="5.8" height="10.5" fill="#fff" opacity=".75"/>`;return c===32?"":`<text x="${x+3.6}" y="${y+10.3}" font-size="10.5" text-anchor="middle" fill="#fff" font-family="'JetBrains Mono',monospace">${esc(String.fromCharCode(c))}</text>`};
+    return `<g class="notr">${legs([0,10,20,30])}${board(-58,-78,134,66,"#15803D")}<rect x="-52" y="-69" width="122" height="34" fill="${on?"#1D4ED8":"#1E293B"}" stroke="#052E16"/>${L.rows?[0,1].map(j=>L.rows[j].slice(0,16).map((c,i)=>`<rect x="${-50+i*cw}" y="${-66+j*14}" width="6.8" height="12" fill="#fff" opacity=".07"/>`+(on?CH(c,i,j):"")).join("")).join(""):""}<text x="15" y="-19" font-size="7" fill="#DCFCE7" text-anchor="middle">LCD 1602 · I2C 0x27</text></g>`}
+  if(p.t==="oled")return `<g class="notr">${legs([0,10,20,30])}${board(-41,-84,112,72,"#1E3A8A")}<rect x="-37" y="-80" width="104" height="54" fill="#000"/><path d="${L.d||""}" transform="translate(-36 -79.5) scale(.8)" fill="#7DD3FC"/><text x="15" y="-17" font-size="6.5" fill="#DBEAFE" text-anchor="middle">OLED 128×64 · 0x3C</text></g>`;
+  if(p.t==="seg"){const c=k=>{const b=L[k]?.b||0;return `fill="#EF4444" fill-opacity="${.1+.9*b}" data-seg="${k}" data-on="${b>0?1:0}"`},x0=24,h=(x,y,k)=>`<path d="M${x} ${y}l3 -3h18l3 3l-3 3h-18z" ${c(k)}/>`,v=(x,y,k)=>`<path d="M${x} ${y}l3 3v16l-3 3l-3 -3v-16z" ${c(k)}/>`;
+    return `${legs([0,10,20,30,40,50,60,70,80])}${board(10,-86,56,74,"#1F2937")}${h(x0,-78,"a")}${v(x0+25,-77,"b")}${v(x0+25,-51,"c")}${h(x0,-25,"d")}${v(x0-1,-51,"e")}${v(x0-1,-77,"f")}${h(x0,-52,"g")}<circle cx="58" cy="-21" r="3" ${c("dp")}/><path d="M0 -12H80" stroke="#94A3B8" stroke-width="1"/>${["a","b","c","d","e","f","g","·","−"].map((t,i)=>`<text x="${i*10}" y="-14" font-size="6" fill="currentColor" text-anchor="middle" ${i>0&&i<7?'style="display:none"':""}>${t}</text>`).join("")}`}
+  if(p.t==="step"){const a=((L.pos||0)/4096*360),m=L.mask||0;return `${legs([0,10,20,30,40,50])}${board(-8,-44,66,32,"#166534")}${[0,1,2,3].map(i=>`<circle cx="${2+i*10}" cy="-36" r="3" fill="#EF4444" fill-opacity="${m>>i&1?1:.2}"/>`).join("")}<text x="25" y="-19" font-size="7" fill="#fff" text-anchor="middle">ULN2003</text><path d="M25 -44V-56" stroke="#F59E0B" stroke-width="5"/><circle cx="25" cy="-84" r="29" fill="#CBD5E1" stroke="#64748B" stroke-width="2"/>${[0,90,180,270].map(d=>`<path d="M25 -110v4" stroke="#475569" transform="rotate(${d} 25 -84)"/>`).join("")}<path d="M25 -84V-104" stroke="#DC2626" stroke-width="3.5" stroke-linecap="round" transform="rotate(${a.toFixed(2)} 25 -84)"/><circle cx="25" cy="-84" r="5" fill="#475569"/><text class="notr" x="60" y="-80" font-size="10" font-weight="700" fill="currentColor">${Math.round(a)}°</text>`}
+  if(p.t==="relay")return `${legs([0,10,20,40,50,60])}${board(-8,-60,76,48,"#1D4ED8")}<rect x="14" y="-56" width="34" height="26" fill="#2563EB" stroke="#93C5FD"/><text x="31" y="-41" font-size="7" fill="#fff" text-anchor="middle">РЕЛЕ</text><circle cx="2" cy="-52" r="3.5" fill="#EF4444" fill-opacity="${L.on?1:.2}"/><text class="notr" x="31" y="-17" font-size="6" fill="#DBEAFE" text-anchor="middle">${L.on?"COM–NO":"COM–NC"}</text>`;
+  if(p.t==="soil"){const m=sv(p,"moist");return `${legs([0,10,20])}<rect x="-10" y="-34" width="40" height="22" rx="2" fill="#7C2D12"/><path d="M-8 -34V-62L-2 -70V-34M28 -34V-62L22 -70V-34" fill="#FBBF24"/><path d="M10 -62c-5 8 -7 11 -7 15a7 7 0 0 0 14 0c0 -4 -2 -7 -7 -15z" fill="#0EA5E9" fill-opacity="${.15+.85*m/100}" stroke="#0284C7"/>${val(10,-20,m+" %")}`}
   return "";
 }
 let VSEL=null,WIRING=null,DRAG=null,LIVE={},liveRaf=0;
 const VW=()=>S.view||(S.view={tx:30,ty:10,z:1});
-function partInner(p){const d=DEF[p.t];return `${drawPart(p,LIVE[p.id])}${p.t!=="bb"?`<text x="${p.t==="uno"?135:0}" y="${p.t==="uno"?-8:p.t==="servo"?-110:-48}" font-size="8" fill="currentColor" opacity=".7">${esc(p.label)}</text>`:""}`}
+function partInner(p){const d=DEF[p.t];return `${drawPart(p,LIVE[p.id])}${p.t!=="bb"?`<text x="${p.t==="uno"?135:0}" y="${p.t==="uno"?-8:p.t==="servo"?-110:p.t==="dht"||p.t==="sonar"?-62:p.t==="lcd"||p.t==="oled"||p.t==="seg"?-90:p.t==="step"?-117:p.t==="relay"?-64:p.t==="soil"?-74:p.t==="pir"?-57:p.t==="res"?-8:-48}" font-size="8" fill="currentColor" opacity=".7">${esc(p.label)}</text>`:""}`}
 function partSVG(p){if(!DEF[p.t])return "";const sel=VSEL&&VSEL.k==="p"&&VSEL.id===p.id;return `<g class="part${sel?" sel":""}" data-part="${p.id}" transform="translate(${p.x},${p.y}) rotate(${p.r||0})">${partInner(p)}</g>`}
 function wirePts(w){const c=C();const pa=c.parts.find(p=>p.id===w.a.c),pb=c.parts.find(p=>p.id===w.b.c);if(!pa||!pb)return null;const a=pinW(pa,w.a.p),b=pinW(pb,w.b.p);if(!a||!b)return null;return [a,...(w.pts||[]),b]}
 function renderCircuit(){
@@ -1314,7 +1810,7 @@ function renderCircuit(){
 function applyView(){const v=VW();const g=$("#world");if(g)g.setAttribute("transform",`translate(${v.tx},${v.ty}) scale(${v.z})`);const z=$("#zl");if(z)z.textContent=Math.round(v.z*100)+"%"}
 function markLive(){if(!liveRaf)liveRaf=requestAnimationFrame(updateLive)}
 function updateLive(){
-  liveRaf=0;const ev=evalCircuit();const c=C();let f=0;
+  liveRaf=0;relayTick();const ev=evalCircuit();const c=C();let f=0;
   const L13=SIM.run&&SIM.mode[13]===1?(SIM.val[13]||0):SIM.run&&SIM.val[13]>0?0.06:0;
   for(const p of c.parts){let l={};
     if(p.t==="uno")l={l13:L13};
@@ -1323,11 +1819,14 @@ function updateLive(){
     if(p.t==="rgb")l=ev.led[p.id]||{};
     if(p.t==="buz"){l={f:ev.buz[p.id]};if(l.f)f=l.f}
     if(p.t==="servo"){const s=ev.servo[p.id];l={a:s.pw?s.a:null};if(s.a!=null&&!s.pw&&SIM.run)warn("sp"+p.id,`${p.label}: сигнал келді, бірақ қуат (5V/GND) дұрыс қосылмаған — мотор қозғалмайды.`)}
+    if(p.t==="pir")l={on:SIM.run&&ev.pir[p.id]};
+    if(p.t==="seg"){l=ev.led[p.id]||{};if(SIM.run&&Object.values(l).some(x=>x.over))warn("ov"+p.id,`${p.label}: резисторсыз жанып тұр — нақты өмірде LED пен пин зақымдалуы мүмкін!`)}
+    if(p.t==="lcd")l=SIM.lcd[p.id]||{};if(p.t==="oled")l=SIM.oled[p.id]||{};if(p.t==="step")l=SIM.stp[p.id]||{};if(p.t==="relay")l={on:!!SIM.rel[p.id]};
     LIVE[p.id]=l;
     const g=document.querySelector(`[data-part="${p.id}"]`);if(!g)continue;
     if(p.t==="uno"){const a=$("#lv-L"),b=$("#lvg-L");if(a){a.setAttribute("fill-opacity",.2+.8*L13);b.setAttribute("opacity",.6*L13)}}
     if(p.t==="led"){const a=document.getElementById("lv-"+p.id),b=document.getElementById("lvg-"+p.id);if(a){a.setAttribute("fill-opacity",.3+.7*(l.b||0));b.setAttribute("opacity",.65*(l.b||0))}}
-    if(p.t==="rgb"||p.t==="servo"||p.t==="btn"||p.t==="pot")g.innerHTML=partInner(p);
+    if(RELIVE.has(p.t)||SENS[p.t])g.innerHTML=partInner(p);
     if(p.t==="buz"){const a=document.getElementById("lv-"+p.id);if(a)a.setAttribute("stroke",l.f?"#F59E0B":"#1F2937")}
   }
   audio(SIM.run?f:0);
@@ -1345,8 +1844,16 @@ function drawProps(){
   if(p.t==="led")h+=`<label class="sm">Түсі <select class="in sm2" data-prop="color">${Object.entries(LEDC).map(([k,v])=>`<option value="${k}" ${p.props?.color===k?"selected":""}>${v[1]}</option>`).join("")}</select></label>`;
   if(p.t==="res")h+=`<label class="sm">Кедергі <select class="in sm2" data-prop="ohm">${E12.map(v=>`<option value="${v}" ${p.props?.ohm==v?"selected":""}>${fmtOhm(v)}</option>`).join("")}</select></label>`;
   if(p.t==="pot")h+=`<label class="sm" style="flex:1 1 100%">Тұтқа күйі: <b id="potv">${p.props?.pos??512}</b><input type="range" min="0" max="1023" value="${p.props?.pos??512}" data-prop="pos"></label>`;
+  for(const [k,nm,lo,hi,st,f] of SENS[p.t]||[])h+=`<label class="sm" style="flex:1 1 100%">${nm}: <b class="notr" id="sen-${k}">${f(sv(p,k))}</b><input type="range" min="${lo}" max="${hi}" step="${st}" value="${senIn(k,sv(p,k))}" data-sen="${k}"></label>`;
+  if(p.t==="pir")h+=`<button class="btn sm2" data-hold="${p.id}">Қозғалыс жаса (басып тұр)</button>`;
   if(p.t==="btn")h+=`<button class="btn sm2" data-hold="${p.id}">Басып ұстап тұр</button>`;
   h+=`<button class="btn sm2" data-rot>Бұру (R)</button><button class="btn sm2" data-del>Жою</button></div>`;
+  if(p.t==="ldr")h+=`<p class="sm mut" style="margin:6px 0 0">Модельдегі кедергісі: <b class="notr" id="ldrR">${fmtOhm(+(ldrR(sv(p,"lux"))).toPrecision(2))}</b>. Нақты фоторезисторлар бір-бірінен едәуір өзгеше.</p>`;
+  if(p.t==="pir")h+=`<p class="sm mut" style="margin:6px 0 0">Модель қысқартылған: нақты HC-SR501 қуат берілген соң шамамен 1 минут дайындалады, ал сигналды ұстау уақыты бірнеше секундтан бірнеше минутқа дейін бапталады.</p>`;
+  if(p.t==="lcd"||p.t==="oled")h+=`<p class="sm mut" style="margin:6px 0 0">Модельдегі I2C мекенжайы: <b class="notr">${p.t==="lcd"?"0x27":"0x3C"}</b>. Нақты модульде басқа болуы мүмкін (${p.t==="lcd"?"жиі кездесетіні 0x3F":"0x3D"}).</p>`;
+  if(p.t==="step")h+=`<p class="sm mut" style="margin:6px 0 0">Толық айналым — 2048 қадам. Нақты жобада моторды сыртқы 5 В көзден қоректендір; GND ортақ болуы керек.</p>`;
+  if(p.t==="relay")h+=`<p class="sm mut" style="margin:6px 0 0">Модельде IN = HIGH болса, реле қосылады. Кейбір нақты модульдер LOW деңгейімен қосылады. Тек төмен кернеу: 220 В желісіне қосуға болмайды.</p>`;
+  if(p.t==="soil")h+=`<p class="sm mut" style="margin:6px 0 0">Ылғалды топырақ — үлкен мән. Кейбір модульдерде (YL-69) керісінше: алдымен өлшеп ал.</p>`;
   if(p.t==="servo")h+=`<p class="sm mut" style="margin:6px 0 0">Нақты жобада servo-ны сыртқы 5 В қуат көзінен қоректендір; GND ортақ болуы керек.</p>`;
   el.innerHTML=h;
 }
@@ -1357,6 +1864,7 @@ const UNDO=[],REDO=[];
 function snap(){UNDO.push(JSON.stringify(C()));if(UNDO.length>60)UNDO.shift();REDO.length=0}
 function undo(){if(!UNDO.length)return;REDO.push(JSON.stringify(C()));S.circ=JSON.parse(UNDO.pop());VSEL=null;touch();renderCircuit()}
 function redo(){if(!REDO.length)return;UNDO.push(JSON.stringify(C()));S.circ=JSON.parse(REDO.pop());VSEL=null;touch();renderCircuit()}
+function usePreset(k){if(!PRESETS[k])return;C();snap();S.circ=PRESETS[k][1]();S.view=null;VSEL=null;touch();toast("Схема үлгісі жүктелді. Алдыңғы схеманы зертханадағы ↶ батырмасы қайтарады.")}
 function nextLabel(t){const pre=DEF[t].pre;const used=new Set(C().parts.map(p=>p.label));let i=1;while(used.has(pre+i))i++;return pre+i}
 function addPart(t,x,y){if(SIM.run){toast("Схеманы өзгерту үшін алдымен симуляцияны тоқтат.");return}snap();const c=C();c.seq=(c.seq||c.parts.length)+1;let id="p"+c.seq;while(c.parts.some(p=>p.id===id))id="p"+(++c.seq);
   const p={id,t,x:Math.round(x/10)*10,y:Math.round(y/10)*10,r:0,label:nextLabel(t)};if(DEF[t].props)p.props={...DEF[t].props};c.parts.push(p);VSEL={k:"p",id};touch();renderCircuit()}
@@ -1376,7 +1884,7 @@ function bindStudio(){
       cc.wires.push({id,a:WIRING.a,b:{c,p},pts:WIRING.pts,col:WIRING.col});VSEL={k:"w",id};WIRING=null;cv.classList.remove("wiring");touch();renderCircuit();return}
     if(WIRING){WIRING.pts.push([g10(wx),g10(wy)]);drawTmp(wx,wy);return}
     if(part){const p=C().parts.find(x=>x.id===part.dataset.part);
-      if(SIM.run){if(p.t==="btn"){SIM.pressed.add(p.id);markLive();DRAG={k:"press",id:p.id}}VSEL={k:"p",id:p.id};drawProps();return}
+      if(SIM.run){if(p.t==="btn"||p.t==="pir"){press(p.id,1);DRAG={k:"press",id:p.id}}VSEL={k:"p",id:p.id};drawProps();return}
       VSEL={k:"p",id:p.id};DRAG={k:"move",id:p.id,ox:wx-p.x,oy:wy-p.y,moved:false,snap:JSON.stringify(C())};cv.setPointerCapture(e.pointerId);
       document.querySelectorAll(".part.sel,.wire.sel").forEach(x=>x.classList.remove("sel"));part.classList.add("sel");drawProps();return}
     if(wire){VSEL={k:"w",id:wire.dataset.wire};document.querySelectorAll(".part.sel,.wire.sel").forEach(x=>x.classList.remove("sel"));wire.classList.add("sel");drawProps();return}
@@ -1392,7 +1900,7 @@ function bindStudio(){
         if(p.t==="bb"||p.t==="uno"){}// wires follow automatically (attached to pins)
         circVer++;renderCircuitSoon()}}
   });
-  const end=e=>{if(DRAG?.k==="press"){SIM.pressed.delete(DRAG.id);markLive()}
+  const end=e=>{if(DRAG?.k==="press")press(DRAG.id,0);
     if(DRAG?.k==="move"&&DRAG.moved){UNDO.push(DRAG.snap);REDO.length=0;touch()}
     if(DRAG?.k==="pan")save();DRAG=null};
   cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);
@@ -1412,7 +1920,8 @@ function bindStudio(){
 }
 let rcs=0;function renderCircuitSoon(){if(!rcs)rcs=requestAnimationFrame(()=>{rcs=0;renderCircuit()})}
 function drawTmp(x,y){const t=$("#tmpw");if(!t)return;if(!WIRING){t.setAttribute("points","");return}const c=C();const pa=c.parts.find(p=>p.id===WIRING.a.c);const a=pinW(pa,WIRING.a.p);t.setAttribute("points",[a,...WIRING.pts,[x,y]].map(q=>q.join(",")).join(" "));t.setAttribute("stroke",WIRING.col)}
-function fitView(){const c=C();if(!c.parts.length)return;const cv=$("#cv");const r=cv.getBoundingClientRect();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const p of c.parts){const d=DEF[p.t];for(const q of d.pins){const w=pinW(p,q.id);x0=Math.min(x0,w[0]);y0=Math.min(y0,w[1]);x1=Math.max(x1,w[0]);y1=Math.max(y1,w[1])}}
+function fitView(){const c=C();if(!c.parts.length)return;const cv=$("#cv");const r=cv.getBoundingClientRect();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const p of c.parts){const d=DEF[p.t];for(const q of d.pins){const w=pinW(p,q.id);x0=Math.min(x0,w[0]);y0=Math.min(y0,w[1]);x1=Math.max(x1,w[0]);y1=Math.max(y1,w[1])}if(p.t==="uno")x0=Math.min(x0,p.x-20)}
+  for(const w of c.wires)for(const q of w.pts||[]){x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1])}
   x0-=40;y0-=120;x1+=40;y1+=40;const z=Math.max(.3,Math.min(2,Math.min(r.width/(x1-x0),r.height/(y1-y0))));const v=VW();v.z=z;v.tx=(r.width-(x1-x0)*z)/2-x0*z;v.ty=(r.height-(y1-y0)*z)/2-y0*z;applyView();save()}
 
 const getCode=()=>$("#code")?.value??S.code??L1.blink;
@@ -1432,7 +1941,7 @@ function bindEditor(initial){
   const ins=t=>{ta.setRangeText(t,ta.selectionStart,ta.selectionEnd,"end");ta.oninput()};
   sync();
 }
-const palIcon=t=>({uno:`<rect x="2" y="5" width="28" height="22" rx="3" fill="#00879A"/><rect x="10" y="14" width="14" height="5" fill="#111"/>`,bb:`<rect x="2" y="6" width="28" height="20" rx="2" fill="#E2E8F0" stroke="#94A3B8"/>${[10,14,18,22].map(y=>`<line x1="6" y1="${y}" x2="26" y2="${y}" stroke="#64748B" stroke-dasharray="1 2"/>`).join("")}`,led:`<path d="M11 24V12a5 5 0 0 1 10 0v12z" fill="#EF4444"/><path d="M13 24v6M19 24v6" stroke="#94A3B8"/>`,rgb:`<path d="M10 24V12a6 6 0 0 1 12 0v12z" fill="#E5E7EB" stroke="#94A3B8"/><circle cx="14" cy="15" r="2" fill="#EF4444"/><circle cx="18" cy="18" r="2" fill="#3B82F6"/><circle cx="16" cy="12" r="2" fill="#22C55E"/>`,res:`<line x1="2" y1="16" x2="30" y2="16" stroke="#94A3B8"/><rect x="8" y="12" width="16" height="8" rx="3" fill="#E7D3B0"/><rect x="11" y="12" width="2" height="8" fill="#E53935"/><rect x="15" y="12" width="2" height="8" fill="#E53935"/><rect x="19" y="12" width="2" height="8" fill="#8B4513"/>`,btn:`<rect x="6" y="8" width="20" height="16" rx="2" fill="#1F2937"/><circle cx="16" cy="16" r="5" fill="#64748B"/>`,pot:`<rect x="6" y="6" width="20" height="18" rx="2" fill="#1E3A8A"/><circle cx="16" cy="15" r="6" fill="#CBD5E1"/>`,buz:`<circle cx="16" cy="16" r="11" fill="#1F2937"/><circle cx="16" cy="16" r="3" fill="#0F172A"/>`,servo:`<rect x="4" y="8" width="24" height="18" rx="2" fill="#2563EB"/><rect x="14" y="4" width="4" height="12" rx="2" fill="#F8FAFC"/>`}[t]||"");
+const palIcon=t=>({uno:`<rect x="2" y="5" width="28" height="22" rx="3" fill="#00879A"/><rect x="10" y="14" width="14" height="5" fill="#111"/>`,bb:`<rect x="2" y="6" width="28" height="20" rx="2" fill="#E2E8F0" stroke="#94A3B8"/>${[10,14,18,22].map(y=>`<line x1="6" y1="${y}" x2="26" y2="${y}" stroke="#64748B" stroke-dasharray="1 2"/>`).join("")}`,led:`<path d="M11 24V12a5 5 0 0 1 10 0v12z" fill="#EF4444"/><path d="M13 24v6M19 24v6" stroke="#94A3B8"/>`,rgb:`<path d="M10 24V12a6 6 0 0 1 12 0v12z" fill="#E5E7EB" stroke="#94A3B8"/><circle cx="14" cy="15" r="2" fill="#EF4444"/><circle cx="18" cy="18" r="2" fill="#3B82F6"/><circle cx="16" cy="12" r="2" fill="#22C55E"/>`,res:`<line x1="2" y1="16" x2="30" y2="16" stroke="#94A3B8"/><rect x="8" y="12" width="16" height="8" rx="3" fill="#E7D3B0"/><rect x="11" y="12" width="2" height="8" fill="#E53935"/><rect x="15" y="12" width="2" height="8" fill="#E53935"/><rect x="19" y="12" width="2" height="8" fill="#8B4513"/>`,btn:`<rect x="6" y="8" width="20" height="16" rx="2" fill="#1F2937"/><circle cx="16" cy="16" r="5" fill="#64748B"/>`,pot:`<rect x="6" y="6" width="20" height="18" rx="2" fill="#1E3A8A"/><circle cx="16" cy="15" r="6" fill="#CBD5E1"/>`,buz:`<circle cx="16" cy="16" r="11" fill="#1F2937"/><circle cx="16" cy="16" r="3" fill="#0F172A"/>`,servo:`<rect x="4" y="8" width="24" height="18" rx="2" fill="#2563EB"/><rect x="14" y="4" width="4" height="12" rx="2" fill="#F8FAFC"/>`,ldr:`<circle cx="16" cy="16" r="10" fill="#F3D9B1" stroke="#B45309"/><path d="M11 11h10v3H11v4h10v3H11" fill="none" stroke="#DC2626" stroke-width="1.6"/>`,dht:`<rect x="7" y="3" width="18" height="20" rx="2" fill="#F8FAFC" stroke="#94A3B8"/><path d="M10 8h12M10 12h12M10 16h12" stroke="#64748B" stroke-dasharray="3 2" stroke-width="2"/><path d="M10 23v6M14 23v6M18 23v6M22 23v6" stroke="#94A3B8"/>`,sonar:`<rect x="1" y="8" width="30" height="16" rx="2" fill="#1D4ED8"/><circle cx="9" cy="16" r="6" fill="#CBD5E1"/><circle cx="23" cy="16" r="6" fill="#CBD5E1"/><circle cx="9" cy="16" r="3" fill="#475569"/><circle cx="23" cy="16" r="3" fill="#475569"/>`,pir:`<rect x="3" y="20" width="26" height="7" rx="2" fill="#15803D"/><path d="M6 20a10 13 0 0 1 20 0z" fill="#F8FAFC" stroke="#94A3B8"/>`,lcd:`<rect x="1" y="8" width="30" height="16" rx="2" fill="#15803D"/><rect x="4" y="11" width="24" height="10" fill="#1D4ED8"/><path d="M6 14h14M6 18h9" stroke="#fff" stroke-width="1.6" stroke-dasharray="2 1"/>`,oled:`<rect x="4" y="4" width="24" height="24" rx="2" fill="#1E3A8A"/><rect x="6" y="9" width="20" height="13" fill="#000"/><path d="M8 18l5-6 4 4 3-3 4 5" stroke="#7DD3FC" stroke-width="1.5" fill="none"/>`,seg:`<rect x="7" y="2" width="18" height="28" rx="2" fill="#1F2937"/><path d="M12 6h8M21 8v6M21 18v6M12 26h8M12 16h8M11 18v6M11 8v6" stroke="#EF4444" stroke-width="2"/>`,step:`<circle cx="16" cy="15" r="12" fill="#CBD5E1" stroke="#64748B"/><circle cx="16" cy="15" r="3" fill="#475569"/><path d="M16 15V5" stroke="#DC2626" stroke-width="2"/>`,relay:`<rect x="3" y="6" width="26" height="20" rx="2" fill="#1D4ED8"/><rect x="8" y="9" width="12" height="14" fill="#2563EB" stroke="#93C5FD"/><circle cx="25" cy="11" r="2" fill="#EF4444"/>`,soil:`<path d="M9 4h14v10H9z" fill="#7C2D12"/><path d="M10 14v15l3-4V14M19 14v11l3 4V14" fill="#FBBF24"/>`}[t]||"");
 V.lab=()=>`<div class="lhead" style="margin-bottom:10px"><div><h1 style="margin:0">Виртуалды зертхана</h1><p class="mut sm" style="margin:4px 0 0">Компонентті сол жақтан сүйреп әкел, пиндерді сыммен қос, код жаз және іске қос.</p></div>
 <details class="sm" style="max-width:420px"><summary><b>Модель туралы</b></summary><p style="margin:6px 0 0">Бұл — Tinkercad Circuits сияқты жұмыс істейтін <b>оқу моделі</b>. Сымдар мен макет тақтасының қосылымдары нақты есептеледі: LED тек дұрыс тұйықталған тізбекте жанады, резисторсыз не кері қосылғанда ескерту шығады, батырма мен потенциометр мәні схемаға байланысты оқылады. Бірақ бұл SPICE-деңгейлі электр симуляциясы емес, ал код нақты AVR компиляторымен емес, Arduino тілінің шағын жиынын түсінетін интерпретатормен орындалады.</p></details></div>
 <div class="studio">
@@ -1453,7 +1962,7 @@ V.lab=()=>`<div class="lhead" style="margin-bottom:10px"><div><h1 style="margin:
   <b class="sm palh">Компоненттер</b>
   ${PALETTE.map(([t])=>`<button class="palb" draggable="true" data-add="${t}" title="Сүйреп әкел немесе бас"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">${palIcon(t)}</svg><span>${esc(PALN[t])}</span></button>`).join("")}
   <p class="sm mut" style="margin:8px 0 4px">Сымдар: пиннен пинге басу арқылы.</p>
-  <details class="sm"><summary>Кейін қосылады (${PAL_SOON.length})</summary>${PAL_SOON.map(n=>`<div class="mut" style="padding:3px 0">${esc(n)}</div>`).join("")}</details>
+  <details class="sm" ${PAL_SOON.length?"":"hidden"}><summary>Кейін қосылады (${PAL_SOON.length})</summary>${PAL_SOON.map(n=>`<div class="mut" style="padding:3px 0">${esc(n)}</div>`).join("")}</details>
  </aside>
  <div class="cvw" id="cvw"><svg id="cv" tabindex="0" aria-label="Схема жұмыс алаңы. Компонентті таңдау үшін бас, жылжыту үшін сүйре."><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="0" cy="0" r=".7" fill="var(--grid)"/></pattern></defs><g id="world"></g></svg></div>
  <div class="rp">
@@ -1462,7 +1971,7 @@ V.lab=()=>`<div class="lhead" style="margin-bottom:10px"><div><h1 style="margin:
   ${editorHTML(330)}
  </div>
  <div class="bot">
-  <div><h3 style="margin:0 0 6px">Serial Monitor <span class="sm mut">9600 бод</span> <button class="btn sm2" id="clrS">Тазалау</button></h3><div class="serial notr" id="serial" role="log" aria-live="off"></div></div>
+  <div><h3 style="margin:0 0 6px">Serial Monitor <span class="sm mut">9600 бод</span> <button class="btn sm2" id="clrS">Тазалау</button> <button class="btn sm2" id="pltB" aria-pressed="false">График</button></h3><div id="plt" class="notr" hidden style="background:var(--sf);border:1px solid var(--ln);border-radius:8px;margin-bottom:6px"></div><div class="serial notr" id="serial" role="log" aria-live="off"></div></div>
   <div><h3 style="margin:0 0 6px">Қателер мен ескертулер</h3><div class="errs" id="errs" aria-live="polite"></div></div>
  </div>
 </div>
@@ -1487,6 +1996,10 @@ function drawProj(){const el=$("#projP");const list=S.projects||[];
     for(const w of o.circ.wires){if(!w.a||!w.b)throw 0;w.col=WCOL.some(c=>c[0]===w.col)?w.col:"#16A34A";w.pts=Array.isArray(w.pts)?w.pts.filter(q=>Array.isArray(q)&&q.length===2&&q.every(Number.isFinite)):[]}
     stopSim();setRun(false);snap();S.circ=o.circ;touch();if(typeof o.code==="string"){const ta=$("#code");ta.value=o.code;ta.oninput()}VSEL=null;renderCircuit();fitView();$("#pjMsg").textContent="Импортталды."}catch(e){$("#pjMsg").textContent="Импорт сәтсіз: бұл SmartLab жобасының JSON мәтіні емес."}};
 }
+let pltT=0;
+function plotSeries(t){const R=t.split("\n").slice(0,-1).slice(-80).map(l=>(l.match(/(?<![\w.])-?\d+(?:\.\d+)?(?![\w.])/g)||[]).map(Number)).filter(r=>r.length);const n=Math.min(4,Math.max(0,...R.map(r=>r.length)));return Array.from({length:n},(_,k)=>R.map(r=>r[k]))}
+function drawPlot(){const e=$("#plt");if(!e)return clearInterval(pltT);if(e.hidden)return;const S4=plotSeries($("#serial").textContent),A=S4.flat().filter(Number.isFinite);if(A.length<2){e.innerHTML='<p class="sm" style="padding:8px;margin:0">Графикке Serial Monitor-дағы сандар керек.</p>';return}
+  const lo=Math.min(0,...A),hi=Math.max(lo+1,...A),Y=v=>94-(v-lo)/(hi-lo)*84;e.innerHTML=`<svg viewBox="0 0 400 104" style="width:100%;display:block;color:var(--ink)" role="img" aria-label="Serial графигі">${[lo,hi].map(v=>`<text x="2" y="${Y(v)+(v===hi?3:0)}" font-size="8" fill="currentColor">${+v.toFixed(2)}</text>`).join("")}${S4.map((r,k)=>`<polyline data-k="${k}" fill="none" stroke="${["#2563EB","#DC2626","#16A34A","#F59E0B"][k]}" stroke-width="1.6" points="${r.map((v,i)=>v==null?"":`${36+i*360/Math.max(1,r.length-1)},${Y(v)}`).filter(Boolean).join(" ")}"/>`).join("")}</svg>`}
 AFTER.lab=()=>{
   bindEditor(S.code||trCode(L1.blink));C();
   renderCircuit();bindStudio();if(!S.view)setTimeout(fitView,60);else applyView();
@@ -1497,20 +2010,22 @@ AFTER.lab=()=>{
   $("#ziB").onclick=()=>zm(1.2);$("#zoB").onclick=()=>zm(1/1.2);$("#fitB").onclick=fitView;
   $("#valB").onclick=()=>{const e=$("#errs");e.innerHTML="";const r=validateCircuit();if(!r.length)addErr("Схемада қате табылмады.",0,1);r.forEach(x=>addErr(x[0],!x[1]))};
   $("#preSel").onchange=e=>{const k=e.target.value;if(!k)return;stopSim();setRun(false);snap();S.circ=PRESETS[k][1]();touch();VSEL=null;renderCircuit();fitView();
-    const sk={servo:SERVO_SK,bench:BENCH_SK,led:LED_SK}[k];
+    const sk={servo:SERVO_SK,bench:BENCH_SK,led:LED_SK}[k]||EX[PRE_EX[k]];
     if(sk){const ta=$("#code"),prev=ta.value,nw=trCode(sk);if(prev.trim()!==nw.trim()){ta.value=nw;ta.oninput();const e=$("#errs");e.innerHTML="";addErr("Схемаға сай код жүктелді. Алдыңғы кодыңыз керек болса, «Алдыңғы кодты қайтару» батырмасын басыңыз.",true,1);
       const b=document.createElement("button");b.className="btn sm";b.textContent="Алдыңғы кодты қайтару";b.onclick=()=>{ta.value=prev;ta.oninput();e.innerHTML=""};e.lastElementChild.append(" ",b)}}
     e.target.value=""};
   $("#projB").onclick=()=>{const p=$("#projP");p.hidden=!p.hidden;if(!p.hidden){drawProj();p.scrollIntoView({behavior:S.rm?"auto":"smooth"})}};
   $("#clrS").onclick=()=>$("#serial").textContent="";
+  $("#pltB").onclick=()=>{const e=$("#plt");e.hidden=!e.hidden;$("#pltB").setAttribute("aria-pressed",!e.hidden);drawPlot()};clearInterval(pltT);pltT=setInterval(drawPlot,300);
   $("#bomB").onclick=async()=>{const t=bomText();const v=$("#bomV");v.hidden=false;v.textContent=t;try{await navigator.clipboard.writeText(t);toast("Схема тізімі көшірілді")}catch(e){}};
   document.querySelectorAll("[data-add]").forEach(b=>{b.onclick=()=>{const cv=$("#cv").getBoundingClientRect(),v=VW();addPart(b.dataset.add,(cv.width/2-v.tx)/v.z,(cv.height/2-v.ty)/v.z)};b.ondragstart=e=>e.dataTransfer.setData("text/smartlab",b.dataset.add)});
   const pr=$("#props");
   pr.addEventListener("change",e=>{const s=e.target.closest("[data-prop]");if(!s||!VSEL)return;const p=C().parts.find(x=>x.id===VSEL.id);if(!p)return;if(s.dataset.prop!=="pos")snap();p.props=p.props||{};p.props[s.dataset.prop]=s.dataset.prop==="color"?s.value:+s.value;save();renderCircuit();markLive()});
+  pr.addEventListener("input",e=>{const s=e.target.closest("[data-sen]");if(!s||!VSEL)return;const p=C().parts.find(x=>x.id===VSEL.id),k=s.dataset.sen;(p.props=p.props||{})[k]=senOut(k,+s.value);$("#sen-"+k).textContent=SENS[p.t].find(x=>x[0]===k)[5](p.props[k]);if(k==="lux")$("#ldrR").textContent=fmtOhm(+(ldrR(p.props.lux)).toPrecision(2));save();markLive()});
   pr.addEventListener("input",e=>{const s=e.target.closest("[data-prop=pos]");if(!s)return;const p=C().parts.find(x=>x.id===VSEL.id);p.props.pos=+s.value;$("#potv").textContent=s.value;save();const g=document.getElementById("lvk-"+p.id);if(g)g.setAttribute("transform",`rotate(${-135+p.props.pos/1023*270} 10 -24)`);markLive()});
   pr.addEventListener("click",e=>{if(e.target.closest("[data-del]"))delSel();if(e.target.closest("[data-rot]"))rotSel();const c=e.target.closest("[data-col]");if(c&&VSEL?.k==="w"){snap();C().wires.find(w=>w.id===VSEL.id).col=c.dataset.col;touch();renderCircuit()}});
-  const hold=(on,e)=>{const b=e.target.closest("[data-hold]");if(!b)return;e.preventDefault();if(on)SIM.pressed.add(b.dataset.hold);else SIM.pressed.delete(b.dataset.hold);markLive()};
-  pr.addEventListener("pointerdown",e=>hold(1,e));pr.addEventListener("pointerup",e=>hold(0,e));pr.addEventListener("pointerleave",()=>{if(SIM.pressed.size){SIM.pressed.clear();markLive()}});
+  const hold=(on,e)=>{const b=e.target.closest("[data-hold]");if(!b)return;e.preventDefault();press(b.dataset.hold,on)};
+  pr.addEventListener("pointerdown",e=>hold(1,e));pr.addEventListener("pointerup",e=>hold(0,e));pr.addEventListener("pointerleave",()=>{[...SIM.pressed].forEach(id=>press(id,0))});
   pr.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&e.target.closest("[data-hold]"))hold(1,e)});pr.addEventListener("keyup",e=>hold(0,e));
   markLive();
 };
@@ -1536,10 +2051,10 @@ AFTER.playground=()=>{
 
 V.components=()=>`<h1>Компоненттер кітапханасы</h1><p class="mut">Әр компоненттің мәліметі ресми құжаттамамен немесе типтік деректер парағымен салыстырылған. Нақты бөлшектің өз құжатын әрдайым тексер.</p>
 ${COMP.map(c=>`<div class="card" style="margin-bottom:16px" id="cmp-${c.id}"><div class="lhead" style="margin-bottom:8px"><div><h2 style="margin:0">${esc(c.kk)}</h2><span class="mut">${esc(c.en)}</span></div><span class="sm mut">Байланысты сабақтар: ${c.ls.map(n=>`<a href="#lesson-${n}">${n}</a>`).join(", ")}</span></div>
-<div class="two"><div><p><b>Мақсаты.</b> ${c.p}</p><p><b>Жұмыс істеу қағидасы.</b> ${c.w}</p><p><b>Пиндері.</b> ${c.pins}</p></div><div><p><b>Кернеу және сипаттамалары.</b> ${c.v}</p><p><b>Жиі қателер.</b> ${c.m}</p><p><b>Қауіпсіздік.</b> ${c.s}</p><p class="sm mut">Дереккөз: ${c.src}</p></div></div>
-${["led","btn","pot","buz"].includes(c.id)?`<button class="btn" data-ex="${{led:"blink",btn:"button",pot:"pot",buz:"buzzer"}[c.id]}">Зертханада көру</button>`:""}</div>`).join("")}
-<div class="card"><h3>Дайындалып жатқан компоненттер</h3><p class="sm mut">Бұл компоненттердің сипаттамалары деректер парақтарымен тексерілгеннен кейін ғана қосылады.</p><div style="display:flex;flex-wrap:wrap;gap:8px">${COMP_PENDING.map(n=>`<span class="tag wip">${esc(n)}</span>`).join("")}</div></div>`;
-AFTER.components=()=>{$("#view").onclick=e=>{const b=e.target.closest("[data-ex]");if(b){S.code=trCode(EX[b.dataset.ex]);save();location.hash="#lab"}}};
+<div class="two${SENS[c.id]||PALN[c.id]&&!["uno","led","res","btn","pot","buz"].includes(c.id)?" notr":""}"><div><p><b>Мақсаты.</b> ${c.p}</p><p><b>Жұмыс істеу қағидасы.</b> ${c.w}</p><p><b>Пиндері.</b> ${c.pins}</p></div><div><p><b>Кернеу және сипаттамалары.</b> ${c.v}</p><p><b>Жиі қателер.</b> ${c.m}</p><p><b>Қауіпсіздік.</b> ${c.s}</p><p class="sm mut">Дереккөз: ${c.src}</p></div></div>
+${["led","btn","pot","buz","servo"].includes(c.id)||PRE_EX[c.id]||c.id==="soil"?`<button class="btn" data-ex="${{led:"blink",btn:"button",pot:"pot",buz:"buzzer",servo:"servo25",soil:"green30",...PRE_EX}[c.id]}" data-pre="${c.id==="soil"?"green":PRE_EX[c.id]||c.id==="servo"?c.id:""}">Зертханада көру</button>`:""}</div>`).join("")}
+<div class="card" ${COMP_PENDING.length?"":"hidden"}><h3>Дайындалып жатқан компоненттер</h3><p class="sm mut">Бұл компоненттердің сипаттамалары деректер парақтарымен тексерілгеннен кейін ғана қосылады.</p><div style="display:flex;flex-wrap:wrap;gap:8px">${COMP_PENDING.map(n=>`<span class="tag wip">${esc(n)}</span>`).join("")}</div></div>`;
+AFTER.components=()=>{$("#view").onclick=e=>{const b=e.target.closest("[data-ex]");if(b){S.code=trCode(EX[b.dataset.ex]);usePreset(b.dataset.pre);save();location.hash="#lab"}}};
 
 V.challenges=()=>`<h1>Интерактивті тапсырмалар</h1><p class="mut">Тапсырмалар зертханада автоматты тексеріледі: оқу моделі пиндердің нақты күйін бақылайды. XP әр тапсырма үшін бір рет беріледі.</p>
 <div class="card">${CHALL.map(c=>`<div class="chl"><span data-ch="${c.id}" style="font-size:20px;color:${S.ch[c.id]?"var(--gr)":"var(--mut)"}">${S.ch[c.id]?"●":"○"}</span><div><b>${esc(c.t)}</b> <span class="tag">${c.x} XP</span><p class="sm mut" style="margin:4px 0 0">Кеңес: <code>${esc(c.h)}</code></p></div></div>`).join("")}<div class="tb" style="margin-top:14px"><a class="btn p" style="display:inline-flex;align-items:center;text-decoration:none" href="#lab">Зертханаға өту</a></div></div>
@@ -1547,19 +2062,20 @@ V.challenges=()=>`<h1>Интерактивті тапсырмалар</h1><p cla
 
 V.projects=()=>`<h1>Жобалар</h1><p class="mut">Қорытынды инженерлік жобаның үлгілері (31–34-сабақтар). Бұл — бағыт беретін үлгілер: шешімді оқушы өзі құрастырады.</p>
 <div class="grid">${PROJECTS.map(p=>`<div class="card"><h3>${esc(p[0])}</h3><p><b>Мәселе.</b> ${esc(p[1])}</p><p class="sm"><b>Ұсынылатын компоненттер:</b> ${esc(p[2])}</p><p class="sm"><b>Шектеу:</b> ${esc(p[3])}</p></div>`).join("")}</div>
-<p class="note" style="margin-top:16px">Әр үлгінің толық жоспарлау парағы, схема мен бағдарламалау тапсырмасы, тестілеу рәсімі, бағалау рубрикасы және таныстыру үлгісі 2-кезеңде қосылады. Қауіпсіздік: моторлар мен сорғылар көбіне сыртқы қуат көзі мен драйверді қажет етеді; Arduino пинінен тікелей қоректендіруге болмайды.</p>`;
+<p class="note" style="margin-top:16px">Өз жобаңды 31–34-сабақтарда жоспарлап, сынап, қорғайсың: паспорт, пиндер кестесі, тест журналы және қорғау мәтіні сонда. Қауіпсіздік: моторлар мен сорғылар көбіне сыртқы қуат көзі мен драйверді қажет етеді; Arduino пинінен тікелей қоректендіруге болмайды.</p>`;
 
 V.tests=()=>{
   const sc=[["Теориялық білім",15],["Интерактивті жаттығулар",15],["Виртуалды зертхана",30],["Бағдарламалау тапсырмалары",15],["Қорытынды жоба",20],["Рефлексия және өзін-өзі бағалау",5]];
   return `<h1>Тесттер</h1><div class="two"><div class="card"><h3>Курстың 100 балдық бағалау құрылымы</h3>${sc.map(s=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:10px;margin:8px 0"><div><span class="sm">${s[0]}</span><div class="bar"><i style="width:${s[1]/30*100}%"></i></div></div><b>${s[1]}</b></div>`).join("")}<p class="sm mut">Бұл — балл салмақтары, оқушы нәтижесі емес.</p></div>
   <div class="card"><h3>Менің нәтижелерім</h3>${Object.keys(S.quiz).length||S.diag?`<table><tbody>${S.diag?`<tr><td>Бастапқы диагностика</td><td><b>${S.diag.sc} / ${DIAG.length}</b></td></tr>`:""}${Object.entries(S.quiz).filter(([k])=>k!=="diag").map(([k,v])=>`<tr><td>${esc(qName(k))}</td><td><b>${v.best} / ${v.max}</b> <span class="sm mut">(${v.tries} әрекет)</span></td></tr>`).join("")}</tbody></table>`:`<div class="empty">Әзірге тест тапсырылмаған.</div>`}</div></div>
   <h2 style="margin-top:24px">Бастапқы диагностикалық тест</h2><p class="mut">Курс басталар алдындағы білім деңгейіңді анықтайды. Баға қойылмайды, XP берілмейді — мұғалім сабақты саралау үшін қолданады.</p><div id="diag"></div>
-  <h2 style="margin-top:24px">Модульдік бағалау</h2>${Object.keys(MODT).map(k=>`<div class="card" style="margin-bottom:14px"><h3>${k}-модуль: ${esc(MODS[k-1].t)} · 8 сұрақ</h3><p class="sm mut">Табыс критерийі: кемінде 5/8. ${S.quiz["mod"+k]?`Ең жақсы нәтиже: ${S.quiz["mod"+k].best}/8.`:""}</p><div id="modt${k}"></div></div>`).join("")}
-  <div class="card"><table class="stack"><thead><tr><th>Бағалау</th><th>Мәртебесі</th></tr></thead><tbody>${MODS.filter(m=>!MODT[m.n]).map(m=>`<tr><td>${m.n}-модуль: ${esc(m.t)}</td><td><span class="tag wip">дайындалуда</span></td></tr>`).join("")}<tr><td>Қорытынды бағалау (пост-тест)</td><td><span class="tag wip">дайындалуда</span></td></tr></tbody></table></div>`;
+  <h2 style="margin-top:24px">Модульдік бағалау</h2>${Object.keys(MODT).map(k=>`<div class="card" style="margin-bottom:14px"><h3>${k}-модуль: ${esc(MODS[k-1].t)} · 8 сұрақ</h3><p class="sm mut">Табыс критерийі: кемінде 5/8. ${S.quiz["mod"+k]?`Ең жақсы нәтиже: ${S.quiz["mod"+k].best}/8.`:""}</p><div id="modt${k}"${k>3?' class="notr" lang="kk"':""}></div></div>`).join("")}
+  <h2 style="margin-top:24px">Қорытынды тест (пост-тест)</h2><div class="card" style="margin-bottom:14px"><p class="sm mut">Бүкіл курс бойынша 20 сұрақ. Табыс критерийі: кемінде 12 / 20.${S.quiz.final?` Ең жақсы нәтиже: ${S.quiz.final.best} / 20.`:""}${S.quiz.final&&S.diag?` Курс басындағы диагностика: ${S.diag.sc} / ${DIAG.length} (сұрақтары басқа, сондықтан тікелей салыстырылмайды).`:""}</p><div id="finalT" class="notr" lang="kk"></div></div>
+  <div class="card" hidden><table class="stack"><thead><tr><th>Бағалау</th><th>Мәртебесі</th></tr></thead><tbody>${MODS.filter(m=>!MODT[m.n]).map(m=>`<tr><td>${m.n}-модуль: ${esc(m.t)}</td><td><span class="tag wip">дайындалуда</span></td></tr>`).join("")}<tr><td>Қорытынды бағалау (пост-тест)</td><td><span class="tag wip">дайындалуда</span></td></tr></tbody></table></div>`;
 };
-AFTER.tests=()=>{mcq($("#diag"),DIAG,"diag",{pass:0,xp:0,label:"Диагностикалық тест",onDone:sc=>{S.diag={sc,t:Date.now()};save()}});for(const k in MODT)mcq($("#modt"+k),MODT[k],"mod"+k,{pass:5,xp:40,label:k+"-модуль бағалауы"})};
+AFTER.tests=()=>{mcq($("#diag"),DIAG,"diag",{pass:0,xp:0,label:"Диагностикалық тест",onDone:sc=>{S.diag={sc,t:Date.now()};save()}});mcq($("#finalT"),window.SL_FINAL||[],"final",{pass:12,xp:60,label:"Қорытынды тест"});for(const k in MODT)mcq($("#modt"+k),MODT[k],"mod"+k,{pass:5,xp:40,label:k+"-модуль бағалауы"})};
 
-const qName=k=>{let m;if(m=k.match(/^l(\d+)-quiz$/))return m[1]+"-сабақ тесті";if(m=k.match(/^l(\d+)-predict$/))return m[1]+"-сабақ: болжау";if(m=k.match(/^l(\d+)-debug$/))return m[1]+"-сабақ: жөндеу";if(m=k.match(/^mod(\d+)$/))return m[1]+"-модуль бағалауы";return k};
+const qName=k=>{let m;if(m=k.match(/^l(\d+)-quiz$/))return m[1]+"-сабақ тесті";if(m=k.match(/^l(\d+)-predict$/))return m[1]+"-сабақ: болжау";if(m=k.match(/^l(\d+)-debug$/))return m[1]+"-сабақ: жөндеу";if(m=k.match(/^mod(\d+)$/))return m[1]+"-модуль бағалауы";if(k==="final")return "Қорытынды тест";return k};
 const ACH=[
 ["l1","Алғашқы сабақ","1-сабақтың барлық талаптарын орында",()=>!!S.xp["l1-done"]],
 ["code","Алғашқы сәтті код","Зертханада скетчті қатесіз іске қос",()=>!!S.xp["first-code"]],
@@ -1570,19 +2086,26 @@ const ACH=[
 ["m1","1-модуль белгісі","1–4-сабақтарды аяқта",()=>[1,2,3,4].every(lessonDone)],
 ["m2","2-модуль белгісі","5–9-сабақтарды аяқта",()=>[5,6,7,8,9].every(lessonDone)],
 ["m3","LED шебері · 3-модуль","10–14-сабақтарды аяқта",()=>[10,11,12,13,14].every(lessonDone)],
-["home","Ақылды үй инженері","28-сабақтың жобасын аяқта",null],
-["final","Қорытынды жоба авторы","Қорытынды жобаны қорға",null]];
+["m4","Сенсор шебері · 4-модуль","15–20-сабақтарды аяқта",()=>[15,16,17,18,19,20].every(lessonDone)],
+["m5","Экран шебері · 5-модуль","21–24-сабақтарды аяқта",()=>[21,22,23,24].every(lessonDone)],
+["m6","Мотор шебері · 6-модуль","25–27-сабақтарды аяқта",()=>[25,26,27].every(lessonDone)],
+["m7","Жүйе инженері · 7-модуль","28–30-сабақтарды аяқта",()=>[28,29,30].every(lessonDone)],
+["home","Ақылды үй инженері","28-сабақтың жобасын аяқта",()=>lessonDone(28)],
+["final","Қорытынды жоба авторы","Қорытынды жобаны қорға",()=>[31,32,33,34].every(lessonDone)]];
 V.achievements=()=>{const x=xpTotal(),lv=level(x);return `<h1>Жетістіктер</h1>
 <div class="card" style="margin-bottom:20px"><h3>Деңгей: ${esc(lv.name)} <span class="mut sm">(${lv.en})</span></h3><div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px">${LEVELS.map((l,i)=>`<div><div class="bar"><i style="width:${i<lv.i?100:i===lv.i?(lv.next?Math.min(100,(x-l[0])/(lv.next-l[0])*100):100):0}%"></i></div><span class="sm ${i===lv.i?"":"mut"}" style="font-size:12px">${esc(l[1])}<br>${l[0]} XP</span></div>`).join("")}</div><p class="sm mut" style="margin-top:10px">Жалпы: ${x} XP. Рейтинг пен басқа оқушылармен салыстыру жоқ — тек өз прогресің.</p></div>
 <div class="grid">${ACH.map(a=>{const got=a[3]&&a[3]();return `<div class="card" style="${got?"border-color:var(--tq)":"opacity:"+(a[3]?".85":".6")}"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="${got?"#00979D":"none"}" stroke="${got?"#00979D":"currentColor"}" stroke-width="2" stroke-dasharray="${got?"0":"4 4"}"/><path d="M14 23l6 6 11-13" stroke="${got?"#fff":"currentColor"}" stroke-width="3" fill="none" opacity="${got?1:.3}"/></svg><h3 style="margin-top:8px">${esc(a[1])}</h3><p class="sm mut" style="margin:0">${esc(a[2])}</p>${got?'<span class="tag ok" style="margin-top:8px">Алынды</span>':a[3]?"":'<span class="tag wip" style="margin-top:8px">Кейінгі кезеңде</span>'}</div>`}).join("")}</div>
-<div class="card" style="margin-top:16px"><h3>Курсты аяқтау сертификаты</h3><p class="mut">34 сабақтың барлығы аяқталғанда ашылады. Қазір: ${doneCount()} / 34.</p></div>`};
+<div class="card" style="margin-top:16px"><h3>Курсты аяқтау сертификаты</h3><p class="mut">34 сабақтың барлығы аяқталғанда ашылады. Қазір: ${doneCount()} / 34.</p>${doneCount()===34?'<a class="btn p" style="display:inline-flex;align-items:center;text-decoration:none" href="#cert">Сертификатты ашу</a>':""}</div>`};
+V.cert=()=>doneCount()<34?`<h1>Сертификат</h1><p>34 сабақтың барлығы аяқталғанда ашылады. Қазір: ${doneCount()} / 34.</p>`:`<h1 class="noprint">Сертификат</h1><div class="cert notr"><p>Arduino SmartLab · 34 сағат · 8 модуль</p><h2>Курсты аяқтау сертификаты</h2><p class="nm">${esc(S.name||"Атың «Жеке кабинетте» жазылмаған")}</p><p>«Arduino SmartLab» оқу курсының барлық 34 сабағын аяқтады.</p><p>${S.quiz.final?`Қорытынды тест: <b>${S.quiz.final.best} / ${S.quiz.final.max}</b> · `:""}${xpTotal()} XP${S.proj?.title?` · Жоба: <b>${esc(S.proj.title)}</b>`:""}</p><p class="sm">${new Date(Math.max(...Object.values(S.xp).map(x=>x.t))).toLocaleDateString("kk-KZ")} · Оқу платформасы берген, ресми білім құжаты емес.</p></div><div class="tb noprint" style="margin-top:14px"><button class="btn p" id="prC">Басып шығару / PDF</button></div>`;
+AFTER.cert=()=>{const b=$("#prC");if(b)b.onclick=()=>window.print()};
 
-V.portfolio=()=>{const r=S.refl;const LN=Object.keys(S.refl).filter(k=>/^l\d+$/.test(k)).sort((a,b)=>a.slice(1)-b.slice(1));const any=r.r1||r.r2||r.r3||r.task||r.extra||S.sk.length||LN.length||(S.projects||[]).length;return `<h1>Менің портфолиом</h1><p class="mut">Сенің өз жұмыстарың: жауаптар, рефлексиялар, скетчтер.</p>
+V.portfolio=()=>{const r=S.refl;const LN=Object.keys(S.refl).filter(k=>/^l\d+$/.test(k)).sort((a,b)=>a.slice(1)-b.slice(1));const any=r.r1||r.r2||r.r3||r.task||r.extra||S.sk.length||LN.length||(S.projects||[]).length||S.proj?.title;return `<h1>Менің портфолиом</h1><p class="mut">Сенің өз жұмыстарың: жауаптар, рефлексиялар, скетчтер.</p>
 ${any?`${r.task?`<div class="card" style="margin-bottom:14px"><h3>1-сабақ: өзіндік тапсырма</h3><p class="notr" style="white-space:pre-wrap">${esc(r.task)}</p></div>`:""}${r.extra?`<div class="card" style="margin-bottom:14px"><h3>1-сабақ: қосымша тапсырма</h3><p class="notr" style="white-space:pre-wrap">${esc(r.extra)}</p></div>`:""}${r.r1||r.r2||r.r3?`<div class="card" style="margin-bottom:14px"><h3>1-сабақ: рефлексия</h3><p><b>Не білдім:</b> <span class="notr">${esc(r.r1)}</span></p><p><b>Не қиын болды:</b> <span class="notr">${esc(r.r2)}</span></p><p><b>Шешкім келетін мәселе:</b> <span class="notr">${esc(r.r3)}</span></p>${r.self!=null?`<p class="sm mut">Өзіндік бағалау: ${["Толық түсіндім","Жартылай түсіндім","Көмек керек"][r.self]}</p>`:""}</div>`:""}${LN.map(k=>{const x=S.refl[k],n=k.slice(1);if(!(x.task||x.extra||x.r1||x.tk))return "";return `<div class="card" style="margin-bottom:14px"><h3>${n}-сабақ. ${esc(LESSONS[n-1].t)}</h3>${x.task?`<p><b>Өзіндік тапсырма:</b></p><p class="notr" style="white-space:pre-wrap">${esc(x.task)}</p>`:""}${x.extra?`<p><b>Қосымша тапсырма:</b></p><p class="notr" style="white-space:pre-wrap">${esc(x.extra)}</p>`:""}${x.tk?`<p><b>Tinkercad:</b> <a href="${esc(x.tk)}" target="_blank" rel="noopener">${esc(x.tk)}</a></p>`:""}${x.r1?`<p class="sm"><b>Рефлексия:</b> <span class="notr">${esc(x.r1)} · ${esc(x.r2)} · ${esc(x.r3)}</span></p>`:""}</div>`}).join("")}
+${S.proj?.title?`<div class="card" style="margin-bottom:14px"><h3>Қорытынды жоба</h3><p class="notr"><b>${esc(S.proj.title)}</b></p>${[["problem","Мәселе"],["rule","Алгоритм"],["crit","Табыс критерийі"]].map(([k,t])=>S.proj[k]?`<p class="sm"><b>${t}:</b> <span class="notr">${esc(S.proj[k])}</span></p>`:"").join("")}${Object.values(S.proj.pins||{}).some(Boolean)?`<p class="sm"><b>Пиндер:</b> <span class="notr">${Object.entries(S.proj.pins).filter(x=>x[1]).map(([k,v])=>{const [t,a]=k.split(".");return esc((PIN_IN[t]||PIN_OUT[t]||t)+" "+a+" → "+v)}).join("; ")}</span></p>`:""}${(S.proj.tests||[]).some(t=>t.res)?`<p class="sm"><b>Сынақтар:</b> ${S.proj.tests.filter(t=>t.res).length}, өткені ${S.proj.tests.filter(t=>t.res==="ok").length}</p>`:""}${S.proj.pitch?`<details><summary>Қорғау мәтіні</summary><p class="notr" style="white-space:pre-wrap">${esc(projText())}</p></details>`:""}</div>`:""}
 ${(S.projects||[]).length?`<div class="card" style="margin-bottom:14px"><h3>Зертхана жобалары (${S.projects.length})</h3><ul class="clean">${S.projects.map(p=>`<li><b class="notr">${esc(p.name)}</b> · ${p.circ.parts.length} компонент, ${p.circ.wires.length} сым · <span class="sm mut">${fmtD(p.t)}</span></li>`).join("")}</ul></div>`:""}
 ${S.sk.length?`<div class="card"><h3>Скетчтер (${S.sk.length})</h3>${S.sk.map(s=>`<details style="margin-bottom:8px"><summary><span class="notr">${esc(s.name)}</span> · <span class="sm mut">${fmtD(s.t)}</span></summary><pre class="notr" style="font-size:13px">${hl(s.code)}</pre></details>`).join("")}</div>`:""}
 <div class="tb" style="margin-top:14px"><button class="btn" id="cpPf">Портфолионы мәтін ретінде көшіру</button><span class="sm mut" id="pfmsg"></span></div>`:`<div class="empty">Портфолио әзірге бос. 1-сабақтағы өзіндік тапсырма мен рефлексияны сақтағанда және скетчтерді сақтағанда, олар осында жиналады.</div>`}`};
-AFTER.portfolio=()=>{const b=$("#cpPf");if(b)b.onclick=async()=>{const r=S.refl;const t=`Arduino SmartLab — портфолио${S.name?" ("+S.name+")":""}\n\n1-сабақ\nӨзіндік тапсырма:\n${r.task||"-"}\n\nҚосымша тапсырма:\n${r.extra||"-"}\n\nРефлексия:\n${r.r1||"-"}\n${r.r2||"-"}\n${r.r3||"-"}\n\n`+Object.keys(S.refl).filter(k=>/^l\d+$/.test(k)).map(k=>{const x=S.refl[k];return `${k.slice(1)}-сабақ\nӨзіндік тапсырма: ${x.task||"-"}\nҚосымша: ${x.extra||"-"}\nTinkercad: ${x.tk||"-"}\nРефлексия: ${x.r1||"-"} / ${x.r2||"-"} / ${x.r3||"-"}\n\n`}).join("")+S.sk.map(s=>`// ${s.name}\n${s.code}`).join("\n\n");try{await navigator.clipboard.writeText(t);$("#pfmsg").textContent="Көшірілді."}catch(e){$("#pfmsg").textContent="Көшіру рұқсат етілмеді."}}};
+AFTER.portfolio=()=>{const b=$("#cpPf");if(b)b.onclick=async()=>{const r=S.refl;const t=`Arduino SmartLab — портфолио${S.name?" ("+S.name+")":""}\n\n1-сабақ\nӨзіндік тапсырма:\n${r.task||"-"}\n\nҚосымша тапсырма:\n${r.extra||"-"}\n\nРефлексия:\n${r.r1||"-"}\n${r.r2||"-"}\n${r.r3||"-"}\n\n`+Object.keys(S.refl).filter(k=>/^l\d+$/.test(k)).map(k=>{const x=S.refl[k];return `${k.slice(1)}-сабақ\nӨзіндік тапсырма: ${x.task||"-"}\nҚосымша: ${x.extra||"-"}\nTinkercad: ${x.tk||"-"}\nРефлексия: ${x.r1||"-"} / ${x.r2||"-"} / ${x.r3||"-"}\n\n`}).join("")+(S.proj?.title?projText()+"\n\n":"")+S.sk.map(s=>`// ${s.name}\n${s.code}`).join("\n\n");try{await navigator.clipboard.writeText(t);$("#pfmsg").textContent="Көшірілді."}catch(e){$("#pfmsg").textContent="Көшіру рұқсат етілмеді."}}};
 
 V.analytics=()=>{
   const items=Object.values(S.xp);const byDay={};items.forEach(i=>{const d=new Date(i.t);const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;byDay[k]=(byDay[k]||0)+i.p});
@@ -1603,18 +2126,18 @@ V.teacher=()=>`<h1>Мұғалім кабинеті</h1>
 <div class="card" style="margin-top:16px"><h3>5-кезеңде жоспарланған деректер құрылымы</h3><p class="sm">Кестелер: users, profiles, classes, enrollments, modules, lessons, lesson_content, activities, quiz_questions, quiz_attempts, lesson_progress, xp_transactions, achievements, projects, project_submissions, teacher_feedback, assessment_results.</p><p class="sm"><b>Қолжетімділік ережелері (RLS):</b> оқушы тек өз жазбаларын оқиды және жазады; мұғалім тек enrollments арқылы өзіне бекітілген сыныптардың жазбаларын оқиды; сабақ мазмұнын тек мұғалім рөлі өзгертеді.</p><p class="sm"><b>Мұғалім функциялары:</b> сынып пен оқушыларды басқару, сабақ мазмұнын кодсыз өңдеу, тапсырма беру, тест нәтижелері, модуль аналитикасы, жоба тапсырмалары, кері байланыс, есепті экспорттау.</p></div></div>`;
 function parseReports(t){const out=[];let d=0,st=-1,inS=false,esc2=false;for(let i=0;i<t.length;i++){const ch=t[i];if(inS){if(esc2)esc2=false;else if(ch==="\\")esc2=true;else if(ch==='"')inS=false;continue}if(ch==='"'){inS=true;continue}if(ch==="{"){if(d===0)st=i;d++}else if(ch==="}"){d--;if(d===0&&st>=0){try{const o=JSON.parse(t.slice(st,i+1));if(o&&o.platform==="Arduino SmartLab")out.push(o)}catch(e){}st=-1}}}return out}
 function clsRows(rs){return rs.map(r=>{const q=Object.entries(r.quizzes||{}).filter(([k])=>/^l\d+-quiz$/.test(k));const avg=q.length?q.reduce((a,[,v])=>a+v.best/(v.max||5),0)/q.length:null;const m=Object.entries(r.quizzes||{}).filter(([k])=>/^mod\d+$/.test(k)).map(([k,v])=>k.slice(3)+": "+v.best+"/"+v.max).join("; ");
-  return {name:String(r.student||"—").slice(0,40),xp:+r.xp||0,les:+r.lessonsDone||0,avg:avg==null?"—":Math.round(avg*100)+"%",mod:m||"—",diag:r.diagnostic?r.diagnostic.sc+"/6":"—",tk:Object.keys(r.tinkercad||{}).length,ch:Object.keys(r.challenges||{}).length,gen:String(r.generated||"").slice(0,20)}})}
+  return {name:String(r.student||"—").slice(0,40),xp:+r.xp||0,les:+r.lessonsDone||0,avg:avg==null?"—":Math.round(avg*100)+"%",mod:m||"—",diag:r.diagnostic?r.diagnostic.sc+"/6":"—",fin:r.quizzes?.final?r.quizzes.final.best+"/"+r.quizzes.final.max:"—",prj:String(r.finalProject?.title||"—").slice(0,60),tk:Object.keys(r.tinkercad||{}).length,ch:Object.keys(r.challenges||{}).length,gen:String(r.generated||"").slice(0,20)}})}
 AFTER.teacher=()=>{let rows=[];$("#clsGo").onclick=()=>{const rs=parseReports($("#clsIn").value);rows=clsRows(rs);$("#clsMsg").textContent=rs.length?`${rs.length} есеп оқылды.`:"Жарамды SmartLab есебі табылмады.";$("#clsCsv").disabled=!rows.length;
-    $("#clsOut").innerHTML=rows.length?`<table class="stack" style="margin-top:10px"><thead><tr><th>Оқушы</th><th>XP</th><th>Сабақ</th><th>Тест орташа</th><th>Модуль тесттері</th><th>Диагностика</th><th>Тапсырма</th><th>Tinkercad</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="notr">${esc(r.name)}</td><td>${r.xp}</td><td>${r.les}/34</td><td>${r.avg}</td><td>${esc(r.mod)}</td><td>${r.diag}</td><td>${r.ch}/4</td><td>${r.tk}</td></tr>`).join("")}</tbody></table>`:""};
-  $("#clsCsv").onclick=async()=>{const h="Оқушы;XP;Сабақ;Тест орташа;Модуль тесттері;Диагностика;Тапсырма;Tinkercad сілтемесі;Есеп күні";const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const t=[h,...rows.map(r=>[r.name,r.xp,r.les,r.avg,r.mod,r.diag,r.ch,r.tk,r.gen].map(q).join(";"))].join("\n");try{await navigator.clipboard.writeText(t);$("#clsMsg").textContent="CSV көшірілді (Excel-ге қоюға болады)."}catch(e){$("#clsOut").insertAdjacentHTML("beforeend",`<pre style="font-size:12px">${esc(t)}</pre>`)}};
-  $("#exp").onclick=async()=>{const rep={platform:"Arduino SmartLab",generated:new Date().toLocaleString(),student:S.name||null,xp:xpTotal(),lessonsDone:doneCount(),quizzes:S.quiz,activities:S.act,challenges:S.ch,diagnostic:S.diag,reflection:S.refl,tinkercad:Object.fromEntries(Object.entries(S.refl).filter(([k,v])=>v&&v.tk).map(([k,v])=>[k,v.tk])),labProjects:(S.projects||[]).map(p=>({name:p.name,parts:p.circ.parts.length,wires:p.circ.wires.length,t:p.t}))};const t=JSON.stringify(rep,null,2);const v=$("#expv");v.hidden=false;v.textContent=t;try{await navigator.clipboard.writeText(t);$("#expmsg").textContent="Есеп көшірілді."}catch(e){$("#expmsg").textContent="Көшіру рұқсат етілмеді: төмендегі мәтінді белгілеп көшір."}}};
+    $("#clsOut").innerHTML=rows.length?`<table class="stack" style="margin-top:10px"><thead><tr><th>Оқушы</th><th>XP</th><th>Сабақ</th><th>Тест орташа</th><th>Модуль тесттері</th><th>Диагностика</th><th>Қорытынды тест</th><th>Жоба</th><th>Тапсырма</th><th>Tinkercad</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="notr">${esc(r.name)}</td><td>${r.xp}</td><td>${r.les}/34</td><td>${r.avg}</td><td>${esc(r.mod)}</td><td>${esc(r.diag)}</td><td>${esc(r.fin)}</td><td class="notr">${esc(r.prj)}</td><td>${r.ch}/4</td><td>${r.tk}</td></tr>`).join("")}</tbody></table>`:""};
+  $("#clsCsv").onclick=async()=>{const h="Оқушы;XP;Сабақ;Тест орташа;Модуль тесттері;Диагностика;Қорытынды тест;Жоба;Тапсырма;Tinkercad сілтемесі;Есеп күні";const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const t=[h,...rows.map(r=>[r.name,r.xp,r.les,r.avg,r.mod,r.diag,r.fin,r.prj,r.ch,r.tk,r.gen].map(q).join(";"))].join("\n");try{await navigator.clipboard.writeText(t);$("#clsMsg").textContent="CSV көшірілді (Excel-ге қоюға болады)."}catch(e){$("#clsOut").insertAdjacentHTML("beforeend",`<pre style="font-size:12px">${esc(t)}</pre>`)}};
+  $("#exp").onclick=async()=>{const rep={platform:"Arduino SmartLab",generated:new Date().toLocaleString(),student:S.name||null,xp:xpTotal(),lessonsDone:doneCount(),quizzes:S.quiz,activities:S.act,challenges:S.ch,diagnostic:S.diag,finalProject:S.proj?.title?{title:S.proj.title,problem:S.proj.problem,tests:(S.proj.tests||[]).filter(t=>t.res).length,selfScore:Object.values(S.proj.rub||{}).reduce((a,b)=>a+ +b,0)}:null,reflection:S.refl,tinkercad:Object.fromEntries(Object.entries(S.refl).filter(([k,v])=>v&&v.tk).map(([k,v])=>[k,v.tk])),labProjects:(S.projects||[]).map(p=>({name:p.name,parts:p.circ.parts.length,wires:p.circ.wires.length,t:p.t}))};const t=JSON.stringify(rep,null,2);const v=$("#expv");v.hidden=false;v.textContent=t;try{await navigator.clipboard.writeText(t);$("#expmsg").textContent="Есеп көшірілді."}catch(e){$("#expmsg").textContent="Көшіру рұқсат етілмеді: төмендегі мәтінді белгілеп көшір."}}};
 
 V.profile=()=>{const x=xpTotal(),lv=level(x);return `<h1>Жеке кабинет</h1><div class="two"><div class="card"><label for="nm"><b>Атың</b></label><p class="sm mut">Тек осы браузерде сақталады, ешқайда жіберілмейді.</p><div class="tb"><input class="in" id="nm" value="${esc(S.name)}" maxlength="40" autocomplete="off"><button class="btn p" id="nmS">Сақтау</button></div><p class="sm" id="nmmsg" aria-live="polite"></p></div>
 <div class="card kpi"><span>Деңгей</span><b>${esc(lv.name)}</b><span>${x} XP · ${doneCount()} / 34 сабақ · ${ACH.filter(a=>a[3]&&a[3]()).length} жетістік</span></div></div>
 <div class="card" style="margin-top:16px"><h3>Деректер туралы</h3><p class="sm">Барлық прогресс (XP, жауаптар, рефлексия, скетчтер) тек осы браузердің жергілікті жадында сақталады. Басқа құрылғыда немесе басқа браузерде көрінбейді, браузер деректерін тазалағанда жойылады.</p></div>`};
 AFTER.profile=()=>{$("#nmS").onclick=()=>{S.name=$("#nm").value.trim().slice(0,40);save();$("#nmmsg").textContent="Сақталды."}};
 
-V.prefs=()=>`<h1>Баптаулар</h1><div class="two"><div class="card"><h3>Интерфейс тілі</h3><p class="sm mut">Бүкіл интерфейсті және 1–14-сабақтардың мазмұнын ағылшын не орыс тіліне ауыстырады. Аударма сөздіктері content/i18n-en.js және content/i18n-ru.js файлдарында; сөздікте жоқ мәтін қазақша қалады.</p><select class="in" id="lang"><option value="kk">Қазақша</option><option value="en">English</option><option value="ru">Русский</option></select>
+V.prefs=()=>`<h1>Баптаулар</h1><div class="two"><div class="card"><h3>Интерфейс тілі</h3><p class="sm mut">Бүкіл интерфейсті және 1–14-сабақтардың мазмұнын ағылшын не орыс тіліне ауыстырады (15–34-сабақтар әзірге тек қазақша). Аударма сөздіктері content/i18n-en.js және content/i18n-ru.js файлдарында; сөздікте жоқ мәтін қазақша қалады.</p><select class="in" id="lang"><option value="kk">Қазақша</option><option value="en">English</option><option value="ru">Русский</option></select>
 <h3 style="margin-top:16px">Тақырып</h3><select class="in" id="theme"><option value="auto">Жүйе бойынша</option><option value="light">Жарық</option><option value="dark">Қараңғы</option></select>
 <h3 style="margin-top:16px">Анимация</h3><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="rm" ${S.rm?"checked":""}> Қозғалысты азайту</label></div>
 <div class="card"><h3>Прогресті тазалау</h3><p class="sm">Барлық XP, жауаптар, рефлексиялар мен скетчтер жойылады. Бұл әрекетті қайтару мүмкін емес.</p><button class="btn" id="rst" style="border-color:var(--rd);color:var(--rd)">Прогресті тазалау</button><div id="rstc" hidden style="margin-top:10px"><p class="sm"><b>Сенімдісің бе?</b></p><button class="btn" id="rstY" style="background:var(--rd);color:#fff;border-color:var(--rd)">Иә, бәрін жою</button> <button class="btn" id="rstN">Жоқ</button></div></div></div>`;
@@ -1629,7 +2152,7 @@ function applyTheme(){const r=document.documentElement;if(S.theme==="auto")r.rem
 /* ---- global delegated actions ---- */
 $("#view").addEventListener("click",e=>{const a=e.target.closest("[data-act]");if(!a)return;const k=a.dataset.act;
   if(k==="openBlink"){S.code=trCode(L1.blink);save();location.hash="#lab"}
-  if(k==="openEx"){S.code=trCode(EX[a.dataset.ex]);save();location.hash="#lab"}
+  if(k==="openEx"){S.code=trCode(EX[a.dataset.ex]);usePreset(a.dataset.pre);save();location.hash="#lab"}
   if(k==="saveTkN"){const n=+a.dataset.n,v=$("#tkN").value.trim();const ok=!v||/^https:\/\/(www\.)?tinkercad\.com\//.test(v);$("#tkmsg").textContent=ok?"Сақталды.":"Сілтеме https://www.tinkercad.com/ деп басталуы керек.";if(ok){RF(n).tk=v;save()}}
   if(k==="saveTaskN"){const n=+a.dataset.n;RF(n).task=$("#taskN").value.trim();save();$("#taskmsg").textContent="Сақталды.";if(RF(n).task.length>=40)award(`l${n}-task`,10,`${n}-сабақ: өзіндік тапсырма`)}
   if(k==="saveExtraN"){const n=+a.dataset.n;RF(n).extra=$("#extraN").value.trim();save();$("#extramsg").textContent="Сақталды.";if(RF(n).extra.length>=30)award(`l${n}-extra`,10,`${n}-сабақ: қосымша тапсырма`)}
