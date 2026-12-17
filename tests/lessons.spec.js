@@ -436,7 +436,7 @@ test("сертификат тек 34 сабақтан кейін ашылады"
   await page.reload();
   await expect(page.locator(".cert .nm")).toHaveText("Тест Оқушы");
   await page.goto(`${APP}#dashboard`);
-  await expect(page.locator("#view")).toContainText("34 / 34");
+  await expect(page.locator("#view")).toContainText("34 шамның бәрі жанды");
   await page.goto(`${APP}#achievements`);
   await expect(page.locator("#view")).toContainText("Қорытынды жоба авторы");
 });

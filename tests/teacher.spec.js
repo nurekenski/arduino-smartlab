@@ -32,7 +32,7 @@ test("оқушының нақты есебі мұғалім кестесіне �
   await open(page, "profile");
   await page.locator("#nm").fill("Тест Оқушы");
   await page.locator("#nmS").click();
-  await page.goto(`${APP}#lesson-3`);
+  await open(page, `lesson-3`);
   await answer(page, "#quizN", LESSONS[3].quiz, right);
   await page.goto(`${APP}#tests`);
   await answer(page, "#modt1", MODTESTS[1], right);

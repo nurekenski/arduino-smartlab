@@ -33,6 +33,9 @@ const expect = base.expect;
 async function open(page, hash = "dashboard") {
   await page.goto(`${APP}#${hash}`);
   await expect(page.locator("#view h1").first()).toBeVisible();
+  // Сабақтың бәрін бір бетте ашамыз («Бәрі бір бетте»); қадамдық көрініс structure.spec.js ішінде тексеріледі
+  const all = page.locator('#allB[aria-pressed="false"]');
+  if (/^lesson-\d+$/.test(hash) && await all.count()) await all.click();
 }
 const state = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) || "{}"), KEY);
 const xpOf = async (page) => Object.values((await state(page)).xp || {}).reduce((a, b) => a + b.p, 0);

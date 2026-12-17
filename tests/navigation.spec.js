@@ -2,20 +2,31 @@ const { test, expect, open, APP, LESSONS } = require("./helpers");
 
 const PAGES = ["dashboard", "course", "lab", "components", "playground", "challenges", "projects", "tests", "achievements", "portfolio", "analytics", "teacher", "profile", "prefs"];
 
-test("14 бет мәзірден ашылады және мазмұны бар", async ({ page }) => {
+const MENU = { dashboard: [], lab: ["lab", "challenges", "playground"], components: ["components", "projects"], portfolio: ["portfolio", "analytics", "tests", "achievements", "profile"], teacher: ["teacher", "course"], prefs: [] };
+test("мәзір: 4 бөлім + мұғалім, баптау; 14 беттің бәрі ашылады", async ({ page }) => {
   await open(page);
-  for (const p of PAGES) {
-    await page.locator(`#nav a[data-r="${p}"]`).click();
-    await expect(page.locator(`#nav a[data-r="${p}"]`)).toHaveAttribute("aria-current", "page");
-    await expect(page.locator("#view h1")).toHaveCount(1);
-    expect((await page.locator("#view").innerText()).length, p).toBeGreaterThan(80);
+  await expect(page.locator("#nav a")).toHaveCount(4);
+  const seen = [];
+  const check = async (p) => { await expect(page.locator("#view h1")).toHaveCount(1); expect((await page.locator("#view").innerText()).length, p).toBeGreaterThan(80); seen.push(p); };
+  for (const [hub, subs] of Object.entries(MENU)) {
+    await page.locator(`[data-g="${hub}"]`).click();
+    await expect(page.locator(`[data-g="${hub}"]`)).toHaveAttribute("aria-current", "page");
+    await expect(page.locator("#sub a")).toHaveCount(subs.length);
+    if (!subs.length) await check(hub);
+    for (const p of subs) {
+      await page.locator(`#sub a[data-r="${p}"]`).click();
+      await expect(page.locator(`#sub a[data-r="${p}"]`)).toHaveAttribute("aria-current", "page");
+      await expect(page.locator(`[data-g="${hub}"]`)).toHaveAttribute("aria-current", "page");
+      await check(p);
+    }
   }
+  expect(seen.sort()).toEqual([...PAGES].sort());
 });
 
 test("34 сабақ беті ашылады: бәрі толық", async ({ page }) => {
   await open(page);
   for (let n = 1; n <= 34; n++) {
-    await page.goto(`${APP}#lesson-${n}`);
+    await open(page, `lesson-${n}`);
     const ready = n === 1 || !!LESSONS[n];
     expect(ready, `${n}-сабақ дайын`).toBe(true);
     await expect(page.locator("#s-quiz"), `${n}-сабақ`).toHaveCount(ready ? 1 : 0);
@@ -31,7 +42,7 @@ test("курс картасында 34 сабақ бар", async ({ page }) => {
 
 test("белгісіз мекенжай басты бетке апарады", async ({ page }) => {
   await open(page, "joq-bet");
-  await expect(page.locator('#nav a[data-r="dashboard"]')).toHaveAttribute("aria-current", "page");
+  await expect(page.locator('#nav a[data-g="dashboard"]')).toHaveAttribute("aria-current", "page");
 });
 
 for (const [lang, word] of [["en", "Settings"], ["ru", "Настройки"]])
@@ -39,8 +50,8 @@ for (const [lang, word] of [["en", "Settings"], ["ru", "Настройки"]])
     await open(page, "prefs");
     await page.locator("#lang").selectOption(lang);
     await expect(page.locator("html")).toHaveAttribute("lang", lang);
-    await expect(page.locator('#nav a[data-r="prefs"]')).toHaveText(word);
-    await page.goto(`${APP}#lesson-5`);
+    await expect(page.locator('#util a[data-g="prefs"]')).toHaveAttribute("title", word);
+    await open(page, "lesson-5");
     await expect(page.locator("#s-quiz")).toBeVisible();
     // Қазақшаға тән әріптер мәтінде қалмауы керек (код үлгілерінен басқа)
     const left = await page.evaluate(() => {
@@ -59,12 +70,10 @@ for (const hash of [...PAGES, "lesson-1", ...Object.keys(LESSONS).map((n) => `le
     expect(over).toBeLessThanOrEqual(0);
   });
 
-test("390 px: мәзір батырмасы ашады, бет таңдалғанда жабылады", async ({ page }) => {
+test("390 px: төменгі мәзір әрқашан көрініп тұрады, бөлімді ашады", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await open(page);
-  await page.locator("#menuBtn").click();
-  await expect(page.locator("#menuBtn")).toHaveAttribute("aria-expanded", "true");
-  await page.locator('#nav a[data-r="course"]').click();
-  await expect(page.locator("#menuBtn")).toHaveAttribute("aria-expanded", "false");
-  await expect(page.locator("a.les").first()).toBeVisible();
+  await open(page, "lesson-5");
+  for (const a of await page.locator("#nav a").all()) await expect(a).toBeInViewport();
+  await page.locator('#nav a[data-g="lab"]').click();
+  await expect(page.locator("#cv")).toBeVisible();
 });
