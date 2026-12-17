@@ -6,10 +6,11 @@ The audit compares the app against the original master prompt plus the later req
 
 ## 1. Test results (actually run)
 
-Command: `npx playwright test` · headless Chromium, `file://` build, 2 workers, 0 retries · 2026-12-17: **175 of 175 passed, 0 page errors.**
+Command: `npx playwright test` · headless Chromium, `file://` build, 2 workers, 0 retries · 2026-12-17: **188 of 188 passed, 0 page errors.** Six deliberate translation defects (missing sentence, wrong number, split sentences, untranslated final test, Russian "если" rejected…) are caught.
 
 | File | What is checked |
 |---|---|
+| `translation.spec.js` | EN/RU: same keys; tags, numbers and placeholders match the Kazakh source; every string of lessons 15–34 and tests is stored as a whole sentence; no Kazakh text on 34 lessons with every answer opened, and on 11 other pages; certificate, project passport, 390 px width. |
 | `navigation.spec.js` | 14 pages, all 34 lesson pages complete, unknown address, EN/RU switch, no horizontal overflow at 390 px on all pages and lessons, mobile menu. |
 | `lessons.spec.js` | Lessons 1–34: activity, quiz and reflection completed through real clicks; wrong answers get feedback; XP once; module tests 1–8; diagnostic and final test; the student project carried through lessons 31–34 into the portfolio; certificate only after 34 lessons. |
 | `lab.spec.js` | LED, button, potentiometer, servo, circuit check, wiring, undo/redo, drag, rotate, delete, export/import. |
@@ -20,7 +21,7 @@ Command: `npx playwright test` · headless Chromium, `file://` build, 2 workers,
 
 **The tests were tested:** 11 deliberate defects per stage were put into a copy of `index.html` one at a time. Stages 2–5: 10 of 11 caught at first (the relay test was too weak); after strengthening it, 11 of 11.
 
-**Not tested automatically:** screen readers, real audio output, Safari/Firefox, touch gestures, printing of the certificate, EN/RU texts other than lesson 5.
+**Not tested automatically:** screen readers, real audio output, Safari/Firefox, touch gestures, printing of the certificate, the linguistic quality of the EN/RU texts (needs a human reader).
 
 **Arduino sketches have NOT been compiled with avr-gcc.** Installing `arduino-cli` was blocked in this environment. To verify, run on your own computer:
 
@@ -66,7 +67,7 @@ arduino-cli compile --fqbn arduino:avr:uno <sketch-folder>
 | Teacher dashboard | No server. Works now: students export a JSON report, the teacher pastes several to get a class table and a CSV copy. Guide for using Tinkercad Classrooms (class code / nicknames). Planned DB schema and access rules are described. |
 | Tinkercad integration | Manual only (Tinkercad has no public classroom API): per-lesson Tinkercad link field (tinkercad.com URLs only), parts list export, teacher workflow. |
 | Data and privacy | localStorage only. Nothing leaves the browser. The name is optional; reports are shared manually by the student. |
-| Languages | Interface and lessons 1–14 in KK/EN/RU (see "Languages" below). |
+| Languages | Interface and all 34 lessons in KK/EN/RU (see "Languages" below). |
 | Accessibility | Keyboard for lessons and activities, focus rings, reduced motion, labels. Lab: arrow keys move parts, R rotates, Delete removes. **Wiring needs a mouse or touch.** |
 | AI tutor | Disabled: no API is configured. |
 | Methodology document, pre/post test, questionnaires, defence slides | **Not yet produced.** |
@@ -83,18 +84,19 @@ arduino-cli compile --fqbn arduino:avr:uno <sketch-folder>
 ## 5. Next tasks (in order)
 
 1. ~~Modules 4–8, module tests, final test~~ — done 2026-12-17. Content was written by the assistant: a teacher should review it before class.
-2. Translate lessons 15–34, module tests 4–8 and the final test into EN/RU (stage 6).
+2. ~~Translate lessons 15–34, module tests 4–8 and the final test into EN/RU (stage 6)~~ — done 2026-12-17; native-speaker review still recommended.
 3. Methodology document with verifiable references, questionnaires, defence presentation (stage 7).
 4. Compile all sketches with `arduino-cli` and try key lessons on real hardware.
 5. Tinkercad lesson 26; keyboard wiring; Supabase backend.
 
 
-## Languages (EN / RU) — added
-- The whole interface and the content of lessons 1–14 (theory, interactive tasks, quizzes, module tests 1–3, lab messages, code comments and Serial strings in examples) are available in English and Russian; Kazakh stays the default.
-- Approach: dictionaries `content/i18n-en.js` and `content/i18n-ru.js` (2,929 entries each), keyed by the exact Kazakh source text and applied at runtime. Code is translated only in comments and string literals; identifiers and logic are not changed. User-entered text (names, portfolio answers, sketches) is never translated.
-- Tests actually run: automated sweep of all 48 views in EN and RU (answers revealed) — no Kazakh text left except intentional items (the class letter 'Ә', the song title «Менің Қазақстаным», the language name in the selector). Kazakh functional suite re-run: 43/43 passed, 0 page errors.
-- Limitation: translations were written by the assistant and have not been reviewed by native EN/RU teachers; a review before classroom use is recommended. Lessons 15–34, module tests 4–8, the final test and the newer component library entries are Kazakh only and stay untranslated as a whole in EN/RU.
-
+## Languages (EN / RU)
+- The whole interface, all 34 lessons, interactive tasks, module tests, the final test, the component library, lab messages and the certificate are available in English and Russian; Kazakh stays the default.
+- Approach: `content/i18n-en.js` and `content/i18n-ru.js`, keyed by the exact Kazakh source. `SL_I18N` holds words and short phrases; `SL_I18N_FULL` (about 3,000 entries per language) holds whole sentences with their `<b>`/`<code>` tags, so a sentence is never assembled from fragments. In its keys `{0}` is a number and `{*}` a part translated separately (feedback with changing values).
+- 39 paragraphs of lessons 1–14 that used to be assembled from fragments were rewritten as whole sentences. Terms are uniform: «серводвигатель», «шаговый двигатель», "analog".
+- Code is translated only in comments and string literals. User-entered text is never translated. Intentionally Kazakh: the letter 'Ә', the song title «Менің Қазақстаным», and the Latin-letter LCD/Serial words such as «TOLDY» (explained in brackets).
+- When Kazakh text is changed, its EN/RU entry must be changed too; `translation.spec.js` reports what is missing.
+- Limitation: the translations were written by the assistant and have not been reviewed by native EN/RU teachers; a review before classroom use is recommended.
 
 ## Tinkercad lessons — added
 - 33 of 34 lessons were built in the owner's Tinkercad account, numbered, in the collection «Arduino SmartLab – 7-сынып (34 сабақ)». Links, status and notes: [tinkercad/README.md](tinkercad/README.md); code: `tinkercad/sketches/`.

@@ -58,4 +58,4 @@ No license file is included: choose one (for example MIT or CC BY 4.0) before pu
 
 
 ## Languages
-Kazakh (default), English and Russian — switch in Settings. Dictionaries: `content/i18n-en.js`, `content/i18n-ru.js`.
+Kazakh (default), English and Russian, for the interface and all 34 lessons — switch in Settings. Dictionaries: `content/i18n-en.js`, `content/i18n-ru.js`.

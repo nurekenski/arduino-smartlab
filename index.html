@@ -137,7 +137,7 @@ main.wide{max-width:none}
 .hsw svg{width:100%;height:auto}.hs{fill:rgba(245,158,11,.0);stroke:rgba(245,158,11,.0);stroke-width:2;cursor:pointer}.hs:hover,.hs:focus{fill:rgba(245,158,11,.25);stroke:#F59E0B;outline:none}
 .ide{background:#0F172A;border-radius:10px;overflow:hidden;color:#E2E8F0}.idebar{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#1E293B}.ib{min-width:44px;min-height:40px;border-radius:50%;border:0;background:#00979D;color:#fff;font-weight:700}.idebar select{min-height:40px;background:#0F172A;color:#E2E8F0;border-color:#334155;font-size:14px}
 .idecode{margin:0;padding:12px;font-size:13px;color:#E2E8F0;background:#0B1220}.idelog{font:12px/1.5 "JetBrains Mono",monospace;padding:10px;min-height:70px;background:#000;border-top:1px solid #1E293B}
-ol.ord{padding-left:28px;margin:0 0 10px}ol.ord li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:4px 8px;margin-bottom:4px;border:1px solid var(--ln);border-radius:8px;background:var(--sf);cursor:grab}ol.ord li.r{border-color:var(--gr)}ol.ord li.w{border-color:var(--rd)}ol.ord li span{display:flex;gap:4px;flex:none}
+ol.ord{padding-left:28px;margin:0 0 10px}ol.ord li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;padding:4px 8px;margin-bottom:4px;border:1px solid var(--ln);border-radius:8px;background:var(--sf);cursor:grab}ol.ord li.r{border-color:var(--gr)}ol.ord li.w{border-color:var(--rd)}ol.ord li span{display:flex;gap:4px;flex:none}
 .pinrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.pinc{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
 .anim .cell{width:40px;height:32px;border-radius:6px;border:1px solid var(--ln)}.anim tr.cur td{background:color-mix(in srgb,var(--tq) 12%,transparent)}
 .keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.key{display:flex;flex-direction:column;align-items:center;min-height:64px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);font-size:12px}.key b{font-size:15px}
@@ -874,13 +874,13 @@ const reqList=r=>`<ul class="clean req">${r.map(x=>`<li class="${x[1]?"ok":""}">
 const ln=v=>(v||"").trim().length;
 IA.idea=(el,n)=>{
   const p=PJ();p.ins=p.ins||[];p.outs=p.outs||[];
-  const req=()=>[["Атауы мен пайдаланушысы",ln(p.title)>=3&&ln(p.who)>=3],["Мәселе (кемінде 20 таңба) және себебі",ln(p.problem)>=20&&ln(p.cause)>=10],["Кемінде бір сенсор және бір шығыс",p.ins.length>0&&p.outs.length>0],["Алгоритмде «егер» мен «онда» бар",/егер/i.test(p.rule||"")&&/онда/i.test(p.rule||"")],["Критерийде сан бар",ln(p.crit)>=15&&/\d/.test(p.crit||"")]];
+  const req=()=>[["Атауы мен пайдаланушысы",ln(p.title)>=3&&ln(p.who)>=3],["Мәселе (кемінде 20 таңба) және себебі",ln(p.problem)>=20&&ln(p.cause)>=10],["Кемінде бір сенсор және бір шығыс",p.ins.length>0&&p.outs.length>0],["Алгоритмде «егер» мен «онда» бар",/(егер|если|\bif\b)/i.test(p.rule||"")&&/(онда|(^|[^а-яё])то([^а-яё]|$)|\bthen\b)/i.test(p.rule||"")],["Критерийде сан бар",ln(p.crit)>=15&&/\d/.test(p.crit||"")]];
   const box=(o,k)=>`<div style="display:flex;flex-wrap:wrap;gap:6px 14px">${Object.entries(o).map(([id,t])=>`<label class="sm" style="display:inline-flex;gap:6px;align-items:center;min-height:36px"><input type="checkbox" data-c="${k}" value="${id}" ${p[k].includes(id)?"checked":""}> ${t}</label>`).join("")}</div>`;
   const draw=()=>{el.innerHTML=`<div class="two"><div class="card"><h3>Жоба паспорты</h3><label class="sm">Үлгіден бастау (қаласаң): <select class="in sm2" id="idS"><option value="">өз идеям</option>${PROJECTS.slice(0,9).map((x,i)=>`<option value="${i}">${esc(x[0])}</option>`).join("")}</select></label>
     ${fld("title","Жобаның атауы","Мысалы: Ақылды дәліз шамы",p.title)}${fld("who","Кімге керек?","Кезекші мұғалім, әжем, сынып…",p.who)}${fld("problem","Мәселе: кім, қайда, қандай қиындық көреді?","",p.problem,1)}${fld("cause","Өйткені…","Мәселенің себебі",p.cause)}</div>
     <div class="card"><b class="sm">Кіріс (сенсорлар)</b>${box(PIN_IN,"ins")}<b class="sm" style="display:block;margin-top:10px">Шығыс (орындаушылар)</b>${box(PIN_OUT,"outs")}${fld("rule","Алгоритм","Егер … болса, онда …",p.rule,1)}${fld("crit","Табыс критерийі (санмен)","10 сынақтың 9-ында 2 секунд ішінде…",p.crit,1)}<button class="btn p" data-chk style="margin-top:10px">Паспортты тексеру</button><div id="idR" aria-live="polite" style="margin-top:8px"></div></div></div>`};
   el.oninput=e=>{const k=e.target.dataset.f;if(k){p[k]=e.target.value;save()}};
-  el.onchange=e=>{const c=e.target.closest("[data-c]");if(c){const k=c.dataset.c;p[k]=p[k].filter(x=>x!==c.value);if(c.checked)p[k].push(c.value);save()}if(e.target.id==="idS"&&e.target.value!==""){const x=PROJECTS[+e.target.value];if(!ln(p.title))p.title=x[0];if(!ln(p.problem))p.problem=x[1];save();draw()}};
+  el.onchange=e=>{const c=e.target.closest("[data-c]");if(c){const k=c.dataset.c;p[k]=p[k].filter(x=>x!==c.value);if(c.checked)p[k].push(c.value);save()}if(e.target.id==="idS"&&e.target.value!==""){const x=PROJECTS[+e.target.value];if(!ln(p.title))p.title=trText(x[0]);if(!ln(p.problem))p.problem=trText(x[1]);save();draw()}};
   el.onclick=e=>{if(!e.target.closest("[data-chk]"))return;const r=req(),ok=r.every(x=>x[1]);$("#idR").innerHTML=reqList(r)+(ok?okb("<b>Паспорт толық.</b> Келесі сабақта осы бөлшектерге пин таңдайсың."):bad("<b>Белгіленбеген тармақтарды толтыр.</b>"));if(ok)iaDone(n,"жоба паспорты")};
   draw();
 };
@@ -909,10 +909,10 @@ IA.testlog=(el,n)=>{
   draw();
 };
 const DEF_PARTS=[["d1","1. Мәселе және кімге керек"],["d2","2. Шешім (бір-екі сөйлем)"],["d3","3. Қалай жұмыс істейді: кіріс → өңдеу → шығыс"],["d4","4. Сынақ нәтижесі (санмен)"],["d5","5. Қиындығы және келесі қадам"]],RUB=["Мәселе анық айтылды","Құрылғы жұмыс істейді","Код пен схеманы түсіндіре аламын","Нәтижені дерекпен дәлелдедім","Уақытқа сыйды, анық сөйледім"];
-const projText=()=>{const p=S.proj||{},d=p.pitch||{};return `${p.title||"Қорытынды жоба"}${S.name?" — "+S.name:""}\n\n`+DEF_PARTS.map(([k,t])=>t+"\n"+(d[k]||"-")).join("\n\n")};
+const projText=()=>{const p=S.proj||{},d=p.pitch||{};return `${p.title||trText("Қорытынды жоба")}${S.name?" — "+S.name:""}\n\n`+DEF_PARTS.map(([k,t])=>trText(t)+"\n"+(d[k]||"-")).join("\n\n")};
 IA.defence=(el,n)=>{
-  const p=PJ(),d=p.pitch=p.pitch||{},rb=p.rub=p.rub||{};const nm=a=>(a||[]).map(x=>PIN_IN[x]||PIN_OUT[x]).join(", "),T=(p.tests||[]).filter(t=>t.res);
-  if(d.d1==null&&ln(p.problem))d.d1=`${p.problem}${p.cause?" Себебі: "+p.cause:""}${p.who?" Бұл керек: "+p.who+".":""}`;if(d.d2==null&&ln(p.title))d.d2=p.title+(p.crit?". Мақсаты: "+p.crit:"");if(d.d3==null&&(p.ins||[]).length)d.d3=`Кіріс: ${nm(p.ins)}. Өңдеу: ${p.rule||"…"} Шығыс: ${nm(p.outs)}.`;if(d.d4==null&&T.length)d.d4=`${T.length} сынақ жасадым, ${T.filter(t=>t.res==="ok").length} өтті.`;if(d.d5==null&&ln(p.fix))d.d5=p.fix;
+  const p=PJ(),d=p.pitch=p.pitch||{},rb=p.rub=p.rub||{};const w=trText,nm=a=>(a||[]).map(x=>w(PIN_IN[x]||PIN_OUT[x])).join(", "),T=(p.tests||[]).filter(t=>t.res);
+  if(d.d1==null&&ln(p.problem))d.d1=`${p.problem}${p.cause?` ${w("Себебі:")} ${p.cause}`:""}${p.who?` ${w("Бұл керек:")} ${p.who}.`:""}`;if(d.d2==null&&ln(p.title))d.d2=p.title+(p.crit?`. ${w("Мақсаты:")} ${p.crit}`:"");if(d.d3==null&&(p.ins||[]).length)d.d3=`${w("Кіріс:")} ${nm(p.ins)}. ${w("Өңдеу:")} ${p.rule||"…"} ${w("Шығыс:")} ${nm(p.outs)}.`;if(d.d4==null&&T.length)d.d4=w(`${T.length} сынақ жасадым, ${T.filter(t=>t.res==="ok").length} өтті.`);if(d.d5==null&&ln(p.fix))d.d5=p.fix;
   let t0=0,used=false,tm;
   el.innerHTML=`<div class="two"><div class="card"><h3>Қорғау сөзі</h3><p class="sm mut">Паспорт пен журналдан бастапқы мәтін алынды (толтырылған болса). Өз сөзіңмен жөнде.</p>${DEF_PARTS.map(([k,t])=>fld(k,t,"",d[k],1)).join("")}</div>
   <div class="card"><h3>Жаттығу таймері</h3><p><b id="dfT" class="notr" style="font-size:30px">0:00</b> <span class="sm mut">мақсат: 3–5 минут</span></p><button class="btn" data-tm>Бастау</button>
@@ -965,14 +965,22 @@ function afterLessonN(n){
 
 
 /* ============ i18n: Kazakh source → English / Russian dictionaries ============ */
-const TR={dict:null,map:null,re:null,done:new WeakMap(),attr:new WeakMap(),loading:{}};
+const TR={dict:null,map:null,re:null,pats:[],done:new WeakMap(),attr:new WeakMap(),loading:{}};
 const CYR=/[А-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі]/;
 const escRe=x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+const nrm=x=>x.replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();
+const decP=x=>S.lang==="en"?x.replace(/(\d),(?=\d)/g,"$1."):x;
 function loadLang(lang,cb){
   if(lang==="kk"){TR.dict=null;TR.re=null;cb&&cb();return}
   const ready=()=>{const d=(window.SL_I18N||{})[lang];if(!d){TR.dict=null;cb&&cb();return}
-    TR.dict=d;TR.map=new Map(Object.entries(d));const keys=[...TR.map.keys()].filter(k=>k.length>=2).sort((a,b)=>b.length-a.length);
-    TR.re=new RegExp("(?<![\\p{L}])(?:"+keys.map(escRe).join("|")+")(?![\\p{L}])","gu");cb&&cb()};
+    TR.dict=d;TR.map=new Map();TR.pats=[];const ex=(window.SL_I18N_FULL||{})[lang]||{},keys=[];
+    for(const [k,v] of Object.entries(d)){TR.map.set(nrm(k),v);if(k.length>=2)keys.push(k)}
+    // SL_I18N_FULL: толық сөйлемдер. {0} — сан, {*} — өзі бөлек аударылатын бөлік; қысқа не тегі бар кілттер бөлшектеп ауыстыруға қатыспайды
+    for(const [k,v] of Object.entries(ex)){const q=nrm(k);if(/\{(\d|\*)\}/.test(k))TR.pats.push([new RegExp("^"+escRe(q).replace(/\\\{(\d|\\\*)\\\}/g,(m,c)=>c==="\\*"?"(.+?)":"(−?-?\\d+(?:[.,:]\\d+)*)")+"$","su"),v,CYR.test(q)]);else{TR.map.set(q,v);if(k.length>=12&&!/<\/?[a-z]/.test(k))keys.push(k)}}
+    const lit=p=>p[0].source.replace(/\(\.\+\?\)|\(−.*?\)\*\)|\\/g,"").length;TR.pats.sort((a,b)=>lit(b)-lit(a)); // алдымен ең нақты үлгі
+    for(const k of keys)if(!TR.map.has(k))TR.map.set(k,TR.map.get(nrm(k)));
+    keys.sort((a,b)=>b.length-a.length);
+    TR.re=new RegExp("(?<![\\p{L}\\d])(?:"+keys.map(escRe).join("|")+")(?![\\p{L}])","gu");cb&&cb()};
   if((window.SL_I18N||{})[lang])return ready();
   const sc=document.createElement("script");sc.src=`content/i18n-${lang}.js`;sc.onload=ready;sc.onerror=()=>{toast("Аударма файлы жүктелмеді.");TR.dict=null;cb&&cb()};document.head.appendChild(sc);
 }
@@ -982,14 +990,26 @@ const RULES={
 const SUF={
  en:[["сабақ","Lesson $1"],["модуль","Module $1"],["пиндегі","on pin $1"],["пинге","to pin $1"],["пинді","pin $1"],["пиннен","from pin $1"],["пин","pin $1"],["кадр","frame $1"],["жол","line $1"],["баған","column $1"]],
  ru:[["сабақ","Урок $1"],["модуль","Модуль $1"],["пиндегі","на пине $1"],["пинге","к пину $1"],["пинді","пин $1"],["пиннен","с пина $1"],["пин","пин $1"],["кадр","кадр $1"],["жол","строка $1"],["баған","столбец $1"]]};
+const UN={"В":"V","с":"s","мА":"mA","мс":"ms","мкс":"µs","Гц":"Hz","Ом":"Ω","кОм":"kΩ","МОм":"MΩ","см":"cm","лк":"lx"};
+function trFull(t,html){ // толық сөйлем: сөздіктен дәл табылса не үлгіге сәйкес келсе — аудармасы, әйтпесе null
+  const q=nrm(t),h=TR.map.get(q);if(h!=null)return h;
+  for(const [re,v,own] of TR.pats){if(html&&!own)continue;const m=re.exec(q);if(m&&!(html&&m.slice(1).some(x=>x.includes("<br")))){let i=0;const a=m.slice(1);const idx=[];re.source.replace(/\(\.\+\?\)|\(−\?/g,x=>{idx.push(x[1]==="."?"*":"n")});const num=a.filter((_,j)=>idx[j]==="n"),st=a.filter((_,j)=>idx[j]==="*");
+    return v.replace(/\{(\d|\*)\}/g,(_,c)=>c==="*"?(x=>trFull(x)??trText(x))(st[i++]):decP(num[+c]))}}
+  return null}
+const INL=new Set(["B","I","EM","STRONG","CODE","SUB","SUP","BR","SPAN"]);
+const inl=e=>[...e.childNodes].every(c=>c.nodeType===3||c.nodeType===1&&INL.has(c.tagName)&&!c.id&&!c.classList.contains("notr")&&inl(c));
+function trBlock(n){ // <b>, <code> бар сөйлемді бөлшектемей, тұтас аударады
+  const c=[];let e=n.parentElement;while(e&&inl(e)){if(e.querySelector("*"))c.push(e);if(!INL.has(e.tagName))break;e=e.parentElement}
+  for(const b of c.reverse()){const h=trFull(b.innerHTML,1);if(h!=null){b.innerHTML=h;const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);while(w.nextNode())TR.done.set(w.currentNode,w.currentNode.nodeValue);return true}}
+  return false}
 function trText(v){
   if(!TR.dict||!v||!CYR.test(v))return v;
-  const t=v.trim();const hit=TR.map.get(t)??(S.lang==="en"?{"В":"V","с":"s","мА":"mA","мс":"ms","Гц":"Hz","Ом":"Ω"}[t]:null);
+  const t=v.trim();const hit=trFull(t)??(S.lang==="en"?UN[t]:null);
   if(hit!=null)return v.replace(t,()=>hit);
   let r=v;for(const [re,to] of RULES[S.lang]||[])r=r.replace(re,to);
   r=r.replace(TR.re,m=>TR.map.get(m));
   for(const [sf,to] of SUF[S.lang]||[])r=r.replace(new RegExp("([\\w.+]+)-"+sf+"(?![\\p{L}])","gu"),to);
-  if(S.lang==="en"&&CYR.test(r))r=r.replace(/(\d)\s?(кОм|Ом|мА|мс|Гц|В|с)(?![\p{L}])/gu,(m,d,u)=>d+" "+({"кОм":"kΩ","Ом":"Ω","мА":"mA","мс":"ms","Гц":"Hz","В":"V","с":"s"}[u]));
+  if(S.lang==="en"&&CYR.test(r))r=decP(r).replace(/(\d)\s?(кОм|МОм|Ом|мА|мкс|мс|Гц|см|лк|В|с)(?![\p{L}])/gu,(m,d,u)=>d+" "+UN[u]);
   return r;
 }
 function trCode(src){if(!TR.dict||!src)return src;return src.replace(/(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*")/g,m=>m.startsWith("//")?"// "+trText(m.slice(2).trim()):'"'+trText(m.slice(1,-1))+'"')}
@@ -1001,10 +1021,10 @@ function trEl(root){
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>CYR.test(n.nodeValue)&&!n.parentElement?.closest(SKIP)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
   const list=[];while(w.nextNode())list.push(w.currentNode);list.forEach(trTextNode);
   const els=[root,...root.querySelectorAll("[placeholder],[aria-label],[title]")];
-  for(const e of els){if(e.closest?.(".notr"))continue;let d=TR.attr.get(e);if(!d)TR.attr.set(e,d={});for(const a of ["placeholder","aria-label","title"]){const v=e.getAttribute?.(a);if(v&&CYR.test(v)&&d[a]!==v){const t=trText(v);d[a]=t;if(t!==v)e.setAttribute(a,t)}}}
+  for(const e of els){if((e.matches?.("input,textarea")?e.parentElement:e)?.closest?.(".notr"))continue;let d=TR.attr.get(e);if(!d)TR.attr.set(e,d={});for(const a of ["placeholder","aria-label","title"]){const v=e.getAttribute?.(a);if(v&&CYR.test(v)&&d[a]!==v){const t=trText(v);d[a]=t;if(t!==v)e.setAttribute(a,t)}}}
   if(root.tagName==="SVG"||root.closest?.("svg"))root.querySelectorAll("title").forEach(trEl);
 }
-function trTextNode(n){if(TR.done.get(n)===n.nodeValue)return;if(n.parentElement?.closest(SKIP))return;const t=trText(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t;TR.done.set(n,n.nodeValue)}
+function trTextNode(n){if(!n.isConnected||TR.done.get(n)===n.nodeValue)return;if(!CYR.test(n.nodeValue)||n.parentElement?.closest(SKIP))return;if(trBlock(n))return;const t=trText(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t;TR.done.set(n,n.nodeValue)}
 new MutationObserver(ms=>{if(!TR.dict)return;for(const m of ms){if(m.type==="characterData")trTextNode(m.target);else if(m.type==="attributes")trEl(m.target);else m.addedNodes.forEach(trEl)}}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","title"]});
 
 /* ============ ROUTER & NAV ============ */
@@ -1041,7 +1061,7 @@ V.dashboard=()=>{
   const hist=S.hist.slice(-6).reverse();
   return `<div class="hero"><div><p class="mut" style="margin:0 0 8px">${S.name?("Сәлем, <span class=\"notr\">"+esc(S.name)+"</span>!"):"Сәлем!"} · 7-сынып · Информатика және робототехника</p>
   <h1>Arduino-ны нөлден бастап үйрен — жабдықсыз, браузерде</h1>
-  <p class="mut">34 сабақ, 8 модуль, виртуалды зертхана. Қазір ${LESSONS.filter(l=>l.ready).length} сабақ толық дайын, қалғандары кезең-кезеңімен қосылады.</p>
+  <p class="mut">34 сабақ, 8 модуль, виртуалды зертхана. Барлық 34 сабақ толық дайын.</p>
   <div class="tb" style="margin-top:16px"><a class="btn p" style="display:inline-flex;align-items:center;text-decoration:none" href="#lesson-${next?next.n:1}">${dc?"Келесі сабақ: "+(next?next.n:34):"1-сабақты бастау"}</a><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none;background:transparent;color:#fff;border-color:#334155" href="#lab">Зертханаға өту</a></div></div>
   <div>${unoSVG(true)}</div></div>
   <div class="grid" style="margin-bottom:24px">
@@ -1065,8 +1085,7 @@ V.lesson=()=>{
   <div class="card"><p><b>Сабақтың мақсаты:</b> ${esc(L.o)}</p><p><b>Жоспарланған интерактив:</b> ${esc(L.ia)}.</p><p class="note">Бұл сабақтың толық мазмұны (теория, бейнесценарий, зертхана, 5 сұрақтық тест, бағалау критерийлері) келесі кезеңдерде 1-сабақ үлгісі бойынша қосылады. Әзірге бұл бетте ойдан шығарылған мазмұн көрсетілмейді.</p>
   <div class="tb">${L.n>1?`<a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#lesson-${L.n-1}">← ${L.n-1}-сабақ</a>`:""}${L.n<34?`<a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#lesson-${L.n+1}">${L.n+1}-сабақ →</a>`:""}<a class="btn p" style="display:inline-flex;align-items:center;text-decoration:none" href="#lesson-1">1-сабақ (үлгі)</a></div></div>`;
   if(L.n===1)return lesson1();
-  const own=S.lang!=="kk"&&LX[L.n].kkOnly;
-  return own?`<p class="note notr" lang="${S.lang}">${S.lang==="en"?"This lesson is available only in Kazakh for now.":"Этот урок пока доступен только на казахском языке."}</p><div class="notr" lang="kk">${lessonN(L.n)}</div>`:lessonN(L.n);
+  return lessonN(L.n);
 };
 
 function lesson1(){
@@ -2051,7 +2070,7 @@ AFTER.playground=()=>{
 
 V.components=()=>`<h1>Компоненттер кітапханасы</h1><p class="mut">Әр компоненттің мәліметі ресми құжаттамамен немесе типтік деректер парағымен салыстырылған. Нақты бөлшектің өз құжатын әрдайым тексер.</p>
 ${COMP.map(c=>`<div class="card" style="margin-bottom:16px" id="cmp-${c.id}"><div class="lhead" style="margin-bottom:8px"><div><h2 style="margin:0">${esc(c.kk)}</h2><span class="mut">${esc(c.en)}</span></div><span class="sm mut">Байланысты сабақтар: ${c.ls.map(n=>`<a href="#lesson-${n}">${n}</a>`).join(", ")}</span></div>
-<div class="two${SENS[c.id]||PALN[c.id]&&!["uno","led","res","btn","pot","buz"].includes(c.id)?" notr":""}"><div><p><b>Мақсаты.</b> ${c.p}</p><p><b>Жұмыс істеу қағидасы.</b> ${c.w}</p><p><b>Пиндері.</b> ${c.pins}</p></div><div><p><b>Кернеу және сипаттамалары.</b> ${c.v}</p><p><b>Жиі қателер.</b> ${c.m}</p><p><b>Қауіпсіздік.</b> ${c.s}</p><p class="sm mut">Дереккөз: ${c.src}</p></div></div>
+<div class="two"><div><p><b>Мақсаты.</b> ${c.p}</p><p><b>Жұмыс істеу қағидасы.</b> ${c.w}</p><p><b>Пиндері.</b> ${c.pins}</p></div><div><p><b>Кернеу және сипаттамалары.</b> ${c.v}</p><p><b>Жиі қателер.</b> ${c.m}</p><p><b>Қауіпсіздік.</b> ${c.s}</p><p class="sm mut">Дереккөз: ${c.src}</p></div></div>
 ${["led","btn","pot","buz","servo"].includes(c.id)||PRE_EX[c.id]||c.id==="soil"?`<button class="btn" data-ex="${{led:"blink",btn:"button",pot:"pot",buz:"buzzer",servo:"servo25",soil:"green30",...PRE_EX}[c.id]}" data-pre="${c.id==="soil"?"green":PRE_EX[c.id]||c.id==="servo"?c.id:""}">Зертханада көру</button>`:""}</div>`).join("")}
 <div class="card" ${COMP_PENDING.length?"":"hidden"}><h3>Дайындалып жатқан компоненттер</h3><p class="sm mut">Бұл компоненттердің сипаттамалары деректер парақтарымен тексерілгеннен кейін ғана қосылады.</p><div style="display:flex;flex-wrap:wrap;gap:8px">${COMP_PENDING.map(n=>`<span class="tag wip">${esc(n)}</span>`).join("")}</div></div>`;
 AFTER.components=()=>{$("#view").onclick=e=>{const b=e.target.closest("[data-ex]");if(b){S.code=trCode(EX[b.dataset.ex]);usePreset(b.dataset.pre);save();location.hash="#lab"}}};
@@ -2069,8 +2088,8 @@ V.tests=()=>{
   return `<h1>Тесттер</h1><div class="two"><div class="card"><h3>Курстың 100 балдық бағалау құрылымы</h3>${sc.map(s=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:10px;margin:8px 0"><div><span class="sm">${s[0]}</span><div class="bar"><i style="width:${s[1]/30*100}%"></i></div></div><b>${s[1]}</b></div>`).join("")}<p class="sm mut">Бұл — балл салмақтары, оқушы нәтижесі емес.</p></div>
   <div class="card"><h3>Менің нәтижелерім</h3>${Object.keys(S.quiz).length||S.diag?`<table><tbody>${S.diag?`<tr><td>Бастапқы диагностика</td><td><b>${S.diag.sc} / ${DIAG.length}</b></td></tr>`:""}${Object.entries(S.quiz).filter(([k])=>k!=="diag").map(([k,v])=>`<tr><td>${esc(qName(k))}</td><td><b>${v.best} / ${v.max}</b> <span class="sm mut">(${v.tries} әрекет)</span></td></tr>`).join("")}</tbody></table>`:`<div class="empty">Әзірге тест тапсырылмаған.</div>`}</div></div>
   <h2 style="margin-top:24px">Бастапқы диагностикалық тест</h2><p class="mut">Курс басталар алдындағы білім деңгейіңді анықтайды. Баға қойылмайды, XP берілмейді — мұғалім сабақты саралау үшін қолданады.</p><div id="diag"></div>
-  <h2 style="margin-top:24px">Модульдік бағалау</h2>${Object.keys(MODT).map(k=>`<div class="card" style="margin-bottom:14px"><h3>${k}-модуль: ${esc(MODS[k-1].t)} · 8 сұрақ</h3><p class="sm mut">Табыс критерийі: кемінде 5/8. ${S.quiz["mod"+k]?`Ең жақсы нәтиже: ${S.quiz["mod"+k].best}/8.`:""}</p><div id="modt${k}"${k>3?' class="notr" lang="kk"':""}></div></div>`).join("")}
-  <h2 style="margin-top:24px">Қорытынды тест (пост-тест)</h2><div class="card" style="margin-bottom:14px"><p class="sm mut">Бүкіл курс бойынша 20 сұрақ. Табыс критерийі: кемінде 12 / 20.${S.quiz.final?` Ең жақсы нәтиже: ${S.quiz.final.best} / 20.`:""}${S.quiz.final&&S.diag?` Курс басындағы диагностика: ${S.diag.sc} / ${DIAG.length} (сұрақтары басқа, сондықтан тікелей салыстырылмайды).`:""}</p><div id="finalT" class="notr" lang="kk"></div></div>
+  <h2 style="margin-top:24px">Модульдік бағалау</h2>${Object.keys(MODT).map(k=>`<div class="card" style="margin-bottom:14px"><h3>${k}-модуль: ${esc(MODS[k-1].t)} · 8 сұрақ</h3><p class="sm mut">Табыс критерийі: кемінде 5/8. ${S.quiz["mod"+k]?`Ең жақсы нәтиже: ${S.quiz["mod"+k].best}/8.`:""}</p><div id="modt${k}"></div></div>`).join("")}
+  <h2 style="margin-top:24px">Қорытынды тест (пост-тест)</h2><div class="card" style="margin-bottom:14px"><p class="sm mut">Бүкіл курс бойынша 20 сұрақ. Табыс критерийі: кемінде 12 / 20.${S.quiz.final?` Ең жақсы нәтиже: ${S.quiz.final.best} / 20.`:""}${S.quiz.final&&S.diag?` Курс басындағы диагностика: ${S.diag.sc} / ${DIAG.length} (сұрақтары басқа, сондықтан тікелей салыстырылмайды).`:""}</p><div id="finalT"></div></div>
   <div class="card" hidden><table class="stack"><thead><tr><th>Бағалау</th><th>Мәртебесі</th></tr></thead><tbody>${MODS.filter(m=>!MODT[m.n]).map(m=>`<tr><td>${m.n}-модуль: ${esc(m.t)}</td><td><span class="tag wip">дайындалуда</span></td></tr>`).join("")}<tr><td>Қорытынды бағалау (пост-тест)</td><td><span class="tag wip">дайындалуда</span></td></tr></tbody></table></div>`;
 };
 AFTER.tests=()=>{mcq($("#diag"),DIAG,"diag",{pass:0,xp:0,label:"Диагностикалық тест",onDone:sc=>{S.diag={sc,t:Date.now()};save()}});mcq($("#finalT"),window.SL_FINAL||[],"final",{pass:12,xp:60,label:"Қорытынды тест"});for(const k in MODT)mcq($("#modt"+k),MODT[k],"mod"+k,{pass:5,xp:40,label:k+"-модуль бағалауы"})};
@@ -2096,7 +2115,7 @@ V.achievements=()=>{const x=xpTotal(),lv=level(x);return `<h1>Жетістікт
 <div class="card" style="margin-bottom:20px"><h3>Деңгей: ${esc(lv.name)} <span class="mut sm">(${lv.en})</span></h3><div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px">${LEVELS.map((l,i)=>`<div><div class="bar"><i style="width:${i<lv.i?100:i===lv.i?(lv.next?Math.min(100,(x-l[0])/(lv.next-l[0])*100):100):0}%"></i></div><span class="sm ${i===lv.i?"":"mut"}" style="font-size:12px">${esc(l[1])}<br>${l[0]} XP</span></div>`).join("")}</div><p class="sm mut" style="margin-top:10px">Жалпы: ${x} XP. Рейтинг пен басқа оқушылармен салыстыру жоқ — тек өз прогресің.</p></div>
 <div class="grid">${ACH.map(a=>{const got=a[3]&&a[3]();return `<div class="card" style="${got?"border-color:var(--tq)":"opacity:"+(a[3]?".85":".6")}"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="${got?"#00979D":"none"}" stroke="${got?"#00979D":"currentColor"}" stroke-width="2" stroke-dasharray="${got?"0":"4 4"}"/><path d="M14 23l6 6 11-13" stroke="${got?"#fff":"currentColor"}" stroke-width="3" fill="none" opacity="${got?1:.3}"/></svg><h3 style="margin-top:8px">${esc(a[1])}</h3><p class="sm mut" style="margin:0">${esc(a[2])}</p>${got?'<span class="tag ok" style="margin-top:8px">Алынды</span>':a[3]?"":'<span class="tag wip" style="margin-top:8px">Кейінгі кезеңде</span>'}</div>`}).join("")}</div>
 <div class="card" style="margin-top:16px"><h3>Курсты аяқтау сертификаты</h3><p class="mut">34 сабақтың барлығы аяқталғанда ашылады. Қазір: ${doneCount()} / 34.</p>${doneCount()===34?'<a class="btn p" style="display:inline-flex;align-items:center;text-decoration:none" href="#cert">Сертификатты ашу</a>':""}</div>`};
-V.cert=()=>doneCount()<34?`<h1>Сертификат</h1><p>34 сабақтың барлығы аяқталғанда ашылады. Қазір: ${doneCount()} / 34.</p>`:`<h1 class="noprint">Сертификат</h1><div class="cert notr"><p>Arduino SmartLab · 34 сағат · 8 модуль</p><h2>Курсты аяқтау сертификаты</h2><p class="nm">${esc(S.name||"Атың «Жеке кабинетте» жазылмаған")}</p><p>«Arduino SmartLab» оқу курсының барлық 34 сабағын аяқтады.</p><p>${S.quiz.final?`Қорытынды тест: <b>${S.quiz.final.best} / ${S.quiz.final.max}</b> · `:""}${xpTotal()} XP${S.proj?.title?` · Жоба: <b>${esc(S.proj.title)}</b>`:""}</p><p class="sm">${new Date(Math.max(...Object.values(S.xp).map(x=>x.t))).toLocaleDateString("kk-KZ")} · Оқу платформасы берген, ресми білім құжаты емес.</p></div><div class="tb noprint" style="margin-top:14px"><button class="btn p" id="prC">Басып шығару / PDF</button></div>`;
+V.cert=()=>doneCount()<34?`<h1>Сертификат</h1><p>34 сабақтың барлығы аяқталғанда ашылады. Қазір: ${doneCount()} / 34.</p>`:`<h1 class="noprint">Сертификат</h1><div class="cert"><p>Arduino SmartLab · 34 сағат · 8 модуль</p><h2>Курсты аяқтау сертификаты</h2><p class="nm">${S.name?`<span class="notr">${esc(S.name)}</span>`:"Атың «Жеке кабинетте» жазылмаған"}</p><p>«Arduino SmartLab» оқу курсының барлық 34 сабағын аяқтады.</p><p>${S.quiz.final?`Қорытынды тест: <b>${S.quiz.final.best} / ${S.quiz.final.max}</b> · `:""}${xpTotal()} XP${S.proj?.title?` · Жоба: <b class="notr">${esc(S.proj.title)}</b>`:""}</p><p class="sm">${new Date(Math.max(...Object.values(S.xp).map(x=>x.t))).toLocaleDateString({kk:"kk-KZ",en:"en-GB",ru:"ru-RU"}[S.lang])} · Оқу платформасы берген, ресми білім құжаты емес.</p></div><div class="tb noprint" style="margin-top:14px"><button class="btn p" id="prC">Басып шығару / PDF</button></div>`;
 AFTER.cert=()=>{const b=$("#prC");if(b)b.onclick=()=>window.print()};
 
 V.portfolio=()=>{const r=S.refl;const LN=Object.keys(S.refl).filter(k=>/^l\d+$/.test(k)).sort((a,b)=>a.slice(1)-b.slice(1));const any=r.r1||r.r2||r.r3||r.task||r.extra||S.sk.length||LN.length||(S.projects||[]).length||S.proj?.title;return `<h1>Менің портфолиом</h1><p class="mut">Сенің өз жұмыстарың: жауаптар, рефлексиялар, скетчтер.</p>
@@ -2137,7 +2156,7 @@ V.profile=()=>{const x=xpTotal(),lv=level(x);return `<h1>Жеке кабинет
 <div class="card" style="margin-top:16px"><h3>Деректер туралы</h3><p class="sm">Барлық прогресс (XP, жауаптар, рефлексия, скетчтер) тек осы браузердің жергілікті жадында сақталады. Басқа құрылғыда немесе басқа браузерде көрінбейді, браузер деректерін тазалағанда жойылады.</p></div>`};
 AFTER.profile=()=>{$("#nmS").onclick=()=>{S.name=$("#nm").value.trim().slice(0,40);save();$("#nmmsg").textContent="Сақталды."}};
 
-V.prefs=()=>`<h1>Баптаулар</h1><div class="two"><div class="card"><h3>Интерфейс тілі</h3><p class="sm mut">Бүкіл интерфейсті және 1–14-сабақтардың мазмұнын ағылшын не орыс тіліне ауыстырады (15–34-сабақтар әзірге тек қазақша). Аударма сөздіктері content/i18n-en.js және content/i18n-ru.js файлдарында; сөздікте жоқ мәтін қазақша қалады.</p><select class="in" id="lang"><option value="kk">Қазақша</option><option value="en">English</option><option value="ru">Русский</option></select>
+V.prefs=()=>`<h1>Баптаулар</h1><div class="two"><div class="card"><h3>Интерфейс тілі</h3><p class="sm mut">Бүкіл интерфейсті және барлық 34 сабақтың мазмұнын ағылшын не орыс тіліне ауыстырады. Аударма сөздіктері content/i18n-en.js және content/i18n-ru.js файлдарында; сөздікте жоқ мәтін қазақша қалады.</p><select class="in" id="lang"><option value="kk">Қазақша</option><option value="en">English</option><option value="ru">Русский</option></select>
 <h3 style="margin-top:16px">Тақырып</h3><select class="in" id="theme"><option value="auto">Жүйе бойынша</option><option value="light">Жарық</option><option value="dark">Қараңғы</option></select>
 <h3 style="margin-top:16px">Анимация</h3><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="rm" ${S.rm?"checked":""}> Қозғалысты азайту</label></div>
 <div class="card"><h3>Прогресті тазалау</h3><p class="sm">Барлық XP, жауаптар, рефлексиялар мен скетчтер жойылады. Бұл әрекетті қайтару мүмкін емес.</p><button class="btn" id="rst" style="border-color:var(--rd);color:var(--rd)">Прогресті тазалау</button><div id="rstc" hidden style="margin-top:10px"><p class="sm"><b>Сенімдісің бе?</b></p><button class="btn" id="rstY" style="background:var(--rd);color:#fff;border-color:var(--rd)">Иә, бәрін жою</button> <button class="btn" id="rstN">Жоқ</button></div></div></div>`;
