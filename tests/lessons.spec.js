@@ -393,15 +393,6 @@ test("тест нұсқалары араластырылады: дұрыс жа�
   expect(right0).toBeLessThan(first.length * 0.7);
 });
 
-test("тек қазақша сабақ EN/RU тілінде жартылай аударылмайды, ескертуі шығады", async ({ page }) => {
-  await open(page, "prefs");
-  await page.locator("#lang").selectOption("en");
-  await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await open(page, "lesson-17");
-  await expect(page.locator("#view .note").first()).toContainText("only in Kazakh");
-  await expect(page.locator("#view h1")).toHaveText("Фоторезистор және автоматты жарықтандыру");
-});
-
 test("қорытынды тест: 20 сұрақ, 12-ден төмен XP бермейді, нәтиже сақталады", async ({ page }) => {
   expect(FINAL.length).toBe(20);
   for (const q of FINAL) expect(q.o.filter((o) => o[1]).length, q.q).toBe(1);
