@@ -1,6 +1,6 @@
 const { test, expect, open, APP, LESSONS, MODTESTS, answer, right } = require("./helpers");
 
-const report = (student, xp, extra = {}) => JSON.stringify({ platform: "Arduino SmartLab", generated: "16.12.2026", student, xp, lessonsDone: 2, quizzes: { "l1-quiz": { best: 5, max: 5 }, "l2-quiz": { best: 3, max: 5 }, mod1: { best: 6, max: 8 } }, challenges: { c1: 1 }, diagnostic: { sc: 4 }, tinkercad: {}, ...extra });
+const report = (student, xp, extra = {}) => JSON.stringify({ platform: "zero2hero", generated: "16.12.2026", student, xp, lessonsDone: 2, quizzes: { "l1-quiz": { best: 5, max: 5 }, "l2-quiz": { best: 3, max: 5 }, mod1: { best: 6, max: 8 } }, challenges: { c1: 1 }, diagnostic: { sc: 4 }, tinkercad: {}, ...extra });
 const load = async (page, text) => { await page.locator("#clsIn").fill(text); await page.locator("#clsGo").click(); };
 
 test("екі есептен сынып кестесі құрылады", async ({ page }) => {
@@ -14,8 +14,8 @@ test("екі есептен сынып кестесі құрылады", async (
 
 test("бұзылған және бөтен JSON еленбейді", async ({ page }) => {
   await open(page, "teacher");
-  await load(page, '{"platform":"Arduino SmartLab", қате} {"platform":"Basqa"}');
-  await expect(page.locator("#clsMsg")).toHaveText("Жарамды SmartLab есебі табылмады.");
+  await load(page, '{"platform":"zero2hero", қате} {"platform":"Basqa"}');
+  await expect(page.locator("#clsMsg")).toHaveText("Жарамды zero2hero есебі табылмады.");
   await expect(page.locator("#clsOut tbody tr")).toHaveCount(0);
   await expect(page.locator("#clsCsv")).toBeDisabled();
 });
@@ -52,4 +52,10 @@ test("прогресті тазалау растаудан кейін ғана �
   expect(await xp()).toBe(1);
   await page.locator("#rstY").click();
   expect(await xp()).toBe(0);
+});
+
+test("атау ауысқанға дейінгі есеп (platform: Arduino SmartLab) те оқылады", async ({ page }) => {
+  await open(page, "teacher");
+  await load(page, report("Ескі Есеп", 10).replace('"platform":"zero2hero"', '"platform":"Arduino SmartLab"'));
+  await expect(page.locator("#view")).toContainText("Ескі Есеп");
 });
