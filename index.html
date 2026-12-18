@@ -185,7 +185,7 @@ ol.ord{padding-left:28px;margin:0 0 10px}ol.ord li{display:flex;flex-wrap:wrap;j
 #s-mot .card{border:0!important;padding:0}#s-mot h3{display:none}#s-mot p{font:600 clamp(19px,2.1vw,23px)/1.5 Geologica,sans-serif!important;max-width:60ch;margin:0}
 #s-th>.card:first-of-type,#s-terms>.card{border:0;padding:0}#s-th .card>p{max-width:72ch;margin-bottom:1em}.step h2{font-size:25px}
 .opt2{border-top:1px solid var(--ln);padding:10px 0;margin-top:10px}.opt2 summary{cursor:pointer;font-weight:600;min-height:32px}
-.fin{margin-top:28px;padding-top:20px;border-top:3px solid var(--cu)}.pager{display:flex;justify-content:space-between;gap:12px;margin-top:18px}.pager:empty{display:none}.step .tl{margin-bottom:22px}
+.fin{margin-top:28px;padding-top:20px;border-top:3px solid var(--cu)}.pager{display:flex;justify-content:space-between;gap:12px;margin-top:18px}.bnl{margin-top:18px}@media(max-width:900px){.bnl{display:none}}.pager:empty{display:none}.step .tl{margin-bottom:22px}
 @media(max-width:900px){.stp{display:block;top:56px}.stp ol::before{left:24px;right:24px;top:15px}.stp ol button{flex-direction:column;gap:2px;font-size:12px;padding:0 2px;line-height:1.2;background:none}.stp i{width:30px;height:30px}.stp ol [aria-current]{background:none!important;color:var(--ink)!important}.stp ol [aria-current] i{background:var(--nv);color:#fff;border-color:var(--nv)}.stp>div{margin-top:6px;justify-content:flex-end}.stp>div button{min-height:36px;font-size:13px}.lz .lhead{grid-template-columns:minmax(0,1fr);gap:8px}.lz .lhead .tag{justify-self:start}.pager .big{padding:0 18px;font-size:16px}}
 </style>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
@@ -1119,6 +1119,7 @@ V.dashboard=()=>{
   <div class="go"><a class="btn p big" href="${dc===34?"#cert":"#lesson-"+n}">${dc===34?"Сертификатты ашу":dc?`${n}-сабақты ашу`:"1-сабақты бастау"}</a>${dc||S.diag?"":'<a class="sm" href="#tests">Алдымен білімімді тексергім келеді</a>'}</div></div>
   <div class="map"><div class="pcb">${MODS.map(m=>`<div class="row" style="--c:${MCOL[m.n-1]}"><button type="button" class="mb" data-m="${m.n}" aria-pressed="${m.n===mapSel}"><b>${m.n}</b><span>${esc(m.t)}</span></button><div class="leds">${m.l.map(([k,t])=>`<a class="led${lessonDone(k)?" on":""}${nx&&k===n?" nx":""}" href="#lesson-${k}" aria-label="${k}-сабақ. ${esc(t)}" title="${esc(t)}">${k}</a>`).join("")}</div></div>`).join("")}</div>
   <div class="mp" id="mp">${mapPanel()}</div></div>
+  <p class="bnl"><a href="banner.html">Курс қалай құрылған? Интерактивті баннерді ашу</a></p>
   ${storeOK?"":`<p class="note" style="margin-top:16px">Браузер деректерді сақтауға рұқсат бермеді: прогресс бетті жапқанда жоғалады.</p>`}`;
 };
 function mapPanel(){const m=MODS[mapSel-1],nx=nextL(),q=S.quiz["mod"+mapSel];

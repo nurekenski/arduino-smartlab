@@ -74,6 +74,7 @@ arduino-cli compile --fqbn arduino:avr:uno <sketch-folder>
 | Methodology document, pre/post test, questionnaires, defence slides | **Not yet produced.** |
 
 - Renamed to **zero2hero** on 2026-12-17. The storage key `smartlab.v1`, the project-export tag and the LCD exercise word SMARTLAB (8 letters) are kept on purpose; teacher reports made under the old name are still accepted.
+- `banner.html` added on 2026-12-18: interactive 16:9 banner for the project defence (algorithm blocks, 34 lessons with Tinkercad circuits, light-sensor demo), in Kazakh only; linked from the home page on screens wider than 900 px. Photos: Wikimedia Commons, credits are in its last block. Not tried on a real interactive panel.
 
 ### Site structure (redesigned 2026-12-17)
 - Menu: 4 sections (Курс, Зертхана, Анықтамалық, Менің жұмысым) + teacher and settings icons; the former 15 items are tabs inside them. All old addresses (`#lab`, `#tests`, …) still work.
