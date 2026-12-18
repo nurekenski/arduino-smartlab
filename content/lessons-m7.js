@@ -1,4 +1,4 @@
-/* Arduino SmartLab — module 7 «Ақылды жүйелер» (lessons 28–30). Translations: content/i18n-en.js, content/i18n-ru.js (SL_I18N_FULL).
+/* zero2hero — module 7 «Ақылды жүйелер» (lessons 28–30). Translations: content/i18n-en.js, content/i18n-ru.js (SL_I18N_FULL).
    The facts about parts come from modules 3–6. Soil sensor (conductivity type, SparkFun): wetter soil → higher SIG; powering it only while reading slows electrode corrosion — SparkFun hookup guide.
    Some resistive modules (YL-69) are the other way round: dry soil → higher value. All systems here are low-voltage teaching models. */
 Object.assign(window.SL_LESSONS, {

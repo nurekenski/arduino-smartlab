@@ -1,4 +1,4 @@
-/* Arduino SmartLab — module 3 «Жарық және дыбыс» (lessons 10–14).
+/* zero2hero — module 3 «Жарық және дыбыс» (lessons 10–14).
    Facts: Arduino docs (analogWrite PWM pins 3,5,6,9,10,11 on UNO; tone(): one tone at a time,
    on UNO tone() interferes with PWM on pins 3 and 11). Traffic light: ПДД РК, 5.1.2
    (red at the top; red + yellow = green comes next). */

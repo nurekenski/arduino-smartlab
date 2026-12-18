@@ -1,4 +1,4 @@
-/* Arduino SmartLab — module 4 «Сенсорлар» (lessons 15–20). Translations: content/i18n-en.js, content/i18n-ru.js (SL_I18N_FULL).
+/* zero2hero — module 4 «Сенсорлар» (lessons 15–20). Translations: content/i18n-en.js, content/i18n-ru.js (SL_I18N_FULL).
    Facts and sources:
    - INPUT / INPUT_PULLUP, internal pull-up 20–50 kΩ, 10 kΩ external resistor: docs.arduino.cc (Digital Pins; INPUT | INPUT_PULLUP).
    - analogRead 10-bit 0–1023: docs.arduino.cc (analogRead); pulseIn returns µs or 0 on timeout (default 1 s): docs.arduino.cc (pulseIn).

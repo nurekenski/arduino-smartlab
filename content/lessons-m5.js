@@ -1,4 +1,4 @@
-/* Arduino SmartLab — module 5 «Ақпарат шығару құрылғылары» (lessons 21–24). Translations: content/i18n-en.js, content/i18n-ru.js (SL_I18N_FULL).
+/* zero2hero — module 5 «Ақпарат шығару құрылғылары» (lessons 21–24). Translations: content/i18n-en.js, content/i18n-ru.js (SL_I18N_FULL).
    Sources: Serial / Serial Plotter — docs.arduino.cc; LiquidCrystal_I2C with PCF8574, usual address 0x27 (also 0x3F), SDA = A4, SCL = A5 on UNO;
    SSD1306 OLED 128×64: address 0x3C or 0x3D, drawing goes to a RAM buffer until display(), 128·64/8 = 1024 bytes — Adafruit guide, SSD1306 memory map;
    UNO R3 SRAM 2 KB — docs.arduino.cc; HD44780 character ROM has no Cyrillic in the common A00 version. 9600 baud, 8N1 = 10 bits per character → 960 characters/s (calculated). */
@@ -183,7 +183,7 @@ void loop() {
   oled.clearDisplay();                          // буферді тазалау
   oled.setTextSize(1);
   oled.setCursor(0, 0);
-  oled.print("SmartLab");
+  oled.print("zero2hero");
   oled.drawLine(0, 10, 127, 10, SSD1306_WHITE);
   oled.setTextSize(3);
   oled.setCursor(0, 18);

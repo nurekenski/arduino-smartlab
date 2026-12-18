@@ -1,4 +1,4 @@
-/* Arduino SmartLab — module 8 «Қорытынды инженерлік жоба» (lessons 31–34), module test 8 and the final test (SL_FINAL). Translations: content/i18n-en.js, content/i18n-ru.js (SL_I18N_FULL).
+/* zero2hero — module 8 «Қорытынды инженерлік жоба» (lessons 31–34), module test 8 and the final test (SL_FINAL). Translations: content/i18n-en.js, content/i18n-ru.js (SL_I18N_FULL).
    The content describes an engineering design process; part limits repeat facts sourced in modules 1–7. */
 Object.assign(window.SL_LESSONS, {
 31: {
