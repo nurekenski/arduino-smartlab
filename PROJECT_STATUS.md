@@ -1,4 +1,4 @@
-# Arduino SmartLab — PROJECT_STATUS and audit report
+# zero2hero — PROJECT_STATUS and audit report
 
 Updated: 2026-12-16 · Phase: **Phase 2 (modules 1–3) + Tinkercad-style virtual lab (part of Phase 4)**
 
@@ -6,7 +6,7 @@ The audit compares the app against the original master prompt plus the later req
 
 ## 1. Test results (actually run)
 
-Command: `npx playwright test` · headless Chromium, `file://` build, 2 workers, 0 retries · 2026-12-17: **196 of 196 passed, 0 page errors.** Six deliberate translation defects (missing sentence, wrong number, split sentences, untranslated final test, Russian "если" rejected…) are caught.
+Command: `npx playwright test` · headless Chromium, `file://` build, 2 workers, 0 retries · 2026-12-17: **197 of 197 passed, 0 page errors.** Six deliberate translation defects (missing sentence, wrong number, split sentences, untranslated final test, Russian "если" rejected…) are caught.
 
 | File | What is checked |
 |---|---|
@@ -72,6 +72,8 @@ arduino-cli compile --fqbn arduino:avr:uno <sketch-folder>
 | Accessibility | Keyboard for lessons and activities, focus rings, reduced motion, labels. Lab: arrow keys move parts, R rotates, Delete removes. **Wiring needs a mouse or touch.** |
 | AI tutor | Disabled: no API is configured. |
 | Methodology document, pre/post test, questionnaires, defence slides | **Not yet produced.** |
+
+- Renamed to **zero2hero** on 2026-12-17. The storage key `smartlab.v1`, the project-export tag and the LCD exercise word SMARTLAB (8 letters) are kept on purpose; teacher reports made under the old name are still accepted.
 
 ### Site structure (redesigned 2026-12-17)
 - Menu: 4 sections (Курс, Зертхана, Анықтамалық, Менің жұмысым) + teacher and settings icons; the former 15 items are tabs inside them. All old addresses (`#lab`, `#tests`, …) still work.

@@ -1,4 +1,6 @@
-# Arduino SmartLab
+# zero2hero
+
+Arduino course for grade 7 (formerly "Arduino SmartLab").
 
 **Үйрен. Бағдарламала. Құрастыр. Жаңалық аш.** — Learn. Code. Build. Innovate.
 
@@ -42,18 +44,11 @@ npm test
 A new lesson must also get its activity in `ACT` in `tests/lessons.spec.js`; a test fails until it does.
 
 ## Upload to GitHub
-1. On github.com create an empty repository (for example `arduino-smartlab`), without README.
-2. Unzip `arduino-smartlab.zip`, open a terminal in the folder and run:
-```bash
-git init
-git add .
-git commit -m "Arduino SmartLab"
-git branch -M main
-git remote add origin https://github.com/<your-name>/arduino-smartlab.git
-git push -u origin main
-```
-   Or without a terminal: on the empty repository page choose **uploading an existing file** and drag all files and folders in.
-3. Settings → Pages → Branch `main`, folder `/ (root)` → Save. The site opens at `https://<your-name>.github.io/arduino-smartlab/`.
+1. Unzip `zero2hero.zip` and open the `zero2hero` folder, so that you see `index.html`.
+2. In the repository choose **Add file → Upload files**, select everything inside the folder (not the folder itself) and drag it in. Files with the same name are replaced.
+3. Press **Commit changes**.
+4. Optional: Settings → General → Repository name → `zero2hero` → Rename.
+5. Optional site: Settings → Pages → Branch `main`, folder `/ (root)` → Save. It opens at `https://<your-name>.github.io/<repository-name>/`. On a free plan Pages needs a public repository.
 
 No license file is included: choose one (for example MIT or CC BY 4.0) before publishing if others may reuse the work.
 

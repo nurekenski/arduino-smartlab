@@ -1,5 +1,5 @@
 {
-  "name": "arduino-smartlab",
+  "name": "zero2hero",
   "private": true,
   "description": "Test tooling only. The app itself needs no build step.",
   "scripts": {
