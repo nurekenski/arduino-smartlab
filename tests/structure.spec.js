@@ -16,6 +16,18 @@ test("карта: 34 шам, басында бәрі сөнік, бірінші 
   await expect(page.locator(".led.nx")).toHaveText("1");
   await page.locator(".go .btn").click();
   await expect(page.locator("#view h1")).toHaveText("1. Arduino дегеніміз не?");
+  // басты беттегі сілтеме: интерактивті баннер
+  await page.goto(APP + "#dashboard"); await page.reload();
+  await page.locator('a[href="banner.html"]').click();
+  await expect(page.locator("#H [data-go]")).toHaveCount(22);
+  for (const [go, title] of [["problem", "Мәселе"], ["module-6", "Моторларды басқару"], ["site", "Курс сайты"]]) {
+    await page.locator(`#H [data-go="${go}"]`).first().click();
+    await expect(page.locator("#dt")).toHaveText(title);
+    await page.locator("#back").click();
+  }
+  await page.locator('[data-go="practice"]').click();
+  await page.locator("#lux").fill("200"); await expect(page.locator("#lamp")).toHaveText("ЖАНДЫ");
+  await page.locator("#lux").fill("300"); await expect(page.locator("#lamp")).toHaveText("СӨНДІ");
 });
 
 test("карта: аяқталған сабақтың шамы жанады, келесісі белгіленеді, модуль өзі ашылады", async ({ page }) => {
