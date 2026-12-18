@@ -8,17 +8,17 @@ Serial Monitor мен LCD хабарлары латын әрпімен жазы�
 
 | № | Сабақ | Tinkercad | Күйі | Ескертпе |
 |---|---|---|---|---|
-| 01 | 1 Гц | [ашу](https://www.tinkercad.com/things/ivv0CUL9574) | дайын, тексерілген |  |
-| 02 | 2 Гц | [ашу](https://www.tinkercad.com/things/aCFuMcK4cC7) | дайын, тексерілген |  |
+| 01 | Arduino дегеніміз не? | [ашу](https://www.tinkercad.com/things/ivv0CUL9574) | дайын, тексерілген |  |
+| 02 | Arduino UNO платасының құрылымы | [ашу](https://www.tinkercad.com/things/aCFuMcK4cC7) | дайын, тексерілген |  |
 | 03 | Электроника негіздері және қауіпсіздік ережелері | [ашу](https://www.tinkercad.com/things/4KuZB6hX3Wt) | дайын, тексерілген |  |
 | 04 | Arduino IDE және виртуалды зертханамен танысу | [ашу](https://www.tinkercad.com/things/9RFq0ADHhvq) | дайын, тексерілген |  |
-| 05 | 5 Гц | [ашу](https://www.tinkercad.com/things/0Zw9Wfkvsqm) | дайын, тексерілген |  |
+| 05 | setup() және loop() функциялары | [ашу](https://www.tinkercad.com/things/0Zw9Wfkvsqm) | дайын, тексерілген |  |
 | 06 | Айнымалылар және деректер типтері | [ашу](https://www.tinkercad.com/things/h5qquf95swj) | дайын, тексерілген |  |
 | 07 | Цифрлық сигналдар: HIGH және LOW | [ашу](https://www.tinkercad.com/things/jqKocASPUkq) | дайын, тексерілген |  |
 | 08 | Шартты операторлар: if, else | [ашу](https://www.tinkercad.com/things/27kwOS9BNYQ) | дайын, тексерілген |  |
-| 09 | #EF4444 | [ашу](https://www.tinkercad.com/things/8XHD4bzT6c6) | дайын, тексерілген |  |
-| 10 | #F59E0B | [ашу](https://www.tinkercad.com/things/eRFHXcnhJ7J) | дайын, тексерілген |  |
-| 11 | #22C55E | [ашу](https://www.tinkercad.com/things/62WM4GotNm7) | дайын, тексерілген | схемада пайдаланылмайтын ылғал сенсоры бар (стартер жиынтығынан) |
+| 09 | Циклдік операторлар: for, while | [ашу](https://www.tinkercad.com/things/8XHD4bzT6c6) | дайын, тексерілген |  |
+| 10 | LED жарықдиодын бағдарламалау | [ашу](https://www.tinkercad.com/things/eRFHXcnhJ7J) | дайын, тексерілген |  |
+| 11 | Бірнеше жарықдиодты басқару | [ашу](https://www.tinkercad.com/things/62WM4GotNm7) | дайын, тексерілген | схемада пайдаланылмайтын ылғал сенсоры бар (стартер жиынтығынан) |
 | 12 | RGB LED және түстерді басқару | [ашу](https://www.tinkercad.com/things/5lGpkbONUJw) | дайын, тексерілген |  |
 | 13 | Buzzer және дыбыстық сигналдар | [ашу](https://www.tinkercad.com/things/6lgqduXddlv) | дайын, тексерілген |  |
 | 14 | Arduino көмегімен бағдаршам жасау | [ашу](https://www.tinkercad.com/things/fD9nfQBFd4G) | дайын, тексерілген | схемада пайдаланылмайтын ылғал сенсоры бар (стартер жиынтығынан) |
@@ -47,5 +47,6 @@ Serial Monitor мен LCD хабарлары латын әрпімен жазы�
 Дайын сабақтардың әрқайсысында Tinkercad симуляциясы іске қосылды, содан кейін бет қайта жүктеліп, атауы мен коды сақталғаны тексерілді. Бұл — Tinkercad-тағы симуляция; нақты Arduino платасында тексерілген жоқ.
 
 ## Аяқталмағаны
+- 12-сабақ: ортаңғы (10-пин, жасыл) арнадағы резистор 220 Ом емес, 1 кОм болып тұр; 220 Ом етіп ауыстыру керек.
 - 26-сабақ: L293D драйвері мен DC моторға сым тарту және код салу керек (`sketches/lesson_26.ino` жоқ).
 - Tinkercad-тағы жобаларға «мақсаты мен тапсырмасы» сипаттамасы әлі жазылған жоқ.
